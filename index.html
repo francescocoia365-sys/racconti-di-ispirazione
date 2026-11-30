@@ -91,6 +91,35 @@ body{height:100%;width:100%}
 .chaprow button.on{color:#fff}
 .d-musiche .in,.d-partiture .in{bottom:calc(96px + var(--sb))}
 #mcard audio{display:block;width:100%;margin-top:12px}
+.plr{display:flex;align-items:center;gap:16px;margin-top:14px;padding:16px 18px 14px 16px;border-radius:20px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.plb{flex:none;position:relative;width:56px;height:56px;border-radius:50%;background:#fff;padding:0}
+.plb::before{content:"";position:absolute;left:23px;top:18px;border-left:16px solid #000;border-top:10px solid transparent;border-bottom:10px solid transparent}
+.plr.on .plb::before{left:19px;top:18px;width:6px;height:20px;border:0;border-left:6px solid #000;border-right:6px solid #000;box-sizing:content-box}
+.plr.none .plb{background:rgba(255,255,255,.16)}.plr.none .plb::before{border-left-color:rgba(255,255,255,.5)}
+.plm{flex:1;min-width:0;display:flex;flex-direction:column}
+.pln{font-family:"Unbounded",var(--font);font-weight:300;font-size:14px;line-height:1.25;letter-spacing:.01em;text-transform:none}
+.plbar{position:relative;height:22px;margin:4px 0 0;touch-action:none;cursor:pointer}.plbar::before{content:"";position:absolute;left:0;right:0;top:10px;height:3px;border-radius:2px;background:rgba(255,255,255,.2)}
+.plbar i{position:absolute;left:0;top:10px;height:3px;width:0;border-radius:2px;background:#fff}.plbar i::after{content:"";position:absolute;right:-6px;top:-4.5px;width:12px;height:12px;border-radius:50%;background:#fff}
+.plr.none .plbar i::after{display:none}
+.plt{display:flex;justify-content:space-between;font-size:11px;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.6)}
+#sez.concerto{background:linear-gradient(180deg,#0c1a33 0%,#081120 46%,#04070e 100%)}
+#sez.concerto #sz{position:relative;z-index:1}
+#sez.concerto #sz>.tiny:first-child{display:block;margin-top:150px}
+#sez .sback{height:34px;border-radius:999px;background:rgba(8,12,22,.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.chero{position:absolute;z-index:0;left:0;right:0;top:0;height:430px;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,#000 35%,transparent);mask-image:linear-gradient(to bottom,#000 35%,transparent);pointer-events:none}
+.chero img{width:100%;height:100%;object-fit:cover;object-position:42% 22%;opacity:.9}
+.cplay{margin-top:26px}.cplay .plr{background:rgba(120,165,255,.12);box-shadow:inset 0 0 0 1px rgba(150,190,255,.18)}
+.trk{list-style:none;margin:14px 0 0;padding:0}
+.trk button{display:flex;align-items:baseline;gap:14px;width:100%;padding:13px 4px;text-align:left;background:none;color:rgba(255,255,255,.78);font:inherit;font-size:15px;line-height:1.35;border-top:1px solid rgba(255,255,255,.08)}
+.trk li:first-child button{border-top:0}
+.trk .tn{flex:none;width:20px;font-size:11px;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.4)}.trk .tt{flex:1}
+.trk .tp{flex:none;align-self:center;border-left:8px solid rgba(255,255,255,.8);border-top:5px solid transparent;border-bottom:5px solid transparent}
+.trk button.on{color:#fff}.trk button.on .tn{color:#9cc0ff}
+.chi{display:block;margin:38px 0 6px}
+.mus{display:flex;gap:16px;padding:16px 0;border-top:1px solid rgba(255,255,255,.08)}
+.mus img,.mus .ini{flex:none;width:64px;height:64px;border-radius:50%;object-fit:cover}
+.mus .ini{display:flex;align-items:center;justify-content:center;background:rgba(150,190,255,.14);font-family:"Unbounded",var(--font);font-weight:300;font-size:15px;letter-spacing:.06em;color:rgba(255,255,255,.8)}
+.mus b{display:block;font-family:"Unbounded",var(--font);font-weight:300;font-size:15px;text-transform:uppercase}.mus .tiny{display:block;margin:5px 0 8px}.mus .par{margin:0}
 button.gio{display:block;width:100%;text-align:left;background:none;color:inherit;font:inherit}button.gio span,button.gio b{display:block}.bisl{display:block;margin:14px 0 0}.bisl+.scal{margin-top:4px}
 .scal{margin:10px 0 0;padding-left:1.5em;font-size:15px;line-height:1.75;color:rgba(255,255,255,.9)}.scal li::marker{color:rgba(255,255,255,.45);font-size:12px}.scal .bis{list-style:none;margin:10px 0 2px -1.5em;font-family:"Unbounded",var(--font);font-weight:300;font-size:10.5px;letter-spacing:.16em;text-transform:lowercase;color:rgba(255,255,255,.6)}
 #sez .sback{width:auto;padding:0 14px 0 8px;display:flex;align-items:center;gap:6px;font-family:"Unbounded",var(--font);font-weight:300;font-size:10.5px;letter-spacing:.14em;text-transform:lowercase;color:rgba(255,255,255,.8)}
@@ -338,7 +367,7 @@ button.gio{display:block;width:100%;text-align:left;background:none;color:inheri
       <div class="in"><span class="tiny">un invito</span><p class="ilead">L’ispirazione, ossigeno per l’anima.</p><p class="ipar">In queste pagine ho raccolto alcune delle cose che, nel tempo, hanno dato e continuano a dare ossigeno alla mia vita. Pensieri, incontri, parole, immagini, suoni ed emozioni che hanno acceso qualcosa dentro di me.</p><p class="ipar">Ho scelto di condividerli perché credo che l’ispirazione, come il respiro, sia ancora più preziosa quando diventa un’esperienza comune.</p><span class="tiny">paolo buonvino</span></div>
     </section>
     <a class="door d-musiche photo" href="#musiche">
-      <img class="bg" src="img/p-musiche.jpg" alt="" style="object-position:50% 30%">
+      <img class="bg" src="img/p-lab.jpg" alt="" style="object-position:42% 50%">
       <div class="amb"></div>
       <div class="art" data-art="musiche"></div>
       <div class="in"><span class="tiny">01</span><h2 class="word">Il concerto</h2></div>
@@ -350,7 +379,7 @@ button.gio{display:block;width:100%;text-align:left;background:none;color:inheri
       <div class="in"><span class="tiny">02</span><h2 class="word sm">Meditazione e respiro</h2></div>
     </a>
     <a class="door knock" href="#laboratorio" id="tolab" aria-label="Interagisci con la musica: entra">
-      <div class="under"><img class="bg b1" src="img/p-lab.jpg" alt="" style="object-position:42% 50%"><img class="bg b2" src="img/p-respiro.jpg" alt="" style="object-position:40% 50%"><div class="amb"></div></div>
+      <div class="under"><img class="bg b1" src="img/p-musiche.jpg" alt="" style="object-position:50% 30%"><img class="bg b2" src="img/p-respiro.jpg" alt="" style="object-position:40% 50%"><div class="amb"></div></div>
       <div class="in"><span class="tiny">interagisci e gioca con la musica</span><h2 class="word big" aria-label="Interagisci"><span class="r"><i>I</i><i>N</i><i>T</i><i>E</i></span><span class="r"><i>R</i><i>A</i><i>G</i><i>I</i></span><span class="r"><i>S</i><i>C</i><i>I</i></span></h2><span class="tiny">metti le cuffie</span></div>
       <span class="enter" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
     </a>
@@ -437,7 +466,7 @@ document.addEventListener('dblclick',function(e){e.preventDefault();},{passive:f
 document.addEventListener('contextmenu',function(e){e.preventDefault();});
 
 /* ---- Versione e aggiornamento: l'app salvata sulla Home tiene in memoria la pagina vecchia ---- */
-var BUILD='78', updBtn=document.getElementById('upd');
+var BUILD='79', updBtn=document.getElementById('upd');
 document.getElementById('ver').textContent=BUILD;
 function fresh(){ location.replace(location.pathname+'?v='+Date.now()+location.hash); }
 function checkVersion(){
@@ -650,7 +679,7 @@ function anniInit(){
 /* insieme: la cartina dei concerti. Ogni punto è una sera in cui qualcuno del pubblico ha improvvisato; lo tocchi, la cartina si avvicina, e lì si ascolterà quella musica.
    Per ora i luoghi sono di prova e le registrazioni non ci sono */
 var IT=[[[6.6,45.1],[6.9,45.9],[8.5,46.4],[10.4,46.9],[12.2,47.0],[13.7,46.5],[13.8,45.6],[13.1,45.7],[12.3,45.3],[12.4,44.2],[13.6,43.5],[14.2,42.4],[15.2,41.9],[16.2,41.8],[15.9,41.5],[17.0,41.0],[18.5,40.1],[18.3,39.8],[17.1,40.5],[16.6,39.9],[17.1,39.0],[16.5,38.3],[15.7,37.9],[15.6,38.2],[16.1,39.0],[15.6,40.1],[14.7,40.6],[14.2,40.8],[13.0,41.2],[12.2,41.8],[11.1,42.4],[10.5,42.9],[10.3,43.5],[9.8,44.1],[8.9,44.4],[8.2,44.0],[7.5,43.8],[7.0,44.2]],[[12.4,38.0],[13.3,38.2],[15.6,38.3],[15.2,37.5],[15.3,36.7],[14.3,37.0],[12.9,37.6]],[[8.2,40.9],[9.2,41.3],[9.8,40.5],[9.6,39.2],[9.0,39.0],[8.4,39.2],[8.5,40.3]]];
-var LUOGHI=[['Fiesso Umbertiano',11.60,44.96,'8 luglio 2026','fiesso'],['Camerino',13.07,43.14,'27 settembre 2026','camerino'],['Bari',16.87,41.12,'6 novembre 2026','bari'],['Lecce',18.17,40.35,'28 novembre 2026','lecce']];
+var LUOGHI=[['Cantagallo',11.08,44.02,'27 giugno 2026','cantagallo'],['Fiesso Umbertiano',11.60,44.96,'8 luglio 2026','fiesso'],['Camerino',13.07,43.14,'27 settembre 2026','camerino'],['Bari',16.87,41.12,'6 novembre 2026','bari'],['Lecce',18.17,40.35,'28 novembre 2026','lecce']];
 function mapXY(lo,la){ return [(lo-6.2)*0.743*30+6,(47.3-la)*30+6]; }
 function mapHtml(){
   var s='<svg id="mp" viewBox="0 0 292 334" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" stroke-linecap="round">';
@@ -662,9 +691,9 @@ function mapInit(){
   var svg=document.getElementById('mp'), card=document.getElementById('mcard'), cur=-1;
   svg.addEventListener('click',function(e){ var gEl=e.target.closest('.pin'), i=gEl?+gEl.getAttribute('data-i'):-1;
     [].forEach.call(svg.querySelectorAll('.pin'),function(x){ x.classList.remove('on'); });
-    if(i<0||i===cur){ cur=-1; svg.style.transform='none'; card.innerHTML='<span class="tiny">tocca un punto sulla mappa</span><b>Scegli una città e ascolta</b>'; return; }
+    if(i<0||i===cur){ plStop(); cur=-1; svg.style.transform='none'; card.innerHTML='<span class="tiny">tocca un punto sulla mappa</span><b>Scegli una città e ascolta</b>'; return; }
     cur=i; gEl.classList.add('on'); var c=mapXY(LUOGHI[i][1],LUOGHI[i][2]); svg.style.transformOrigin=(c[0]/292*100)+'% '+(c[1]/334*100)+'%'; svg.style.transform='scale(2.3)';
-    card.innerHTML='<span class="tiny">'+esc(LUOGHI[i][0].toLowerCase())+' · '+esc(LUOGHI[i][3])+'</span><b>Il gioco del compositore</b><audio controls preload="metadata" src="giochi/'+LUOGHI[i][4]+'.m4a"></audio>'; card.scrollIntoView({block:'nearest',behavior:'smooth'}); });
+    plStop(); card.innerHTML='<span class="tiny">'+esc(LUOGHI[i][0].toLowerCase())+' · '+esc(LUOGHI[i][3])+'</span>'+plHtml('giochi/'+LUOGHI[i][4]+'.m4a','Il gioco del compositore'); plInit(card); card.scrollIntoView({block:'nearest',behavior:'smooth'}); });
   [].forEach.call(document.querySelectorAll('.gio'),function(b){ b.addEventListener('click',function(){ var pin=svg.querySelector('.pin[data-i="'+b.getAttribute('data-i')+'"]'); if(pin&&!pin.classList.contains('on')) pin.dispatchEvent(new MouseEvent('click',{bubbles:true})); document.getElementById('mapv').scrollIntoView({block:'start',behavior:'smooth'}); }); });
 }
 var vSez=document.getElementById('sez'), szEl=document.getElementById('sz');
@@ -676,25 +705,49 @@ function sezHint(id){
     var off=function(){ if(Date.now()-sezHintT>900) sezHintEl.classList.remove('on'); }; vSez.addEventListener('pointerdown',off,{passive:true}); vSez.addEventListener('scroll',off,{passive:true}); window.addEventListener('hashchange',function(){ if(!SEZ[location.hash.slice(1)]) sezHintEl.classList.remove('on'); }); }
   var txt=SEZHINT[id]||''; sezHintEl.textContent=txt; sezHintT=Date.now(); sezHintEl.classList.toggle('on',!!txt); clearTimeout(sezHint.tm); sezHint.tm=setTimeout(function(){ sezHintEl.classList.remove('on'); },9000);
 }
+/* lettore: un tasto grande, una barra da toccare o trascinare, i tempi. Ne suona uno alla volta */
+var plCur=null;
+function plFmt(t){ if(!isFinite(t)) return '\u2013:\u2013\u2013'; t=Math.max(0,Math.round(t)); return Math.floor(t/60)+':'+('0'+t%60).slice(-2); }
+function plHtml(src,title){ return '<div class="plr'+(src?'':' none')+'" data-src="'+(src||'')+'"><button type="button" class="plb" aria-label="Riproduci o metti in pausa"></button><div class="plm"><b class="pln">'+esc(title)+'</b><div class="plbar"><i></i></div><div class="plt"><span class="plc">'+(src?'0:00':'registrazione in arrivo')+'</span><span class="pld">'+(src?'\u2013:\u2013\u2013':'')+'</span></div></div></div>'; }
+function plStop(){ if(plCur){ try{ plCur.a.pause(); }catch(e){} plCur.el.classList.remove('on'); plCur=null; } }
+function plInit(root){ [].forEach.call(root.querySelectorAll('.plr'),function(el){ if(el._pl) return; el._pl=1;
+  var a=null, btn=el.querySelector('.plb'), bar=el.querySelector('.plbar'), fill=bar.firstChild, c=el.querySelector('.plc'), d=el.querySelector('.pld');
+  function ensure(){ var src=el.getAttribute('data-src'); if(!src) return null; if(a&&a._src===src) return a; if(a){ try{ a.pause(); }catch(e){} } a=new Audio(src); a._src=src; a.preload='metadata';
+    a.addEventListener('loadedmetadata',function(){ d.textContent=plFmt(a.duration); }); a.addEventListener('timeupdate',function(){ c.textContent=plFmt(a.currentTime); fill.style.width=(a.duration?100*a.currentTime/a.duration:0)+'%'; });
+    a.addEventListener('ended',function(){ el.classList.remove('on'); fill.style.width='0%'; c.textContent='0:00'; if(el._next) el._next(); }); return a; }
+  el._load=function(src,play){ if(plCur&&plCur.el===el) plStop(); el.setAttribute('data-src',src||''); el.classList.toggle('none',!src); fill.style.width='0%'; c.textContent=src?'0:00':'registrazione in arrivo'; d.textContent=src?'\u2013:\u2013\u2013':''; if(src){ ensure(); if(play) btn.click(); } };
+  btn.addEventListener('click',function(){ var x=ensure(); if(!x) return; if(x.paused){ if(plCur&&plCur.el!==el) plStop(); var pr=x.play(); if(pr&&pr.catch) pr.catch(function(){}); el.classList.add('on'); plCur={a:x,el:el}; } else { x.pause(); el.classList.remove('on'); } });
+  function seek(e){ var x=ensure(); if(!x||!x.duration) return; var r=bar.getBoundingClientRect(); x.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*x.duration; }
+  bar.addEventListener('pointerdown',function(e){ try{ bar.setPointerCapture(e.pointerId); }catch(_){ } seek(e); bar._d=1; }); bar.addEventListener('pointermove',function(e){ if(bar._d) seek(e); }); bar.addEventListener('pointerup',function(){ bar._d=0; }); bar.addEventListener('pointercancel',function(){ bar._d=0; });
+  if(el.getAttribute('data-src')) ensure(); }); }
+window.addEventListener('hashchange',function(){ plStop(); });
+/* il concerto: la scaletta è un lettore. I brani senza file dicono che la registrazione arriva */
+var BRANI=[['Intro',''],['Fatima',''],['Where Are You?',''],['A casa tutti bene: Una nuova alba, Risvegli, Sconvolti',''],['Caos calmo',''],['Le cose non dette',''],['Eppure sentire',''],['L’ultimo bacio',''],['Apertura',''],['Il gioco del compositore','giochi/lecce.m4a'],['I Medici: Dulcis amor, Decadence',''],['Renaissance',''],['L’amante perduto',''],['Human Rights',''],['Pizzini',''],['Dio ride',''],['L’incanto sospeso','']];
+var MUSICI=[['Paolo Buonvino','pianoforte','img/m-paolo.jpg','Compositore, pianista e direttore d’orchestra. Da quasi trent’anni scrive musica per il cinema, la televisione e il teatro.'],['Pasquale Laino','sassofoni e clarinetto','','Sassofonista e compositore. Cofondatore dei Klezroym e del quartetto di sassofoni Arundo Donax, scrive anche per il cinema e la televisione.'],['Francesco Coia','elettronica','img/m-francesco.jpg','Compositore e sound designer. Lavora alla musica per il cinema e, nei concerti, all’elettronica.']];
+function concertoHtml(){
+  var h='<div class="chero" aria-hidden="true"><img src="img/p-lab.jpg" alt=""></div>';
+  h+='<div class="cplay"><span class="tiny">lecce · 28 novembre 2026</span>'+plHtml(BRANI[0][1],BRANI[0][0])+'<ol class="trk" id="trk">'+BRANI.map(function(b,i){ return '<li><button type="button" data-i="'+i+'"'+(i?'':' class="on"')+'><span class="tn">'+(i+1)+'</span><span class="tt">'+esc(b[0])+'</span>'+(b[1]?'<span class="tp" aria-hidden="true"></span>':'')+'</button></li>'; }).join('')+'</ol></div>';
+  h+='<span class="tiny chi">chi ha suonato</span>'+MUSICI.map(function(m){ return '<div class="mus">'+(m[2]?'<img src="'+m[2]+'" alt="">':'<span class="ini" aria-hidden="true">'+esc(m[0].split(' ').map(function(w){ return w[0]; }).join(''))+'</span>')+'<div><b>'+esc(m[0])+'</b><span class="tiny">'+esc(m[1])+'</span><p class="par">'+esc(m[3])+'</p></div></div>'; }).join('');
+  return h+'<a class="tiny lnk" target="_blank" rel="noopener" href="https://open.spotify.com/playlist/37i9dQZF1DZ06evO4dUBlR">la musica di Paolo su Spotify →</a>';
+}
+function concInit(){ var pl=szEl.querySelector('.cplay .plr'), list=document.getElementById('trk'); if(!pl||!list) return; var cur=0;
+  function set(i,play){ cur=i; [].forEach.call(list.querySelectorAll('button'),function(b,k){ b.classList.toggle('on',k===i); }); pl.querySelector('.pln').textContent=BRANI[i][0]; pl._load(BRANI[i][1],play); }
+  list.addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) set(+b.getAttribute('data-i'),true); });
+  pl._next=function(){ for(var k=cur+1;k<BRANI.length;k++) if(BRANI[k][1]){ set(k,true); return; } }; }
 function showSez(id){
-  var s=SEZ[id], h='';
+  var s=SEZ[id], h=''; plStop(); vSez.classList.toggle('concerto',id==='musiche');
   h+='<span class="tiny">'+s.n+'</span><h2 class="word">'+esc(s.t)+'</h2><p class="lead">'+esc(s.lead)+'</p>';
   (s.p||[]).forEach(function(x){ h+='<p class="par">'+esc(x)+'</p>'; });
   (s.rows||[]).forEach(function(r){ h+='<div class="rowi"><span class="tiny">'+esc(r[0])+'</span><b>'+esc(r[1])+'</b><span class="tiny soon">presto</span></div>'; });
   if(s.garden) h+='<div class="gar"><button type="button" class="upd press" id="gnear">vicino a me</button><form id="gform"><input id="gq" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="oppure una città" aria-label="Cerca una città"></form></div><p class="tiny" id="gmsg"></p><div id="glist"></div><p class="tiny gcred">dati © openstreetmap</p>';
-  if(s.music) h+='<div class="rowi"><span class="tiny">la scaletta · lecce, 28 novembre 2026</span><ol class="scal"><li>Intro</li><li>Fatima</li><li>Where Are You?</li><li>A casa tutti bene: Una nuova alba, Risvegli, Sconvolti</li><li>Caos calmo</li><li>Le cose non dette</li><li>Eppure sentire</li><li>L’ultimo bacio</li><li>Apertura</li><li>Il gioco del compositore</li><li>I Medici: Dulcis amor, Decadence</li><li>Renaissance</li><li>L’amante perduto</li><li>Human Rights</li><li>Pizzini</li></ol><span class="tiny bisl">bis</span><ol class="scal" start="16"><li>Dio ride</li><li>L’incanto sospeso</li></ol></div>'
-    +'<div class="rowi"><span class="tiny">riascolta</span><b>Le registrazioni del concerto</b><span class="tiny soon">presto</span></div>'
-    +'<div class="rowi"><span class="tiny">pianoforte</span><b>Paolo Buonvino</b><p class="par">Compositore, pianista e direttore d’orchestra. Da quasi trent’anni scrive musica per il cinema, la televisione e il teatro.</p></div>'
-    +'<div class="rowi"><span class="tiny">sassofoni e clarinetto</span><b>Pasquale Laino</b><p class="par">Sassofonista e compositore. Cofondatore dei Klezroym e del quartetto di sassofoni Arundo Donax, scrive anche per il cinema e la televisione.</p></div>'
-    +'<div class="rowi"><span class="tiny">elettronica</span><b>Francesco Coia</b><p class="par">Compositore e sound designer. Lavora alla musica per il cinema e, nei concerti, all’elettronica.</p></div>'
-    +'<a class="tiny lnk" target="_blank" rel="noopener" href="https://open.spotify.com/playlist/37i9dQZF1DZ06evO4dUBlR">la musica di Paolo su Spotify →</a>';
+  if(s.music) h+=concertoHtml();
   if(s.breath) h=h+'<div class="bbox" id="bbox"><div class="bstage"><div class="bring" id="bring"></div><span class="tiny" id="blab"></span></div><div id="bquo"></div><button type="button" class="upd press" id="bgo">inizia</button><span class="tiny bnote">dura tre minuti</span><label class="hapl" aria-hidden="true"><input type="checkbox" switch id="hap" tabindex="-1"></label></div>';
   if(s.tac) h='<div class="deskv" id="deskv"><div class="desk" id="desk">'+TAC.map(function(f){ return '<img src="img/'+f[0]+'" alt="" style="left:'+f[1]+'px;top:'+f[2]+'px;width:'+f[3]+'px;transform:rotate('+f[4]+'deg)">'; }).join('')+'</div></div><div class="deskh" id="deskh"><span class="tiny">'+s.n+'</span><h2 class="word">'+esc(s.t)+'</h2></div>';
   if(s.anni) h='<div class="yrw"><div class="yr" id="yr">1997</div></div>'+h+'<div class="rcs">'+ANNI.map(function(a,i){ return '<div class="rc'+(i%2?' r':'')+'" data-y="'+a[0]+'" style="width:'+[66,54,72,58,62][i%5]+'%;margin-top:'+[40,-30,70,10,-10][i%5]+'px"><div class="rp"><b>'+esc(a[1])+'</b></div><span class="tiny">'+a[0]+(a[2]?' · '+esc(a[2].toLowerCase()):'')+'</span><b class="rt">'+esc(a[1])+'</b>'+(a[4]?'<span class="tiny rn">'+esc(a[4])+'</span>':'')+'</div>'; }).join('')+'</div><p class="tiny gcred">elenco e locandine da wikipedia · da rivedere</p>';
   if(s.map) h+=mapHtml();
   vSez.onscroll=null; vSez.classList.remove('breathing'); vSez.classList.remove('quote');
   vSez.classList.toggle('full',!!s.tac);
-  breathStop(); szEl.innerHTML=h; vSez.scrollTop=0; if(s.tac) tacInit(); sezHint(id);
+  breathStop(); szEl.innerHTML=h; vSez.scrollTop=0; plInit(szEl); if(s.music) concInit(); if(s.tac) tacInit(); sezHint(id);
   if(s.garden) gardenInit(); if(s.breath) breathInit(); if(s.anni) anniInit(); if(s.map) mapInit();
 }
 /* giardini: parchi e giardini veri intorno a un punto, presi da OpenStreetMap. La posizione si chiede solo quando tocchi il tasto */
