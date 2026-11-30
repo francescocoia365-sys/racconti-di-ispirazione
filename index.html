@@ -90,6 +90,9 @@ body{height:100%;width:100%}
 .chaprow button{flex:none;background:none;padding:8px 0;font-family:"Unbounded",var(--font);font-weight:300;font-size:10px;letter-spacing:.14em;text-transform:lowercase;color:rgba(255,255,255,.5);white-space:nowrap;transition:color .3s}
 .chaprow button.on{color:#fff}
 .d-musiche .in,.d-partiture .in{bottom:calc(96px + var(--sb))}
+#mcard audio{display:block;width:100%;margin-top:12px}
+button.gio{display:block;width:100%;text-align:left;background:none;color:inherit;font:inherit}button.gio span,button.gio b{display:block}.bisl{display:block;margin:14px 0 0}.bisl+.scal{margin-top:4px}
+.scal{margin:10px 0 0;padding-left:1.5em;font-size:15px;line-height:1.75;color:rgba(255,255,255,.9)}.scal li::marker{color:rgba(255,255,255,.45);font-size:12px}.scal .bis{list-style:none;margin:10px 0 2px -1.5em;font-family:"Unbounded",var(--font);font-weight:300;font-size:10.5px;letter-spacing:.16em;text-transform:lowercase;color:rgba(255,255,255,.6)}
 #sez .sback{width:auto;padding:0 14px 0 8px;display:flex;align-items:center;gap:6px;font-family:"Unbounded",var(--font);font-weight:300;font-size:10.5px;letter-spacing:.14em;text-transform:lowercase;color:rgba(255,255,255,.8)}
 #sez.breathing .bnote{visibility:visible;position:absolute;left:0;right:0;bottom:calc(96px + var(--sb));margin:auto;color:rgba(190,215,255,.6)}
 @keyframes swp{0%,100%{transform:translateX(-4px);opacity:.5}50%{transform:translateX(6px);opacity:1}}
@@ -434,7 +437,7 @@ document.addEventListener('dblclick',function(e){e.preventDefault();},{passive:f
 document.addEventListener('contextmenu',function(e){e.preventDefault();});
 
 /* ---- Versione e aggiornamento: l'app salvata sulla Home tiene in memoria la pagina vecchia ---- */
-var BUILD='77', updBtn=document.getElementById('upd');
+var BUILD='78', updBtn=document.getElementById('upd');
 document.getElementById('ver').textContent=BUILD;
 function fresh(){ location.replace(location.pathname+'?v='+Date.now()+location.hash); }
 function checkVersion(){
@@ -543,7 +546,7 @@ var SEZ={
   taccuino:{n:'04',t:'Pagine dal mio taccuino',lead:'Frammenti, pensieri, intuizioni. Un modo di custodire ciò che nasce.',tac:true},
   letture:{n:'05',t:'Letture che mi hanno ispirato',lead:'Parole che lasciano un segno, aprono strade, ci cambiano un poco.',rows:[['letture','Libri, pagine e brevi commenti personali']]},
   giardini:{n:'06',t:'Giardini che ispirano',lead:'Un invito a cercare bellezza anche fuori dalle pagine.',garden:true},
-  insieme:{n:'06',t:'I giochi del compositore',lead:'Durante i miei concerti invito una persona del pubblico a improvvisare con me.',p:['Ogni incontro dà vita a una musica che prima non esisteva. Qui puoi riascoltarle, città per città.'],map:true},
+  insieme:{n:'06',t:'I giochi del compositore',lead:'Durante i miei concerti invito una persona del pubblico a improvvisare con me.',p:['Ogni incontro dà vita a una musica che prima non esisteva. Tocca una città sulla mappa, oppure sceglila dall’elenco sotto, e premi play.'],map:true},
   partiture:{n:'07',t:'Suona la mia musica',lead:'La musica è anche un gesto che passa di mano in mano.',p:['Qui troverai alcune mie partiture in PDF: si aprono e le puoi salvare dove vuoi.'],rows:[['partitura','Le cose non dette'],['partitura','Come fratelli'],['da «i medici»','Love for Duty'],['partitura','Dio ride']]},
   anni:{n:'10',t:'Negli anni',lead:'Film, serie, dischi, palcoscenici: quasi trent’anni di musica.',anni:true},
   voci:{n:'08',t:'Lascia il tuo commento',lead:'Un concerto non finisce con l’ultima nota.',p:['Se qualcosa ti ha emozionato, sorpreso o fatto riflettere, potrai raccontarlo qui: un pensiero, un racconto, un disegno.'],rows:[['lascia un pensiero','I vostri messaggi e le vostre ispirazioni']]}
@@ -647,21 +650,22 @@ function anniInit(){
 /* insieme: la cartina dei concerti. Ogni punto è una sera in cui qualcuno del pubblico ha improvvisato; lo tocchi, la cartina si avvicina, e lì si ascolterà quella musica.
    Per ora i luoghi sono di prova e le registrazioni non ci sono */
 var IT=[[[6.6,45.1],[6.9,45.9],[8.5,46.4],[10.4,46.9],[12.2,47.0],[13.7,46.5],[13.8,45.6],[13.1,45.7],[12.3,45.3],[12.4,44.2],[13.6,43.5],[14.2,42.4],[15.2,41.9],[16.2,41.8],[15.9,41.5],[17.0,41.0],[18.5,40.1],[18.3,39.8],[17.1,40.5],[16.6,39.9],[17.1,39.0],[16.5,38.3],[15.7,37.9],[15.6,38.2],[16.1,39.0],[15.6,40.1],[14.7,40.6],[14.2,40.8],[13.0,41.2],[12.2,41.8],[11.1,42.4],[10.5,42.9],[10.3,43.5],[9.8,44.1],[8.9,44.4],[8.2,44.0],[7.5,43.8],[7.0,44.2]],[[12.4,38.0],[13.3,38.2],[15.6,38.3],[15.2,37.5],[15.3,36.7],[14.3,37.0],[12.9,37.6]],[[8.2,40.9],[9.2,41.3],[9.8,40.5],[9.6,39.2],[9.0,39.0],[8.4,39.2],[8.5,40.3]]];
-var LUOGHI=[['Milano',9.19,45.46],['Torino',7.68,45.07],['Bologna',11.34,44.49],['Firenze',11.25,43.77],['Roma',12.5,41.9],['Napoli',14.27,40.85],['Bari',16.87,41.12],['Catania',15.09,37.5],['Palermo',13.36,38.12],['Cagliari',9.11,39.22]];
+var LUOGHI=[['Fiesso Umbertiano',11.60,44.96,'8 luglio 2026','fiesso'],['Camerino',13.07,43.14,'27 settembre 2026','camerino'],['Bari',16.87,41.12,'6 novembre 2026','bari'],['Lecce',18.17,40.35,'28 novembre 2026','lecce']];
 function mapXY(lo,la){ return [(lo-6.2)*0.743*30+6,(47.3-la)*30+6]; }
 function mapHtml(){
   var s='<svg id="mp" viewBox="0 0 292 334" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" stroke-linecap="round">';
   IT.forEach(function(poly){ var p=poly.map(function(q){ return mapXY(q[0],q[1]); }), n=p.length, d='M'+((p[n-1][0]+p[0][0])/2).toFixed(1)+' '+((p[n-1][1]+p[0][1])/2).toFixed(1); for(var i=0;i<n;i++){ var a=p[i], b=p[(i+1)%n]; d+='Q'+a[0].toFixed(1)+' '+a[1].toFixed(1)+' '+((a[0]+b[0])/2).toFixed(1)+' '+((a[1]+b[1])/2).toFixed(1); } s+='<path d="'+d+'Z" opacity=".5" vector-effect="non-scaling-stroke"/>'; });
   LUOGHI.forEach(function(l,i){ var c=mapXY(l[1],l[2]); s+='<g class="pin" data-i="'+i+'"><circle cx="'+c[0].toFixed(1)+'" cy="'+c[1].toFixed(1)+'" r="14" stroke="none" fill="transparent"/><circle cx="'+c[0].toFixed(1)+'" cy="'+c[1].toFixed(1)+'" r="4.5" vector-effect="non-scaling-stroke"/><circle cx="'+c[0].toFixed(1)+'" cy="'+c[1].toFixed(1)+'" r="1.3" fill="currentColor" stroke="none"/></g>'; });
-  return '<div class="mapv" id="mapv">'+s+'</svg></div><div class="rowi" id="mcard"><span class="tiny">tocca un punto</span><b>Le improvvisazioni, città per città</b><span class="tiny soon">luoghi di prova · registrazioni presto</span></div>';
+  return '<div class="mapv" id="mapv">'+s+'</svg></div><div class="rowi" id="mcard"><span class="tiny">tocca un punto sulla mappa</span><b>Scegli una città e ascolta</b></div>'+LUOGHI.map(function(l,i){ return '<button type="button" class="rowi gio" data-i="'+i+'"><span class="tiny">'+esc(l[3])+'</span><b>'+esc(l[0])+'</b></button>'; }).join('');
 }
 function mapInit(){
   var svg=document.getElementById('mp'), card=document.getElementById('mcard'), cur=-1;
   svg.addEventListener('click',function(e){ var gEl=e.target.closest('.pin'), i=gEl?+gEl.getAttribute('data-i'):-1;
     [].forEach.call(svg.querySelectorAll('.pin'),function(x){ x.classList.remove('on'); });
-    if(i<0||i===cur){ cur=-1; svg.style.transform='none'; card.innerHTML='<span class="tiny">tocca un punto</span><b>Le improvvisazioni, città per città</b><span class="tiny soon">luoghi di prova · registrazioni presto</span>'; return; }
+    if(i<0||i===cur){ cur=-1; svg.style.transform='none'; card.innerHTML='<span class="tiny">tocca un punto sulla mappa</span><b>Scegli una città e ascolta</b>'; return; }
     cur=i; gEl.classList.add('on'); var c=mapXY(LUOGHI[i][1],LUOGHI[i][2]); svg.style.transformOrigin=(c[0]/292*100)+'% '+(c[1]/334*100)+'%'; svg.style.transform='scale(2.3)';
-    card.innerHTML='<span class="tiny">'+esc(LUOGHI[i][0].toLowerCase())+' · data da aggiungere</span><b>Una musica nata quella sera</b><span class="tiny soon">registrazione presto</span>'; });
+    card.innerHTML='<span class="tiny">'+esc(LUOGHI[i][0].toLowerCase())+' · '+esc(LUOGHI[i][3])+'</span><b>Il gioco del compositore</b><audio controls preload="metadata" src="giochi/'+LUOGHI[i][4]+'.m4a"></audio>'; card.scrollIntoView({block:'nearest',behavior:'smooth'}); });
+  [].forEach.call(document.querySelectorAll('.gio'),function(b){ b.addEventListener('click',function(){ var pin=svg.querySelector('.pin[data-i="'+b.getAttribute('data-i')+'"]'); if(pin&&!pin.classList.contains('on')) pin.dispatchEvent(new MouseEvent('click',{bubbles:true})); document.getElementById('mapv').scrollIntoView({block:'start',behavior:'smooth'}); }); });
 }
 var vSez=document.getElementById('sez'), szEl=document.getElementById('sz');
 function esc(x){ return String(x).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
@@ -678,7 +682,7 @@ function showSez(id){
   (s.p||[]).forEach(function(x){ h+='<p class="par">'+esc(x)+'</p>'; });
   (s.rows||[]).forEach(function(r){ h+='<div class="rowi"><span class="tiny">'+esc(r[0])+'</span><b>'+esc(r[1])+'</b><span class="tiny soon">presto</span></div>'; });
   if(s.garden) h+='<div class="gar"><button type="button" class="upd press" id="gnear">vicino a me</button><form id="gform"><input id="gq" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="oppure una città" aria-label="Cerca una città"></form></div><p class="tiny" id="gmsg"></p><div id="glist"></div><p class="tiny gcred">dati © openstreetmap</p>';
-  if(s.music) h+='<div class="rowi"><span class="tiny">la scaletta</span><b>I brani della serata</b><span class="tiny soon">presto</span></div>'
+  if(s.music) h+='<div class="rowi"><span class="tiny">la scaletta · lecce, 28 novembre 2026</span><ol class="scal"><li>Intro</li><li>Fatima</li><li>Where Are You?</li><li>A casa tutti bene: Una nuova alba, Risvegli, Sconvolti</li><li>Caos calmo</li><li>Le cose non dette</li><li>Eppure sentire</li><li>L’ultimo bacio</li><li>Apertura</li><li>Il gioco del compositore</li><li>I Medici: Dulcis amor, Decadence</li><li>Renaissance</li><li>L’amante perduto</li><li>Human Rights</li><li>Pizzini</li></ol><span class="tiny bisl">bis</span><ol class="scal" start="16"><li>Dio ride</li><li>L’incanto sospeso</li></ol></div>'
     +'<div class="rowi"><span class="tiny">riascolta</span><b>Le registrazioni del concerto</b><span class="tiny soon">presto</span></div>'
     +'<div class="rowi"><span class="tiny">pianoforte</span><b>Paolo Buonvino</b><p class="par">Compositore, pianista e direttore d’orchestra. Da quasi trent’anni scrive musica per il cinema, la televisione e il teatro.</p></div>'
     +'<div class="rowi"><span class="tiny">sassofoni e clarinetto</span><b>Pasquale Laino</b><p class="par">Sassofonista e compositore. Cofondatore dei Klezroym e del quartetto di sassofoni Arundo Donax, scrive anche per il cinema e la televisione.</p></div>'
