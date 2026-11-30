@@ -469,7 +469,7 @@ document.addEventListener('dblclick',function(e){e.preventDefault();},{passive:f
 document.addEventListener('contextmenu',function(e){e.preventDefault();});
 
 /* ---- Versione e aggiornamento: l'app salvata sulla Home tiene in memoria la pagina vecchia ---- */
-var BUILD='80', updBtn=document.getElementById('upd');
+var BUILD='81', updBtn=document.getElementById('upd');
 document.getElementById('ver').textContent=BUILD;
 function fresh(){ location.replace(location.pathname+'?v='+Date.now()+location.hash); }
 function checkVersion(){
@@ -578,7 +578,7 @@ var SEZ={
   taccuino:{n:'04',t:'Pagine dal mio taccuino',lead:'Frammenti, pensieri, intuizioni. Un modo di custodire ciò che nasce.',tac:true},
   letture:{n:'05',t:'Letture che mi hanno ispirato',lead:'Parole che lasciano un segno, aprono strade, ci cambiano un poco.',rows:[['letture','Libri, pagine e brevi commenti personali']]},
   giardini:{n:'06',t:'Giardini che ispirano',lead:'Un invito a cercare bellezza anche fuori dalle pagine.',garden:true},
-  insieme:{n:'06',t:'I giochi del compositore',lead:'Durante i miei concerti invito una persona del pubblico a improvvisare con me.',p:['Ogni incontro dà vita a una musica che prima non esisteva. Tocca una città sulla mappa, oppure sceglila dall’elenco sotto, e premi play.'],map:true},
+  insieme:{n:'06',t:'I giochi del compositore',lead:'Durante i miei concerti invito a improvvisare con me una persona del pubblico che non è musicista e non ha mai suonato prima.',p:['Ogni incontro dà vita a una musica che prima non esisteva. Tocca una città sulla mappa, oppure sceglila dall’elenco sotto, e premi play.'],map:true},
   partiture:{n:'07',t:'Suona la mia musica',lead:'La musica è anche un gesto che passa di mano in mano.',p:['Qui troverai alcune mie partiture in PDF: si aprono e le puoi salvare dove vuoi.'],rows:[['partitura','Le cose non dette'],['partitura','Come fratelli'],['da «i medici»','Love for Duty'],['partitura','Dio ride']]},
   anni:{n:'10',t:'Negli anni',lead:'Film, serie, dischi, palcoscenici: quasi trent’anni di musica.',anni:true},
   voci:{n:'08',t:'Lascia il tuo commento',lead:'Un concerto non finisce con l’ultima nota.',p:['Se qualcosa ti ha emozionato, sorpreso o fatto riflettere, potrai raccontarlo qui: un pensiero, un racconto, un disegno.'],rows:[['lascia un pensiero','I vostri messaggi e le vostre ispirazioni']]}
