@@ -101,6 +101,9 @@ body{height:100%;width:100%}
 .knock .enter{top:calc(12px + var(--st));bottom:auto;right:14px;border:0;color:rgba(255,255,255,.62)}
 .knock .n{position:absolute;z-index:1;top:calc(24px + var(--st));left:26px}
 @media (prefers-reduced-motion:reduce){.amb,.knock .under .b2{animation:none}}
+.ctitle{margin:0;font-family:"Unbounded",var(--font);font-weight:300;font-size:17px;line-height:1.2;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.9)}.ctitle .di{font-size:.62em;margin:0 .1em;vertical-align:.3em}
+.vfix{position:absolute;z-index:3;top:calc(52px + var(--st));left:14px;font-size:9px!important;opacity:.38}
+#blab{font-size:19px;letter-spacing:.12em;color:rgba(255,255,255,.92)}
 .di{font-size:.27em;letter-spacing:.16em;text-transform:lowercase;color:rgba(255,255,255,.62);margin-left:.5em}
 .ch{display:inline-block}
 .vword{position:absolute;z-index:1;left:50%;top:50%;margin:0;transform:translate(-50%,-50%) rotate(-90deg);font-family:"Unbounded",var(--font);font-weight:300;font-size:96px;line-height:1;letter-spacing:.01em;text-transform:uppercase;white-space:nowrap;will-change:transform}
@@ -186,7 +189,7 @@ body{height:100%;width:100%}
 #sez.quote .bnote{display:none}
 #sez.quote #bquo{padding:0}
 #sez.quote #bgo{position:absolute;bottom:calc(40px + var(--sb));background:none;color:rgba(255,255,255,.4)}
-#sez.breathing.dark .bstage{visibility:hidden}
+#sez.breathing #blab{font-size:22px}
 #sez.breathing #bgo{position:absolute;bottom:calc(40px + var(--sb));color:rgba(255,255,255,.28)}
 .bbox{margin:26px 0 40px}
 #sez.breathing{overflow:hidden}
@@ -306,76 +309,60 @@ body{height:100%;width:100%}
   <div class="swipehint" id="swipehint" aria-hidden="true"><span id="swipetxt">scorri</span><i></i></div>
   <div class="doors" id="doors">
     <header class="door photo">
-      <img class="bg" src="img/p-cover2.jpg" alt="Paolo Buonvino al pianoforte, solo sul palco, in un fascio di luce" style="object-position:50% 38%">
+      <img class="bg" src="img/p-cover3.jpg" alt="Paolo Buonvino al pianoforte, solo sul palco, in un fascio di luce" style="object-position:50% 38%">
       <div class="amb"></div>
-      <div class="in"><span class="tiny">paolo buonvino</span><h1 class="word">Racconti<span class="di">di</span><br>ispirazione</h1></div>
+      <div class="in"><h1 class="word">Paolo<br>Buonvino</h1><p class="ctitle">Racconti <span class="di">di</span> ispirazione</p></div>
+      <button id="upd" class="upd press vfix" type="button">versione <span id="ver"></span> · aggiorna</button>
     </header>
     <section class="door type d-invito">
       <div class="amb"></div>
       <div class="in"><span class="tiny">un invito</span><p class="ilead">L’ispirazione, ossigeno per l’anima.</p><p class="ipar">In queste pagine ho raccolto alcune delle cose che, nel tempo, hanno dato e continuano a dare ossigeno alla mia vita. Pensieri, incontri, parole, immagini, suoni ed emozioni che hanno acceso qualcosa dentro di me.</p><p class="ipar">Ho scelto di condividerli perché credo che l’ispirazione, come il respiro, sia ancora più preziosa quando diventa un’esperienza comune.</p><span class="tiny">paolo buonvino</span></div>
     </section>
-    <a class="door knock" href="#laboratorio" id="tolab" aria-label="Laboratorio: entra">
-      <div class="under"><img class="bg b1" src="img/p-lab.jpg" alt="" style="object-position:42% 50%"><img class="bg b2" src="img/p-respiro.jpg" alt="" style="object-position:40% 50%"><div class="amb"></div></div>
-      <div class="in"><span class="tiny">01</span><h2 class="word big" aria-label="Laboratorio"><span class="r"><i>L</i><i>A</i><i>B</i><i>O</i></span><span class="r"><i>R</i><i>A</i><i>T</i><i>O</i></span><span class="r"><i>R</i><i>I</i><i>O</i></span></h2></div>
-      <span class="enter" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
-    </a>
     <a class="door d-musiche photo" href="#musiche">
       <img class="bg" src="img/p-musiche.jpg" alt="" style="object-position:50% 30%">
       <div class="amb"></div>
       <div class="art" data-art="musiche"></div>
-      <div class="in"><span class="tiny">02</span><h2 class="word">Musiche</h2></div>
+      <div class="in"><span class="tiny">01</span><h2 class="word">Il concerto</h2></div>
     </a>
     <a class="door d-respiro type" href="#respiro">
       <img class="bg" src="img/p-respiro.jpg" alt="" style="object-position:40% 50%">
       <div class="amb"></div>
       <div class="art" data-art="respiro"></div>
-      <div class="in"><span class="tiny">03</span><h2 class="word sm">Respiro</h2></div>
+      <div class="in"><span class="tiny">02</span><h2 class="word sm">Meditazione e respiro</h2></div>
     </a>
     <a class="door d-taccuino photo" href="#taccuino">
       <img class="bg" src="img/p-taccuino.jpg" alt="" style="object-position:50% 40%">
       <div class="amb"></div>
       <div class="sheets"><img src="img/tac-1.jpg" alt="" style="left:-6%;top:30%;transform:rotate(-8deg)"><img src="img/tac-2.jpg" alt="" style="left:40%;top:20%;transform:rotate(6deg)"><img src="img/tac-4.jpg" alt="" style="left:58%;top:50%;transform:rotate(-4deg)"><img src="img/tac-5.jpg" alt="" style="left:10%;top:58%;transform:rotate(5deg)"></div>
       <div class="art" data-art="taccuino"></div>
-      <div class="in"><span class="tiny">04</span><h2 class="word">Taccuino</h2></div>
+      <div class="in"><span class="tiny">03</span><h2 class="word">Taccuino</h2></div>
     </a>
     <a class="door d-letture type" href="#letture">
       <img class="bg" src="img/p-letture.jpg" alt="" style="object-position:30% 50%">
       <div class="amb"></div>
       <div class="art" data-art="letture"></div>
-      <div class="in"><span class="tiny">05</span><h2 class="word">Letture</h2></div>
-    </a>
-    <a class="door d-giardini type" href="#giardini">
-      <div class="amb"></div>
-      <div class="art" data-art="giardini"></div>
-      <div class="in"><span class="tiny">06</span><h2 class="word">Giardini</h2></div>
+      <div class="in"><span class="tiny">04</span><h2 class="word">Letture</h2></div>
     </a>
     <a class="door d-insieme type" href="#insieme">
       <div class="amb"></div>
       <div class="art" data-art="insieme"></div>
-      <div class="in"><span class="tiny">07</span><h2 class="word sm">Insieme</h2></div>
+      <div class="in"><span class="tiny">05</span><h2 class="word sm">I giochi del compositore</h2></div>
     </a>
     <a class="door d-partiture type" href="#partiture">
       <div class="amb"></div>
       <div class="art" data-art="partiture"></div>
-      <div class="in"><span class="tiny">08</span><h2 class="word">Partiture</h2></div>
+      <div class="in"><span class="tiny">06</span><h2 class="word">Spartiti</h2></div>
     </a>
     <a class="door d-voci type" href="#voci">
       <div class="amb"></div>
       <div class="art" data-art="voci"></div>
-      <div class="in"><span class="tiny">09</span><h2 class="word">Voci</h2></div>
+      <div class="in"><span class="tiny">07</span><h2 class="word">Commenti</h2></div>
     </a>
-    <a class="door d-anni type" href="#anni">
-      <div class="amb"></div>
-      <div class="art" data-art="anni"></div>
-      <div class="in"><span class="tiny">10</span><h2 class="word">Negli anni</h2></div>
+    <a class="door knock" href="#laboratorio" id="tolab" aria-label="Interagisci con la musica: entra">
+      <div class="under"><img class="bg b1" src="img/p-lab.jpg" alt="" style="object-position:42% 50%"><img class="bg b2" src="img/p-respiro.jpg" alt="" style="object-position:40% 50%"><div class="amb"></div></div>
+      <div class="in"><span class="tiny">interagisci e gioca con la musica</span><h2 class="word big" aria-label="Interagisci"><span class="r"><i>I</i><i>N</i><i>T</i><i>E</i></span><span class="r"><i>R</i><i>A</i><i>G</i><i>I</i></span><span class="r"><i>S</i><i>C</i><i>I</i></span></h2><span class="tiny">metti le cuffie</span></div>
+      <span class="enter" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
     </a>
-    <section class="door type end">
-      <div class="in">
-        <span class="tiny">il racconto continua</span>
-        <p class="word">Ogni incontro può aprire<br>una nuova pagina</p>
-        <button id="upd" class="upd press" type="button">versione <span id="ver"></span> · aggiorna</button>
-      </div>
-    </section>
   </div>
 </section>
 
@@ -428,7 +415,7 @@ document.addEventListener('dblclick',function(e){e.preventDefault();},{passive:f
 document.addEventListener('contextmenu',function(e){e.preventDefault();});
 
 /* ---- Versione e aggiornamento: l'app salvata sulla Home tiene in memoria la pagina vecchia ---- */
-var BUILD='75', updBtn=document.getElementById('upd');
+var BUILD='76', updBtn=document.getElementById('upd');
 document.getElementById('ver').textContent=BUILD;
 function fresh(){ location.replace(location.pathname+'?v='+Date.now()+location.hash); }
 function checkVersion(){
@@ -472,7 +459,7 @@ if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitWords);
 /* ---- Porte: quella che arriva copre quella di prima; dentro, foto e parole si muovono a velocità diverse ---- */
 var doorsEl=document.getElementById('doors'), doorList=[].slice.call(doorsEl.children), doorRaf=0;
 (function(){ var h=document.getElementById('swipehint'), tx=document.getElementById('swipetxt'), last=-1, tm=0;      // la riga in basso segue la porta in cui sei
-  function set(){ var i=Math.round(doorsEl.scrollLeft/Math.max(1,doorsEl.clientWidth)); if(i===last) return; last=i; var d=doorList[i], lab=d&&d.id==='tolab', inv=d&&d.classList.contains('d-invito'), txt=i===0?'scorri':inv?'scorri ancora':lab?'tocca per entrare':'tocca per aprire'; h.style.opacity=0; clearTimeout(tm); tm=setTimeout(function(){ tx.textContent=txt; h.classList.toggle('tap',i>1); h.style.opacity=1; },last<0?0:350); }
+  function set(){ var i=Math.round(doorsEl.scrollLeft/Math.max(1,doorsEl.clientWidth)); if(i===last) return; last=i; var d=doorList[i], lab=d&&d.id==='tolab', inv=d&&d.classList.contains('d-invito'), lastD=i>=doorList.length-1, txt=i===0?'scorri':inv?'scorri ancora':lastD?(lab?'tocca per entrare':'tocca per aprire'):(lab?'tocca per entrare':'tocca per aprire')+' \u00b7 scorri per continuare'; h.style.opacity=0; clearTimeout(tm); tm=setTimeout(function(){ tx.textContent=txt; h.classList.toggle('tap',lastD); h.style.opacity=1; },last<0?0:350); }
   doorsEl.addEventListener('scroll',set,{passive:true}); set(); })();
 function layDoors(){
   doorRaf=0; var w=doorsEl.clientWidth||1, sl=doorsEl.scrollLeft;
@@ -522,15 +509,15 @@ var ART=(function(){
 })();
 var SEZ={
   invito:{n:'',t:'Un invito',lead:'L’ispirazione, ossigeno per l’anima.',p:['In queste pagine ho raccolto alcune delle cose che, nel tempo, hanno dato e continuano a dare ossigeno alla mia vita. Pensieri, incontri, parole, immagini, suoni ed emozioni che hanno acceso qualcosa dentro di me.','Ho scelto di condividerli perché credo che l’ispirazione, come il respiro, sia ancora più preziosa quando diventa un’esperienza comune.']},
-  musiche:{n:'02',t:'Musiche che mi ispirano',lead:'Suoni che accendono idee.',music:true},
-  respiro:{n:'03',t:'Respirare',lead:'Un luogo per rallentare. Ascoltare. Ritrovare spazio.',breath:true},
-  taccuino:{n:'04',t:'Pagine dal mio taccuino',lead:'Frammenti, pensieri, intuizioni. Un modo di custodire ciò che nasce.',tac:true},
-  letture:{n:'05',t:'Letture che mi hanno ispirato',lead:'Parole che lasciano un segno, aprono strade, ci cambiano un poco.',rows:[['letture','Libri, pagine e brevi commenti personali']]},
+  musiche:{n:'01',t:'Il concerto',lead:'Le musiche che avete ascoltato, e chi le ha suonate.',music:true},
+  respiro:{n:'02',t:'Meditazione e respiro',lead:'Un esercizio di respiro guidato, di tre minuti.',p:['Inspira dal naso per 4 secondi, trattieni per 4, espira piano per 6. Segui il cerchio e le parole sullo schermo: ti dicono quando.','Con le cuffie è meglio.'],breath:true},
+  taccuino:{n:'03',t:'Pagine dal mio taccuino',lead:'Frammenti, pensieri, intuizioni. Un modo di custodire ciò che nasce.',tac:true},
+  letture:{n:'04',t:'Letture che mi hanno ispirato',lead:'Parole che lasciano un segno, aprono strade, ci cambiano un poco.',rows:[['letture','Libri, pagine e brevi commenti personali']]},
   giardini:{n:'06',t:'Giardini che ispirano',lead:'Un invito a cercare bellezza anche fuori dalle pagine.',garden:true},
-  insieme:{n:'07',t:'La musica che nasce insieme',lead:'Durante i miei concerti invito una persona del pubblico a improvvisare.',p:['Ogni incontro dà vita a una composizione unica, che non esisteva prima di quel momento.'],map:true},
-  partiture:{n:'08',t:'Partiture da scaricare',lead:'La musica è anche un gesto che passa di mano in mano.',p:['Qui troverai alcune mie partiture da leggere, studiare e suonare.'],rows:[['da «dio ride» · piano solo','Oltre le nostre vie']]},
+  insieme:{n:'05',t:'I giochi del compositore',lead:'Durante i miei concerti invito una persona del pubblico a improvvisare con me.',p:['Ogni incontro dà vita a una musica che prima non esisteva. Qui puoi riascoltarle, città per città.'],map:true},
+  partiture:{n:'06',t:'Suona la mia musica',lead:'La musica è anche un gesto che passa di mano in mano.',p:['Qui troverai alcune mie partiture da leggere, studiare e suonare.'],rows:[['da «dio ride» · piano solo','Oltre le nostre vie']]},
   anni:{n:'10',t:'Negli anni',lead:'Film, serie, dischi, palcoscenici: quasi trent’anni di musica.',anni:true},
-  voci:{n:'09',t:'Le vostre voci',lead:'Un concerto non finisce con l’ultima nota.',p:['Se qualcosa ti ha emozionato, sorpreso o fatto riflettere, potrai raccontarlo qui: un pensiero, un racconto, un disegno.'],rows:[['lascia un pensiero','I vostri messaggi e le vostre ispirazioni']]}
+  voci:{n:'07',t:'Lascia il tuo commento',lead:'Un concerto non finisce con l’ultima nota.',p:['Se qualcosa ti ha emozionato, sorpreso o fatto riflettere, potrai raccontarlo qui: un pensiero, un racconto, un disegno.'],rows:[['lascia un pensiero','I vostri messaggi e le vostre ispirazioni']]}
 };
 /* respiro: una seduta guidata di tre minuti. Si inspira per 4 secondi e si espira per 6 (sei respiri al minuto):
    il cerchio si apre e si chiude, e un suono lungo sale e scende insieme al respiro. Alla fine resta una frase */
@@ -568,13 +555,14 @@ function breathInit(){
     if(!breath) return;
     if(breath.intro){                                   // prima, a tutto schermo: un giro di prova che mostra le tre fasi e fa sentire i tre segnali
       var d=(now-breath.t0)/1000, k=d<3?1:d<5.4?2:d<9?3:4, w=k===1?d/3:k===2?1:k===3?1-(d-5.4)/3.6:0, ee=w*w*(3-2*w);
-      if(k!==breath.ph){ breath.ph=k; if(k<4){ if(k!==2) phase(k===1); buzz(k); lab.textContent=DEMO[k-1][0]+' · '+DEMO[k-1][1]; } else lab.textContent='ora chiudi gli occhi'; }
+      if(k!==breath.ph){ breath.ph=k; if(k<4){ if(k!==2) phase(k===1); buzz(k); lab.textContent=DEMO[k-1][0]+' · '+DEMO[k-1][1]; } else lab.textContent='segui il cerchio'; }
       ring.style.transform='scale('+(0.5+0.5*ee)+')'; ring.style.opacity=k===4?Math.max(0,0.4-(d-9)*0.15):0.45+0.5*ee;
       if(d>12){ breath.intro=false; breath.t0=now; breath.ph=null; lab.textContent=''; vSez.classList.add('dark'); }
       breath.raf=requestAnimationFrame(tick); return;
     }
     var t=(now-breath.t0)/1000, CY=IN+HOLD+OUT, c=t%CY, ph=c<IN?1:c<IN+HOLD?2:3, u=ph===1?c/IN:ph===2?1:1-(c-IN-HOLD)/OUT, e=u*u*(3-2*u);
-    if(ph!==breath.ph){ breath.ph=ph; if(ph!==2) phase(ph===1); buzz(ph); lab.textContent=ph===1?'inspira':ph===2?'trattieni':'espira'; }
+    if(ph!==breath.ph){ breath.ph=ph; if(ph!==2) phase(ph===1); buzz(ph); }
+    var rem=Math.max(1,Math.ceil(ph===1?IN-c:ph===2?IN+HOLD-c:CY-c)), bt=(ph===1?'inspira':ph===2?'trattieni':'espira')+' \u00b7 '+rem; if(lab.textContent!==bt) lab.textContent=bt;
     ring.style.transform='scale('+(0.5+0.5*e)+')'; ring.style.opacity=0.45+0.5*e;
     if(t>=TOTAL&&ph===3&&c>CY-0.2){ finish(); return; }
     breath.raf=requestAnimationFrame(tick);
@@ -664,7 +652,7 @@ function showSez(id){
   if(s.garden) h+='<div class="gar"><button type="button" class="upd press" id="gnear">vicino a me</button><form id="gform"><input id="gq" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="oppure una città" aria-label="Cerca una città"></form></div><p class="tiny" id="gmsg"></p><div id="glist"></div><p class="tiny gcred">dati © openstreetmap</p>';
   if(s.music) h+='<div class="rowi"><span class="tiny">spotify</span><iframe class="emb sp" title="This Is Paolo Buonvino, su Spotify" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture" src="https://open.spotify.com/embed/playlist/37i9dQZF1DZ06evO4dUBlR?theme=0"></iframe></div>'
     +'<div class="rowi"><span class="tiny">youtube · i video più visti</span><div class="yt"><iframe class="emb" title="I video più visti del canale di Paolo Buonvino" loading="lazy" allowfullscreen allow="encrypted-media; picture-in-picture; fullscreen" src="https://www.youtube-nocookie.com/embed/videoseries?list=UULPQ0tBr09so4t1e8gzMhxS9Q"></iframe></div><a class="tiny lnk" target="_blank" rel="noopener" href="https://www.youtube.com/@paolobuonvino/videos">apri il canale →</a></div>';
-  if(s.breath) h=h+'<div class="bbox" id="bbox"><div class="bstage"><div class="bring" id="bring"></div><span class="tiny" id="blab"></span></div><div id="bquo"></div><button type="button" class="upd press" id="bgo">inizia</button><span class="tiny bnote">tre minuti, a occhi chiusi</span><label class="hapl" aria-hidden="true"><input type="checkbox" switch id="hap" tabindex="-1"></label></div>';
+  if(s.breath) h=h+'<div class="bbox" id="bbox"><div class="bstage"><div class="bring" id="bring"></div><span class="tiny" id="blab"></span></div><div id="bquo"></div><button type="button" class="upd press" id="bgo">inizia</button><span class="tiny bnote">dura tre minuti</span><label class="hapl" aria-hidden="true"><input type="checkbox" switch id="hap" tabindex="-1"></label></div>';
   if(s.tac) h='<div class="deskv" id="deskv"><div class="desk" id="desk">'+TAC.map(function(f){ return '<img src="img/'+f[0]+'" alt="" style="left:'+f[1]+'px;top:'+f[2]+'px;width:'+f[3]+'px;transform:rotate('+f[4]+'deg)">'; }).join('')+'</div></div><div class="deskh" id="deskh"><span class="tiny">'+s.n+'</span><h2 class="word">'+esc(s.t)+'</h2></div>';
   if(s.anni) h='<div class="yrw"><div class="yr" id="yr">1997</div></div>'+h+'<div class="rcs">'+ANNI.map(function(a,i){ return '<div class="rc'+(i%2?' r':'')+'" data-y="'+a[0]+'" style="width:'+[66,54,72,58,62][i%5]+'%;margin-top:'+[40,-30,70,10,-10][i%5]+'px"><div class="rp"><b>'+esc(a[1])+'</b></div><span class="tiny">'+a[0]+(a[2]?' · '+esc(a[2].toLowerCase()):'')+'</span><b class="rt">'+esc(a[1])+'</b>'+(a[4]?'<span class="tiny rn">'+esc(a[4])+'</span>':'')+'</div>'; }).join('')+'</div><p class="tiny gcred">elenco e locandine da wikipedia · da rivedere</p>';
   if(s.map) h+=mapHtml();
