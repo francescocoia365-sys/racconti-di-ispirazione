@@ -76,6 +76,22 @@ body{height:100%;width:100%}
 .swipehint i{display:block;width:22px;height:1px;background:currentColor;position:relative;animation:swp 2.4s ease-in-out infinite}
 .swipehint i::after{content:"";position:absolute;right:0;top:-3px;width:6px;height:6px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
 .swipehint.tap i{display:none}
+.nav{position:absolute;z-index:7;top:50%;width:26px;height:72px;margin-top:-36px;padding:0;background:none;color:rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;transition:opacity .4s,color .4s}
+.nav::before{content:"";width:9px;height:9px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg)}
+.nav.prev{left:0}.nav.prev::before{transform:rotate(-135deg)}.nav.next{right:0}
+.nav.off{opacity:0;pointer-events:none}
+.nav.nudge{color:#fff;animation:nudge 1.1s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+#home:not(.on) .nav,#home:not(.on) .chap{display:none}
+.chap{position:absolute;z-index:7;left:0;right:0;bottom:0;padding:26px 0 calc(8px + var(--sb));background:linear-gradient(to top,rgba(0,0,0,.9) 40%,rgba(0,0,0,0));transition:opacity .5s,transform .5s}
+.chap.off{opacity:0;pointer-events:none;transform:translateY(14px)}
+.chapbar{height:1px;margin:0 22px;background:rgba(255,255,255,.2)}.chapbar i{display:block;height:1px;width:0;background:#fff;transition:width .5s}
+.chaprow{display:flex;gap:22px;overflow-x:auto;padding:10px 22px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.chaprow::-webkit-scrollbar{display:none}
+.chaprow button{flex:none;background:none;padding:8px 0;font-family:"Unbounded",var(--font);font-weight:300;font-size:10px;letter-spacing:.14em;text-transform:lowercase;color:rgba(255,255,255,.5);white-space:nowrap;transition:color .3s}
+.chaprow button.on{color:#fff}
+.d-musiche .in,.d-partiture .in{bottom:calc(96px + var(--sb))}
+#sez .sback{width:auto;padding:0 14px 0 8px;display:flex;align-items:center;gap:6px;font-family:"Unbounded",var(--font);font-weight:300;font-size:10.5px;letter-spacing:.14em;text-transform:lowercase;color:rgba(255,255,255,.8)}
+#sez.breathing .bnote{visibility:visible;position:absolute;left:0;right:0;bottom:calc(96px + var(--sb));margin:auto;color:rgba(190,215,255,.6)}
 @keyframes swp{0%,100%{transform:translateX(-4px);opacity:.5}50%{transform:translateX(6px);opacity:1}}
 @media (prefers-reduced-motion:reduce){.swipehint i{animation:none}}
 .tiny{font-family:"Unbounded",var(--font);font-weight:300;font-size:11px;letter-spacing:.14em;text-transform:lowercase;color:rgba(255,255,255,.62)}
@@ -102,7 +118,6 @@ body{height:100%;width:100%}
 .knock .n{position:absolute;z-index:1;top:calc(24px + var(--st));left:26px}
 @media (prefers-reduced-motion:reduce){.amb,.knock .under .b2{animation:none}}
 .ctitle{margin:0;font-family:"Unbounded",var(--font);font-weight:300;font-size:17px;line-height:1.2;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.9)}.ctitle .di{font-size:.62em;margin:0 .1em;vertical-align:.3em}
-.vfix{position:absolute;z-index:3;top:calc(52px + var(--st));left:14px;font-size:9px!important;opacity:.38}
 #blab{font-size:19px;letter-spacing:.12em;color:rgba(255,255,255,.92)}
 .di{font-size:.27em;letter-spacing:.16em;text-transform:lowercase;color:rgba(255,255,255,.62);margin-left:.5em}
 .ch{display:inline-block}
@@ -307,12 +322,13 @@ body{height:100%;width:100%}
 
 <section class="view on" id="home">
   <div class="swipehint" id="swipehint" aria-hidden="true"><span id="swipetxt">scorri</span><i></i></div>
+  <button class="nav prev off" id="navp" type="button" aria-label="Sezione precedente"></button><button class="nav next" id="navn" type="button" aria-label="Sezione successiva"></button>
+  <nav class="chap off" id="chap" aria-label="Sezioni"><div class="chapbar"><i id="chapfill"></i></div><div class="chaprow" id="chaprow"></div></nav>
   <div class="doors" id="doors">
     <header class="door photo">
       <img class="bg" src="img/p-cover3.jpg" alt="Paolo Buonvino al pianoforte, solo sul palco, in un fascio di luce" style="object-position:50% 38%">
       <div class="amb"></div>
       <div class="in"><h1 class="word">Paolo<br>Buonvino</h1><p class="ctitle">Racconti <span class="di">di</span> ispirazione</p></div>
-      <button id="upd" class="upd press vfix" type="button">versione <span id="ver"></span> · aggiorna</button>
     </header>
     <section class="door type d-invito">
       <div class="amb"></div>
@@ -330,44 +346,47 @@ body{height:100%;width:100%}
       <div class="art" data-art="respiro"></div>
       <div class="in"><span class="tiny">02</span><h2 class="word sm">Meditazione e respiro</h2></div>
     </a>
-    <a class="door d-taccuino photo" href="#taccuino">
-      <img class="bg" src="img/p-taccuino.jpg" alt="" style="object-position:50% 40%">
-      <div class="amb"></div>
-      <div class="sheets"><img src="img/tac-1.jpg" alt="" style="left:-6%;top:30%;transform:rotate(-8deg)"><img src="img/tac-2.jpg" alt="" style="left:40%;top:20%;transform:rotate(6deg)"><img src="img/tac-4.jpg" alt="" style="left:58%;top:50%;transform:rotate(-4deg)"><img src="img/tac-5.jpg" alt="" style="left:10%;top:58%;transform:rotate(5deg)"></div>
-      <div class="art" data-art="taccuino"></div>
-      <div class="in"><span class="tiny">03</span><h2 class="word">Taccuino</h2></div>
-    </a>
-    <a class="door d-letture type" href="#letture">
-      <img class="bg" src="img/p-letture.jpg" alt="" style="object-position:30% 50%">
-      <div class="amb"></div>
-      <div class="art" data-art="letture"></div>
-      <div class="in"><span class="tiny">04</span><h2 class="word">Letture</h2></div>
-    </a>
-    <a class="door d-insieme type" href="#insieme">
-      <div class="amb"></div>
-      <div class="art" data-art="insieme"></div>
-      <div class="in"><span class="tiny">05</span><h2 class="word sm">I giochi del compositore</h2></div>
-    </a>
-    <a class="door d-partiture type" href="#partiture">
-      <div class="amb"></div>
-      <div class="art" data-art="partiture"></div>
-      <div class="in"><span class="tiny">06</span><h2 class="word">Spartiti</h2></div>
-    </a>
-    <a class="door d-voci type" href="#voci">
-      <div class="amb"></div>
-      <div class="art" data-art="voci"></div>
-      <div class="in"><span class="tiny">07</span><h2 class="word">Commenti</h2></div>
-    </a>
     <a class="door knock" href="#laboratorio" id="tolab" aria-label="Interagisci con la musica: entra">
       <div class="under"><img class="bg b1" src="img/p-lab.jpg" alt="" style="object-position:42% 50%"><img class="bg b2" src="img/p-respiro.jpg" alt="" style="object-position:40% 50%"><div class="amb"></div></div>
       <div class="in"><span class="tiny">interagisci e gioca con la musica</span><h2 class="word big" aria-label="Interagisci"><span class="r"><i>I</i><i>N</i><i>T</i><i>E</i></span><span class="r"><i>R</i><i>A</i><i>G</i><i>I</i></span><span class="r"><i>S</i><i>C</i><i>I</i></span></h2><span class="tiny">metti le cuffie</span></div>
       <span class="enter" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
     </a>
+    <a class="door d-taccuino photo" href="#taccuino">
+      <img class="bg" src="img/p-taccuino.jpg" alt="" style="object-position:50% 40%">
+      <div class="amb"></div>
+      <div class="sheets"><img src="img/tac-1.jpg" alt="" style="left:-6%;top:30%;transform:rotate(-8deg)"><img src="img/tac-2.jpg" alt="" style="left:40%;top:20%;transform:rotate(6deg)"><img src="img/tac-4.jpg" alt="" style="left:58%;top:50%;transform:rotate(-4deg)"><img src="img/tac-5.jpg" alt="" style="left:10%;top:58%;transform:rotate(5deg)"></div>
+      <div class="art" data-art="taccuino"></div>
+      <div class="in"><span class="tiny">04</span><h2 class="word">Taccuino</h2></div>
+    </a>
+    <a class="door d-letture type" href="#letture">
+      <img class="bg" src="img/p-letture.jpg" alt="" style="object-position:30% 50%">
+      <div class="amb"></div>
+      <div class="art" data-art="letture"></div>
+      <div class="in"><span class="tiny">05</span><h2 class="word">Letture</h2></div>
+    </a>
+    <a class="door d-insieme type" href="#insieme">
+      <div class="amb"></div>
+      <div class="art" data-art="insieme"></div>
+      <div class="in"><span class="tiny">06</span><h2 class="word sm">I giochi del compositore</h2></div>
+    </a>
+    <a class="door d-partiture type" href="#partiture">
+      <div class="amb"></div>
+      <div class="art" data-art="partiture"></div>
+      <div class="in"><span class="tiny">07</span><h2 class="word">Spartiti</h2></div>
+    </a>
+    <a class="door d-voci type" href="#voci">
+      <div class="amb"></div>
+      <div class="art" data-art="voci"></div>
+      <div class="in"><span class="tiny">08</span><h2 class="word">Commenti</h2></div>
+    </a>
+    <section class="door type end">
+      <div class="in"><span class="tiny">crediti</span><p class="word">Paolo Buonvino</p><span class="tiny">racconti di ispirazione</span><button id="upd" class="upd press" type="button">versione <span id="ver"></span> · aggiorna</button></div>
+    </section>
   </div>
 </section>
 
 <section class="view" id="sez">
-  <a class="round press sback" href="#home" aria-label="Indietro"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4L6 9l5 5"/></svg></a>
+  <a class="round press sback" href="#home" aria-label="Indietro"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4L6 9l5 5"/></svg><span>indietro</span></a>
   <div class="sz" id="sz"></div>
   <div id="zoom"><img id="zimg" alt=""><button type="button" class="round press" id="zclose" aria-label="Chiudi"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4.5 4.5l9 9M13.5 4.5l-9 9"/></svg></button></div>
 </section>
@@ -415,7 +434,7 @@ document.addEventListener('dblclick',function(e){e.preventDefault();},{passive:f
 document.addEventListener('contextmenu',function(e){e.preventDefault();});
 
 /* ---- Versione e aggiornamento: l'app salvata sulla Home tiene in memoria la pagina vecchia ---- */
-var BUILD='76', updBtn=document.getElementById('upd');
+var BUILD='77', updBtn=document.getElementById('upd');
 document.getElementById('ver').textContent=BUILD;
 function fresh(){ location.replace(location.pathname+'?v='+Date.now()+location.hash); }
 function checkVersion(){
@@ -461,6 +480,16 @@ var doorsEl=document.getElementById('doors'), doorList=[].slice.call(doorsEl.chi
 (function(){ var h=document.getElementById('swipehint'), tx=document.getElementById('swipetxt'), last=-1, tm=0;      // la riga in basso segue la porta in cui sei
   function set(){ var i=Math.round(doorsEl.scrollLeft/Math.max(1,doorsEl.clientWidth)); if(i===last) return; last=i; var d=doorList[i], lab=d&&d.id==='tolab', inv=d&&d.classList.contains('d-invito'), lastD=i>=doorList.length-1, txt=i===0?'scorri':inv?'scorri ancora':lastD?(lab?'tocca per entrare':'tocca per aprire'):(lab?'tocca per entrare':'tocca per aprire')+' \u00b7 scorri per continuare'; h.style.opacity=0; clearTimeout(tm); tm=setTimeout(function(){ tx.textContent=txt; h.classList.toggle('tap',lastD); h.style.opacity=1; },last<0?0:350); }
   doorsEl.addEventListener('scroll',set,{passive:true}); set(); })();
+(function(){ var np=document.getElementById('navp'), nn=document.getElementById('navn'), chap=document.getElementById('chap'), row=document.getElementById('chaprow'), fill=document.getElementById('chapfill'), last=-1, idle=0;
+  var NAMES={'d-invito':'invito','d-musiche':'concerto','d-respiro':'respiro','knock':'interagisci','d-taccuino':'taccuino','d-letture':'letture','d-insieme':'giochi','d-partiture':'spartiti','d-voci':'commenti','end':'crediti'};
+  function go(i){ i=Math.max(0,Math.min(doorList.length-1,i)); doorsEl.scrollTo({left:i*doorsEl.clientWidth,behavior:'smooth'}); }
+  var btns=doorList.map(function(d,i){ if(!i) return null; var k=Object.keys(NAMES).filter(function(c){ return d.classList.contains(c); })[0], b=document.createElement('button'); b.type='button'; b.textContent=NAMES[k]||''; b.addEventListener('click',function(){ go(i); }); row.appendChild(b); return b; });
+  function cur(){ return Math.round(doorsEl.scrollLeft/Math.max(1,doorsEl.clientWidth)); }
+  function wake(){ nn.classList.remove('nudge'); clearTimeout(idle); idle=setTimeout(function(){ if(document.getElementById('home').classList.contains('on')&&cur()<doorList.length-1) nn.classList.add('nudge'); },7000); }
+  function set(){ var i=cur(); wake(); if(i===last) return; last=i; np.classList.toggle('off',i===0); nn.classList.toggle('off',i>=doorList.length-1); chap.classList.toggle('off',i===0); fill.style.width=(100*i/(doorList.length-1))+'%';
+    btns.forEach(function(b,k){ if(b) b.classList.toggle('on',k===i); }); var b=btns[i]; if(b) row.scrollTo({left:b.offsetLeft-row.clientWidth/2+b.offsetWidth/2,behavior:'smooth'}); }
+  np.addEventListener('click',function(){ go(cur()-1); }); nn.addEventListener('click',function(){ go(cur()+1); });
+  doorsEl.addEventListener('scroll',set,{passive:true}); doorsEl.addEventListener('pointerdown',wake,{passive:true}); window.addEventListener('hashchange',wake); set(); })();
 function layDoors(){
   doorRaf=0; var w=doorsEl.clientWidth||1, sl=doorsEl.scrollLeft;
   doorList.forEach(function(d,i){
@@ -510,14 +539,14 @@ var ART=(function(){
 var SEZ={
   invito:{n:'',t:'Un invito',lead:'L’ispirazione, ossigeno per l’anima.',p:['In queste pagine ho raccolto alcune delle cose che, nel tempo, hanno dato e continuano a dare ossigeno alla mia vita. Pensieri, incontri, parole, immagini, suoni ed emozioni che hanno acceso qualcosa dentro di me.','Ho scelto di condividerli perché credo che l’ispirazione, come il respiro, sia ancora più preziosa quando diventa un’esperienza comune.']},
   musiche:{n:'01',t:'Il concerto',lead:'Le musiche che avete ascoltato, e chi le ha suonate.',music:true},
-  respiro:{n:'02',t:'Meditazione e respiro',lead:'Un esercizio di respiro guidato, di tre minuti.',p:['Inspira dal naso per 4 secondi, trattieni per 4, espira piano per 6. Segui il cerchio e le parole sullo schermo: ti dicono quando.','Con le cuffie è meglio.'],breath:true},
-  taccuino:{n:'03',t:'Pagine dal mio taccuino',lead:'Frammenti, pensieri, intuizioni. Un modo di custodire ciò che nasce.',tac:true},
-  letture:{n:'04',t:'Letture che mi hanno ispirato',lead:'Parole che lasciano un segno, aprono strade, ci cambiano un poco.',rows:[['letture','Libri, pagine e brevi commenti personali']]},
+  respiro:{n:'02',t:'Meditazione e respiro',lead:'Un esercizio di respiro guidato: tredici respiri, tre minuti.',p:['1. Siediti comodo e metti le cuffie.','2. Premi «inizia» e segui le parole sullo schermo: inspira dal naso per 4 secondi, trattieni per 4, espira piano dalla bocca per 6.','3. Se perdi il ritmo, riprendi dal prossimo «inspira».'],breath:true},
+  taccuino:{n:'04',t:'Pagine dal mio taccuino',lead:'Frammenti, pensieri, intuizioni. Un modo di custodire ciò che nasce.',tac:true},
+  letture:{n:'05',t:'Letture che mi hanno ispirato',lead:'Parole che lasciano un segno, aprono strade, ci cambiano un poco.',rows:[['letture','Libri, pagine e brevi commenti personali']]},
   giardini:{n:'06',t:'Giardini che ispirano',lead:'Un invito a cercare bellezza anche fuori dalle pagine.',garden:true},
-  insieme:{n:'05',t:'I giochi del compositore',lead:'Durante i miei concerti invito una persona del pubblico a improvvisare con me.',p:['Ogni incontro dà vita a una musica che prima non esisteva. Qui puoi riascoltarle, città per città.'],map:true},
-  partiture:{n:'06',t:'Suona la mia musica',lead:'La musica è anche un gesto che passa di mano in mano.',p:['Qui troverai alcune mie partiture da leggere, studiare e suonare.'],rows:[['da «dio ride» · piano solo','Oltre le nostre vie']]},
+  insieme:{n:'06',t:'I giochi del compositore',lead:'Durante i miei concerti invito una persona del pubblico a improvvisare con me.',p:['Ogni incontro dà vita a una musica che prima non esisteva. Qui puoi riascoltarle, città per città.'],map:true},
+  partiture:{n:'07',t:'Suona la mia musica',lead:'La musica è anche un gesto che passa di mano in mano.',p:['Qui troverai alcune mie partiture in PDF: si aprono e le puoi salvare dove vuoi.'],rows:[['partitura','Le cose non dette'],['partitura','Come fratelli'],['da «i medici»','Love for Duty'],['partitura','Dio ride']]},
   anni:{n:'10',t:'Negli anni',lead:'Film, serie, dischi, palcoscenici: quasi trent’anni di musica.',anni:true},
-  voci:{n:'07',t:'Lascia il tuo commento',lead:'Un concerto non finisce con l’ultima nota.',p:['Se qualcosa ti ha emozionato, sorpreso o fatto riflettere, potrai raccontarlo qui: un pensiero, un racconto, un disegno.'],rows:[['lascia un pensiero','I vostri messaggi e le vostre ispirazioni']]}
+  voci:{n:'08',t:'Lascia il tuo commento',lead:'Un concerto non finisce con l’ultima nota.',p:['Se qualcosa ti ha emozionato, sorpreso o fatto riflettere, potrai raccontarlo qui: un pensiero, un racconto, un disegno.'],rows:[['lascia un pensiero','I vostri messaggi e le vostre ispirazioni']]}
 };
 /* respiro: una seduta guidata di tre minuti. Si inspira per 4 secondi e si espira per 6 (sei respiri al minuto):
    il cerchio si apre e si chiude, e un suono lungo sale e scende insieme al respiro. Alla fine resta una frase */
@@ -545,7 +574,7 @@ function breathInit(){
     breath.g.gain.cancelScheduledValues(n); breath.lp.frequency.cancelScheduledValues(n);
     breath.g.gain.setTargetAtTime(isIn?0.11:0.02,n,isIn?IN/3:OUT/3); breath.lp.frequency.setTargetAtTime(isIn?1500:420,n,isIn?IN/3:OUT/3);
   }
-  var HOLD=4, hap=document.getElementById('hap');
+  var HOLD=4, hap=document.getElementById('hap'), note=box.querySelector('.bnote');
   function buzz(n){                                   // un segnale per chi tiene gli occhi chiusi: vibrazione dove il telefono la permette, e sempre un suono
     try{ if(navigator.vibrate) navigator.vibrate(n===2?[40,90,40]:n===3?[220]:[40]); }catch(e){}
     try{ for(var k=0;k<(n===2?2:n===3?4:1);k++) setTimeout(function(){ hap.parentNode.click(); },k*(n===3?55:130)); }catch(e){}      // su iPhone: il colpetto dell'interruttore di sistema, azionato dalla sua etichetta
@@ -553,30 +582,29 @@ function breathInit(){
   }
   function tick(now){                                 // inspira 4, trattieni 4, espira 6
     if(!breath) return;
-    if(breath.intro){                                   // prima, a tutto schermo: un giro di prova che mostra le tre fasi e fa sentire i tre segnali
-      var d=(now-breath.t0)/1000, k=d<3?1:d<5.4?2:d<9?3:4, w=k===1?d/3:k===2?1:k===3?1-(d-5.4)/3.6:0, ee=w*w*(3-2*w);
-      if(k!==breath.ph){ breath.ph=k; if(k<4){ if(k!==2) phase(k===1); buzz(k); lab.textContent=DEMO[k-1][0]+' · '+DEMO[k-1][1]; } else lab.textContent='segui il cerchio'; }
-      ring.style.transform='scale('+(0.5+0.5*ee)+')'; ring.style.opacity=k===4?Math.max(0,0.4-(d-9)*0.15):0.45+0.5*ee;
-      if(d>12){ breath.intro=false; breath.t0=now; breath.ph=null; lab.textContent=''; vSez.classList.add('dark'); }
+    if(breath.intro){                                   // tre secondi per prepararsi, poi si parte
+      var d=(now-breath.t0)/1000, tx0='preparati \u00b7 '+Math.max(1,Math.ceil(3-d)); if(lab.textContent!==tx0) lab.textContent=tx0;
+      ring.style.transform='scale(0.5)'; ring.style.opacity=0.45;
+      if(d>=3){ breath.intro=false; breath.t0=now; breath.ph=null; vSez.classList.add('dark'); }
       breath.raf=requestAnimationFrame(tick); return;
     }
     var t=(now-breath.t0)/1000, CY=IN+HOLD+OUT, c=t%CY, ph=c<IN?1:c<IN+HOLD?2:3, u=ph===1?c/IN:ph===2?1:1-(c-IN-HOLD)/OUT, e=u*u*(3-2*u);
     if(ph!==breath.ph){ breath.ph=ph; if(ph!==2) phase(ph===1); buzz(ph); }
-    var rem=Math.max(1,Math.ceil(ph===1?IN-c:ph===2?IN+HOLD-c:CY-c)), bt=(ph===1?'inspira':ph===2?'trattieni':'espira')+' \u00b7 '+rem; if(lab.textContent!==bt) lab.textContent=bt;
+    var rem=Math.max(1,Math.ceil(ph===1?IN-c:ph===2?IN+HOLD-c:CY-c)), bt=(ph===1?'inspira':ph===2?'trattieni':'espira')+' \u00b7 '+rem; if(lab.textContent!==bt) lab.textContent=bt; var nb=Math.round(TOTAL/CY), ct='respiro '+Math.min(nb,Math.floor(t/CY)+1)+' di '+nb; if(note&&note.textContent!==ct) note.textContent=ct;
     ring.style.transform='scale('+(0.5+0.5*e)+')'; ring.style.opacity=0.45+0.5*e;
     if(t>=TOTAL&&ph===3&&c>CY-0.2){ finish(); return; }
     breath.raf=requestAnimationFrame(tick);
   }
   function finish(){
     breathStop(); box.classList.remove('run'); box.classList.add('done'); vSez.classList.remove('breathing'); vSez.classList.remove('dark'); vSez.classList.add('quote'); var q=QUOTES[Math.floor(Math.random()*QUOTES.length)];
-    quo.innerHTML='<p class="lead">'+esc(q[0])+'</p><span class="tiny">'+esc(q[1])+'</span>'; btn.textContent='ancora'; lab.textContent='';
+    quo.innerHTML='<p class="lead">'+esc(q[0])+'</p><span class="tiny">'+esc(q[1])+'</span>'; btn.textContent='ancora'; lab.textContent=''; if(note) note.textContent='dura tre minuti';
   }
   var demoRaf=0, demoT0=performance.now(), DEMO=[['inspira','una vibrazione breve',2.4],['trattieni','due vibrazioni brevi',1.8],['espira','una vibrazione lunga',3]];
   function demo(now){
     if(breath||!document.body.contains(ring)||box.classList.contains('done')) return;
-    var c=((now-demoT0)/1000)%7.2, k=c<2.4?0:c<4.2?1:2, u=k===0?c/2.4:k===1?1:1-(c-4.2)/3, e=u*u*(3-2*u);
+    var c=((now-demoT0)/1000)%14, k=c<4?0:c<8?1:2, u=k===0?c/4:k===1?1:1-(c-8)/6, e=u*u*(3-2*u);
     ring.style.transform='scale('+(0.5+0.5*e)+')'; ring.style.opacity=0.4+0.4*e;
-    var txt=DEMO[k][0]+' · '+DEMO[k][1]; if(lab.textContent!==txt) lab.textContent=txt;
+    var txt=DEMO[k][0]+' \u00b7 '+Math.max(1,Math.ceil(k===0?4-c:k===1?8-c:14-c)); if(lab.textContent!==txt) lab.textContent=txt;
     demoRaf=requestAnimationFrame(demo);
   }
   btn.addEventListener('click',function(){
@@ -638,7 +666,7 @@ function mapInit(){
 var vSez=document.getElementById('sez'), szEl=document.getElementById('sz');
 function esc(x){ return String(x).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 /* ogni sezione si apre con una riga che dice cosa si può fare; sparisce al primo gesto */
-var SEZHINT={musiche:'scorri e scegli cosa ascoltare',taccuino:'trascina per muoverti \u00b7 due dita per ingrandire',letture:'scorri per leggere',giardini:'cerca un giardino vicino a te',partiture:'scorri per leggere',voci:'scorri per leggere',anni:'scorri: gli anni passano',invito:''}, sezHintEl=null, sezHintT=0;
+var SEZHINT={musiche:'scorri per leggere',taccuino:'trascina per muoverti \u00b7 due dita per ingrandire',letture:'scorri per leggere',giardini:'cerca un giardino vicino a te',partiture:'scorri per leggere',voci:'scorri per leggere',anni:'scorri: gli anni passano',invito:''}, sezHintEl=null, sezHintT=0;
 function sezHint(id){
   if(!sezHintEl){ sezHintEl=document.createElement('div'); sezHintEl.className='sezhint'; sezHintEl.setAttribute('aria-hidden','true'); document.body.appendChild(sezHintEl);
     var off=function(){ if(Date.now()-sezHintT>900) sezHintEl.classList.remove('on'); }; vSez.addEventListener('pointerdown',off,{passive:true}); vSez.addEventListener('scroll',off,{passive:true}); window.addEventListener('hashchange',function(){ if(!SEZ[location.hash.slice(1)]) sezHintEl.classList.remove('on'); }); }
@@ -650,8 +678,12 @@ function showSez(id){
   (s.p||[]).forEach(function(x){ h+='<p class="par">'+esc(x)+'</p>'; });
   (s.rows||[]).forEach(function(r){ h+='<div class="rowi"><span class="tiny">'+esc(r[0])+'</span><b>'+esc(r[1])+'</b><span class="tiny soon">presto</span></div>'; });
   if(s.garden) h+='<div class="gar"><button type="button" class="upd press" id="gnear">vicino a me</button><form id="gform"><input id="gq" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="oppure una città" aria-label="Cerca una città"></form></div><p class="tiny" id="gmsg"></p><div id="glist"></div><p class="tiny gcred">dati © openstreetmap</p>';
-  if(s.music) h+='<div class="rowi"><span class="tiny">spotify</span><iframe class="emb sp" title="This Is Paolo Buonvino, su Spotify" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture" src="https://open.spotify.com/embed/playlist/37i9dQZF1DZ06evO4dUBlR?theme=0"></iframe></div>'
-    +'<div class="rowi"><span class="tiny">youtube · i video più visti</span><div class="yt"><iframe class="emb" title="I video più visti del canale di Paolo Buonvino" loading="lazy" allowfullscreen allow="encrypted-media; picture-in-picture; fullscreen" src="https://www.youtube-nocookie.com/embed/videoseries?list=UULPQ0tBr09so4t1e8gzMhxS9Q"></iframe></div><a class="tiny lnk" target="_blank" rel="noopener" href="https://www.youtube.com/@paolobuonvino/videos">apri il canale →</a></div>';
+  if(s.music) h+='<div class="rowi"><span class="tiny">la scaletta</span><b>I brani della serata</b><span class="tiny soon">presto</span></div>'
+    +'<div class="rowi"><span class="tiny">riascolta</span><b>Le registrazioni del concerto</b><span class="tiny soon">presto</span></div>'
+    +'<div class="rowi"><span class="tiny">pianoforte</span><b>Paolo Buonvino</b><p class="par">Compositore, pianista e direttore d’orchestra. Da quasi trent’anni scrive musica per il cinema, la televisione e il teatro.</p></div>'
+    +'<div class="rowi"><span class="tiny">sassofoni e clarinetto</span><b>Pasquale Laino</b><p class="par">Sassofonista e compositore. Cofondatore dei Klezroym e del quartetto di sassofoni Arundo Donax, scrive anche per il cinema e la televisione.</p></div>'
+    +'<div class="rowi"><span class="tiny">elettronica</span><b>Francesco Coia</b><p class="par">Compositore e sound designer. Lavora alla musica per il cinema e, nei concerti, all’elettronica.</p></div>'
+    +'<a class="tiny lnk" target="_blank" rel="noopener" href="https://open.spotify.com/playlist/37i9dQZF1DZ06evO4dUBlR">la musica di Paolo su Spotify →</a>';
   if(s.breath) h=h+'<div class="bbox" id="bbox"><div class="bstage"><div class="bring" id="bring"></div><span class="tiny" id="blab"></span></div><div id="bquo"></div><button type="button" class="upd press" id="bgo">inizia</button><span class="tiny bnote">dura tre minuti</span><label class="hapl" aria-hidden="true"><input type="checkbox" switch id="hap" tabindex="-1"></label></div>';
   if(s.tac) h='<div class="deskv" id="deskv"><div class="desk" id="desk">'+TAC.map(function(f){ return '<img src="img/'+f[0]+'" alt="" style="left:'+f[1]+'px;top:'+f[2]+'px;width:'+f[3]+'px;transform:rotate('+f[4]+'deg)">'; }).join('')+'</div></div><div class="deskh" id="deskh"><span class="tiny">'+s.n+'</span><h2 class="word">'+esc(s.t)+'</h2></div>';
   if(s.anni) h='<div class="yrw"><div class="yr" id="yr">1997</div></div>'+h+'<div class="rcs">'+ANNI.map(function(a,i){ return '<div class="rc'+(i%2?' r':'')+'" data-y="'+a[0]+'" style="width:'+[66,54,72,58,62][i%5]+'%;margin-top:'+[40,-30,70,10,-10][i%5]+'px"><div class="rp"><b>'+esc(a[1])+'</b></div><span class="tiny">'+a[0]+(a[2]?' · '+esc(a[2].toLowerCase()):'')+'</span><b class="rt">'+esc(a[1])+'</b>'+(a[4]?'<span class="tiny rn">'+esc(a[4])+'</span>':'')+'</div>'; }).join('')+'</div><p class="tiny gcred">elenco e locandine da wikipedia · da rivedere</p>';
