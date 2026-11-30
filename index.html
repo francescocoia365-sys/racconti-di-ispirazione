@@ -110,16 +110,19 @@ body{height:100%;width:100%}
 .chero img{width:100%;height:100%;object-fit:cover;object-position:42% 22%;opacity:.9}
 .cplay{margin-top:26px}.cplay .plr{background:rgba(120,165,255,.12);box-shadow:inset 0 0 0 1px rgba(150,190,255,.18)}
 .trk{list-style:none;margin:14px 0 0;padding:0}
-.trk button{display:flex;align-items:baseline;gap:14px;width:100%;padding:13px 4px;text-align:left;background:none;color:rgba(255,255,255,.78);font:inherit;font-size:15px;line-height:1.35;border-top:1px solid rgba(255,255,255,.08)}
-.trk li:first-child button{border-top:0}
+.trk li{display:flex;align-items:baseline;gap:14px;padding:12px 4px;color:rgba(255,255,255,.9);font-size:15px;line-height:1.35;border-top:1px solid rgba(255,255,255,.08)}
+.trk li:first-child{border-top:0}
 .trk .tn{flex:none;width:20px;font-size:11px;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.4)}.trk .tt{flex:1}
 .trk .tp{flex:none;align-self:center;border-left:8px solid rgba(255,255,255,.8);border-top:5px solid transparent;border-bottom:5px solid transparent}
 .trk button.on{color:#fff}.trk button.on .tn{color:#9cc0ff}
 .chi{display:block;margin:38px 0 6px}
-.mus{display:flex;gap:16px;padding:16px 0;border-top:1px solid rgba(255,255,255,.08)}
-.mus img,.mus .ini{flex:none;width:64px;height:64px;border-radius:50%;object-fit:cover}
-.mus .ini{display:flex;align-items:center;justify-content:center;background:rgba(150,190,255,.14);font-family:"Unbounded",var(--font);font-weight:300;font-size:15px;letter-spacing:.06em;color:rgba(255,255,255,.8)}
-.mus b{display:block;font-family:"Unbounded",var(--font);font-weight:300;font-size:15px;text-transform:uppercase}.mus .tiny{display:block;margin:5px 0 8px}.mus .par{margin:0}
+.mus{align-self:stretch;width:100%;border-top:1px solid rgba(255,255,255,.1)}.cplay{align-self:stretch;width:100%}
+.mush{position:relative;display:block;width:100%;padding:16px 34px 16px 0;text-align:left;background:none;color:inherit;font:inherit}
+.mush i{position:absolute;right:6px;top:50%;width:9px;height:9px;margin-top:-7px;border-right:1.5px solid rgba(255,255,255,.7);border-bottom:1.5px solid rgba(255,255,255,.7);transform:rotate(45deg);transition:transform .3s}
+.mus.open .mush i{transform:rotate(-135deg);margin-top:-2px}
+.musb{display:none;padding:0 0 20px}.mus.open .musb{display:block;animation:qin .5s ease both}
+.musb img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;margin:0 0 14px}
+.mus b{display:block;font-family:"Unbounded",var(--font);font-weight:300;font-size:16px;text-transform:uppercase}.mus .tiny{display:block;margin:0 0 6px}.mus .par{margin:0}
 button.gio{display:block;width:100%;text-align:left;background:none;color:inherit;font:inherit}button.gio span,button.gio b{display:block}.bisl{display:block;margin:14px 0 0}.bisl+.scal{margin-top:4px}
 .scal{margin:10px 0 0;padding-left:1.5em;font-size:15px;line-height:1.75;color:rgba(255,255,255,.9)}.scal li::marker{color:rgba(255,255,255,.45);font-size:12px}.scal .bis{list-style:none;margin:10px 0 2px -1.5em;font-family:"Unbounded",var(--font);font-weight:300;font-size:10.5px;letter-spacing:.16em;text-transform:lowercase;color:rgba(255,255,255,.6)}
 #sez .sback{width:auto;padding:0 14px 0 8px;display:flex;align-items:center;gap:6px;font-family:"Unbounded",var(--font);font-weight:300;font-size:10.5px;letter-spacing:.14em;text-transform:lowercase;color:rgba(255,255,255,.8)}
@@ -364,7 +367,7 @@ button.gio{display:block;width:100%;text-align:left;background:none;color:inheri
     </header>
     <section class="door type d-invito">
       <div class="amb"></div>
-      <div class="in"><span class="tiny">un invito</span><p class="ilead">L’ispirazione, ossigeno per l’anima.</p><p class="ipar">In queste pagine ho raccolto alcune delle cose che, nel tempo, hanno dato e continuano a dare ossigeno alla mia vita. Pensieri, incontri, parole, immagini, suoni ed emozioni che hanno acceso qualcosa dentro di me.</p><p class="ipar">Ho scelto di condividerli perché credo che l’ispirazione, come il respiro, sia ancora più preziosa quando diventa un’esperienza comune.</p><span class="tiny">paolo buonvino</span></div>
+      <div class="in"><span class="tiny">un invito</span><p class="ilead">L’ispirazione, ossigeno per l’anima.</p><p class="ipar">In queste pagine ho raccolto alcune delle cose che, nel tempo, hanno dato e continuano a dare ossigeno alla mia vita. Pensieri, incontri, parole, immagini, suoni ed emozioni che hanno acceso qualcosa dentro di me.</p><p class="ipar">Ho scelto di condividerli perché credo che l’ispirazione, come il respiro, sia ancora più preziosa quando diventa un’esperienza condivisa.</p><span class="tiny">paolo buonvino</span></div>
     </section>
     <a class="door d-musiche photo" href="#musiche">
       <img class="bg" src="img/p-lab.jpg" alt="" style="object-position:42% 50%">
@@ -466,7 +469,7 @@ document.addEventListener('dblclick',function(e){e.preventDefault();},{passive:f
 document.addEventListener('contextmenu',function(e){e.preventDefault();});
 
 /* ---- Versione e aggiornamento: l'app salvata sulla Home tiene in memoria la pagina vecchia ---- */
-var BUILD='79', updBtn=document.getElementById('upd');
+var BUILD='80', updBtn=document.getElementById('upd');
 document.getElementById('ver').textContent=BUILD;
 function fresh(){ location.replace(location.pathname+'?v='+Date.now()+location.hash); }
 function checkVersion(){
@@ -569,7 +572,7 @@ var ART=(function(){
   return A;
 })();
 var SEZ={
-  invito:{n:'',t:'Un invito',lead:'L’ispirazione, ossigeno per l’anima.',p:['In queste pagine ho raccolto alcune delle cose che, nel tempo, hanno dato e continuano a dare ossigeno alla mia vita. Pensieri, incontri, parole, immagini, suoni ed emozioni che hanno acceso qualcosa dentro di me.','Ho scelto di condividerli perché credo che l’ispirazione, come il respiro, sia ancora più preziosa quando diventa un’esperienza comune.']},
+  invito:{n:'',t:'Un invito',lead:'L’ispirazione, ossigeno per l’anima.',p:['In queste pagine ho raccolto alcune delle cose che, nel tempo, hanno dato e continuano a dare ossigeno alla mia vita. Pensieri, incontri, parole, immagini, suoni ed emozioni che hanno acceso qualcosa dentro di me.','Ho scelto di condividerli perché credo che l’ispirazione, come il respiro, sia ancora più preziosa quando diventa un’esperienza condivisa.']},
   musiche:{n:'01',t:'Il concerto',lead:'Le musiche che avete ascoltato, e chi le ha suonate.',music:true},
   respiro:{n:'02',t:'Meditazione e respiro',lead:'Un esercizio di respiro guidato: tredici respiri, tre minuti.',p:['1. Siediti comodo e metti le cuffie.','2. Premi «inizia» e segui le parole sullo schermo: inspira dal naso per 4 secondi, trattieni per 4, espira piano dalla bocca per 6.','3. Se perdi il ritmo, riprendi dal prossimo «inspira».'],breath:true},
   taccuino:{n:'04',t:'Pagine dal mio taccuino',lead:'Frammenti, pensieri, intuizioni. Un modo di custodire ciò che nasce.',tac:true},
@@ -723,17 +726,14 @@ function plInit(root){ [].forEach.call(root.querySelectorAll('.plr'),function(el
 window.addEventListener('hashchange',function(){ plStop(); });
 /* il concerto: la scaletta è un lettore. I brani senza file dicono che la registrazione arriva */
 var BRANI=[['Intro',''],['Fatima',''],['Where Are You?',''],['A casa tutti bene: Una nuova alba, Risvegli, Sconvolti',''],['Caos calmo',''],['Le cose non dette',''],['Eppure sentire',''],['L’ultimo bacio',''],['Apertura',''],['Il gioco del compositore','giochi/lecce.m4a'],['I Medici: Dulcis amor, Decadence',''],['Renaissance',''],['L’amante perduto',''],['Human Rights',''],['Pizzini',''],['Dio ride',''],['L’incanto sospeso','']];
-var MUSICI=[['Paolo Buonvino','pianoforte','img/m-paolo.jpg','Compositore, pianista e direttore d’orchestra. Da quasi trent’anni scrive musica per il cinema, la televisione e il teatro.'],['Pasquale Laino','sassofoni e clarinetto','','Sassofonista e compositore. Cofondatore dei Klezroym e del quartetto di sassofoni Arundo Donax, scrive anche per il cinema e la televisione.'],['Francesco Coia','elettronica','img/m-francesco.jpg','Compositore e sound designer. Lavora alla musica per il cinema e, nei concerti, all’elettronica.']];
+var MUSICI=[['Paolo Buonvino','pianoforte','img/m-paolo.jpg','Compositore, pianista e direttore d’orchestra. Da quasi trent’anni scrive musica per il cinema, la televisione e il teatro.'],['Pasquale Laino','sassofono e clarinetto','','Sassofonista e compositore. Cofondatore dei Klezroym e del quartetto di sassofoni Arundo Donax, scrive anche per il cinema e la televisione.'],['Francesco Coia','elettronica','img/m-francesco.jpg','Compositore e sound designer. Lavora alla musica per il cinema e, nei concerti, all’elettronica.']];
 function concertoHtml(){
   var h='<div class="chero" aria-hidden="true"><img src="img/p-lab.jpg" alt=""></div>';
-  h+='<div class="cplay"><span class="tiny">lecce · 28 novembre 2026</span>'+plHtml(BRANI[0][1],BRANI[0][0])+'<ol class="trk" id="trk">'+BRANI.map(function(b,i){ return '<li><button type="button" data-i="'+i+'"'+(i?'':' class="on"')+'><span class="tn">'+(i+1)+'</span><span class="tt">'+esc(b[0])+'</span>'+(b[1]?'<span class="tp" aria-hidden="true"></span>':'')+'</button></li>'; }).join('')+'</ol></div>';
-  h+='<span class="tiny chi">chi ha suonato</span>'+MUSICI.map(function(m){ return '<div class="mus">'+(m[2]?'<img src="'+m[2]+'" alt="">':'<span class="ini" aria-hidden="true">'+esc(m[0].split(' ').map(function(w){ return w[0]; }).join(''))+'</span>')+'<div><b>'+esc(m[0])+'</b><span class="tiny">'+esc(m[1])+'</span><p class="par">'+esc(m[3])+'</p></div></div>'; }).join('');
+  h+='<div class="cplay"><span class="tiny">i brani suonati al concerto · lecce, 28 novembre 2026</span><ol class="trk">'+BRANI.map(function(b,i){ return '<li><span class="tn">'+(i+1)+'</span><span class="tt">'+esc(b[0])+'</span></li>'; }).join('')+'</ol></div>';
+  h+='<span class="tiny chi">chi ha suonato · tocca un nome</span>'+MUSICI.map(function(m,i){ return '<div class="mus"><button type="button" class="mush" aria-expanded="false"><span class="tiny">'+esc(m[1])+'</span><b>'+esc(m[0])+'</b><i aria-hidden="true"></i></button><div class="musb">'+(m[2]?'<img src="'+m[2]+'" alt="'+esc(m[0])+'" loading="lazy">':'')+'<p class="par">'+esc(m[3])+'</p></div></div>'; }).join('');
   return h+'<a class="tiny lnk" target="_blank" rel="noopener" href="https://open.spotify.com/playlist/37i9dQZF1DZ06evO4dUBlR">la musica di Paolo su Spotify →</a>';
 }
-function concInit(){ var pl=szEl.querySelector('.cplay .plr'), list=document.getElementById('trk'); if(!pl||!list) return; var cur=0;
-  function set(i,play){ cur=i; [].forEach.call(list.querySelectorAll('button'),function(b,k){ b.classList.toggle('on',k===i); }); pl.querySelector('.pln').textContent=BRANI[i][0]; pl._load(BRANI[i][1],play); }
-  list.addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) set(+b.getAttribute('data-i'),true); });
-  pl._next=function(){ for(var k=cur+1;k<BRANI.length;k++) if(BRANI[k][1]){ set(k,true); return; } }; }
+function concInit(){ [].forEach.call(szEl.querySelectorAll('.mush'),function(b){ b.addEventListener('click',function(){ var m=b.parentNode, open=!m.classList.contains('open'); [].forEach.call(szEl.querySelectorAll('.mus.open'),function(x){ x.classList.remove('open'); x.firstChild.setAttribute('aria-expanded','false'); }); if(open){ m.classList.add('open'); b.setAttribute('aria-expanded','true'); setTimeout(function(){ m.scrollIntoView({block:'nearest',behavior:'smooth'}); },260); } }); }); }
 function showSez(id){
   var s=SEZ[id], h=''; plStop(); vSez.classList.toggle('concerto',id==='musiche');
   h+='<span class="tiny">'+s.n+'</span><h2 class="word">'+esc(s.t)+'</h2><p class="lead">'+esc(s.lead)+'</p>';
@@ -1225,7 +1225,7 @@ MODES.legami=(function(){
   var LAY={2:{a:'l2',x:'l2x',b:'b2',n:'violino, corda di re'},3:{a:'l3',x:'l3x',b:'b3',n:'violino, corda di sol'},4:{a:'l4',x:'l4x',b:'b4',n:'violoncello'},5:{a:'l5',b:'b5',n:'armonia'},6:{a:'l6',b:'b6',n:'movimento'}};
   var GA={2:2.3,3:2.3,4:1.1,5:0.8,6:1};
   var BX=['s13','s14','vno','ww','coro','archi','bass'], BN={s13:'tutti',s14:'risonanze',vno:'violini',ww:'legni',coro:'coro',archi:'archi',bass:'basso'};
-  var QUOTE=['L’ispirazione, come il respiro,','è ancora più preziosa','quando diventa','un’esperienza comune.'];
+  var QUOTE=['L’ispirazione, come il respiro,','è ancora più preziosa','quando diventa','un’esperienza condivisa.'];
   // le terre, disegnate a mano in longitudine e latitudine: bastano a riconoscerle
   var LANDS=[[[-168,66],[-156,71],[-130,70],[-110,68],[-95,72],[-82,73],[-78,63],[-65,60],[-56,52],[-66,45],[-70,42],[-76,35],[-81,31],[-80,25],[-84,30],[-90,29],[-97,26],[-97,20],[-91,18],[-87,21],[-87,16],[-83,10],[-78,8],[-80,7],[-85,11],[-95,16],[-105,20],[-110,24],[-114,30],[-117,33],[-124,40],[-124,48],[-130,55],[-140,60],[-152,59],[-162,55],[-165,62]],
     [[-45,60],[-52,66],[-55,70],[-68,77],[-60,82],[-35,83],[-20,80],[-22,72],[-32,68],[-40,64]],
