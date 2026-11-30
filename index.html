@@ -469,7 +469,7 @@ document.addEventListener('dblclick',function(e){e.preventDefault();},{passive:f
 document.addEventListener('contextmenu',function(e){e.preventDefault();});
 
 /* ---- Versione e aggiornamento: l'app salvata sulla Home tiene in memoria la pagina vecchia ---- */
-var BUILD='81', updBtn=document.getElementById('upd');
+var BUILD='82', updBtn=document.getElementById('upd');
 document.getElementById('ver').textContent=BUILD;
 function fresh(){ location.replace(location.pathname+'?v='+Date.now()+location.hash); }
 function checkVersion(){
@@ -682,7 +682,7 @@ function anniInit(){
 /* insieme: la cartina dei concerti. Ogni punto è una sera in cui qualcuno del pubblico ha improvvisato; lo tocchi, la cartina si avvicina, e lì si ascolterà quella musica.
    Per ora i luoghi sono di prova e le registrazioni non ci sono */
 var IT=[[[6.6,45.1],[6.9,45.9],[8.5,46.4],[10.4,46.9],[12.2,47.0],[13.7,46.5],[13.8,45.6],[13.1,45.7],[12.3,45.3],[12.4,44.2],[13.6,43.5],[14.2,42.4],[15.2,41.9],[16.2,41.8],[15.9,41.5],[17.0,41.0],[18.5,40.1],[18.3,39.8],[17.1,40.5],[16.6,39.9],[17.1,39.0],[16.5,38.3],[15.7,37.9],[15.6,38.2],[16.1,39.0],[15.6,40.1],[14.7,40.6],[14.2,40.8],[13.0,41.2],[12.2,41.8],[11.1,42.4],[10.5,42.9],[10.3,43.5],[9.8,44.1],[8.9,44.4],[8.2,44.0],[7.5,43.8],[7.0,44.2]],[[12.4,38.0],[13.3,38.2],[15.6,38.3],[15.2,37.5],[15.3,36.7],[14.3,37.0],[12.9,37.6]],[[8.2,40.9],[9.2,41.3],[9.8,40.5],[9.6,39.2],[9.0,39.0],[8.4,39.2],[8.5,40.3]]];
-var LUOGHI=[['Cantagallo',11.08,44.02,'27 giugno 2026','cantagallo'],['Fiesso Umbertiano',11.60,44.96,'8 luglio 2026','fiesso'],['Camerino',13.07,43.14,'27 settembre 2026','camerino'],['Bari',16.87,41.12,'6 novembre 2026','bari'],['Lecce',18.17,40.35,'28 novembre 2026','lecce']];
+var LUOGHI=[['Cantagallo',11.08,44.02,'27 giugno 2026','cantagallo'],['Fiesso Umbertiano',11.60,44.96,'8 luglio 2026','fiesso','Marica'],['Camerino',13.07,43.14,'27 settembre 2026','camerino','Linda'],['Bari',16.87,41.12,'6 novembre 2026','bari','Alessandra'],['Lecce',18.17,40.35,'28 novembre 2026','lecce','Esther']];
 function mapXY(lo,la){ return [(lo-6.2)*0.743*30+6,(47.3-la)*30+6]; }
 function mapHtml(){
   var s='<svg id="mp" viewBox="0 0 292 334" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" stroke-linecap="round">';
@@ -696,7 +696,7 @@ function mapInit(){
     [].forEach.call(svg.querySelectorAll('.pin'),function(x){ x.classList.remove('on'); });
     if(i<0||i===cur){ plStop(); cur=-1; svg.style.transform='none'; card.innerHTML='<span class="tiny">tocca un punto sulla mappa</span><b>Scegli una città e ascolta</b>'; return; }
     cur=i; gEl.classList.add('on'); var c=mapXY(LUOGHI[i][1],LUOGHI[i][2]); svg.style.transformOrigin=(c[0]/292*100)+'% '+(c[1]/334*100)+'%'; svg.style.transform='scale(2.3)';
-    plStop(); card.innerHTML='<span class="tiny">'+esc(LUOGHI[i][0].toLowerCase())+' · '+esc(LUOGHI[i][3])+'</span>'+plHtml('giochi/'+LUOGHI[i][4]+'.m4a','Il gioco del compositore'); plInit(card); card.scrollIntoView({block:'nearest',behavior:'smooth'}); });
+    plStop(); card.innerHTML='<span class="tiny">'+esc(LUOGHI[i][0].toLowerCase())+' · '+esc(LUOGHI[i][3])+'</span>'+plHtml('giochi/'+LUOGHI[i][4]+'.m4a?2',LUOGHI[i][5]?'Al pianoforte con Paolo: '+LUOGHI[i][5]:'Il gioco del compositore'); plInit(card); card.scrollIntoView({block:'nearest',behavior:'smooth'}); });
   [].forEach.call(document.querySelectorAll('.gio'),function(b){ b.addEventListener('click',function(){ var pin=svg.querySelector('.pin[data-i="'+b.getAttribute('data-i')+'"]'); if(pin&&!pin.classList.contains('on')) pin.dispatchEvent(new MouseEvent('click',{bubbles:true})); document.getElementById('mapv').scrollIntoView({block:'start',behavior:'smooth'}); }); });
 }
 var vSez=document.getElementById('sez'), szEl=document.getElementById('sz');
