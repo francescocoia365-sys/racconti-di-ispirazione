@@ -293,8 +293,10 @@ button.gio{display:block;width:100%;text-align:left;background:none;color:inheri
 .musl{display:inline-block;margin:14px 0 0}
 .musb .par+.par{margin-top:10px}
 /* dio ride: porta con il fotogramma, pagina con videoclip, locandina e ascolto */
-.d-dio .bg{object-position:64% 40%}
-.d-dio .in{bottom:calc(96px + var(--sb))}
+.d-dio{background:#000}
+.d-dio .poster{position:absolute;left:0;right:0;top:0;width:100%;height:auto;max-height:78%;object-fit:cover;object-position:50% 0;-webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent);mask-image:linear-gradient(to bottom,#000 72%,transparent)}
+.d-dio .in{left:0;right:0;bottom:calc(104px + var(--sb));align-items:center;gap:10px;text-align:center}
+.d-dio .word.sm{font-size:15px!important;letter-spacing:.42em;margin-right:-.42em}
 .dvid{position:relative;align-self:stretch;margin:22px 0 8px;border-radius:16px;overflow:hidden;background:#111;aspect-ratio:16/9}
 .dvid img,.dvid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
 .dvid button{position:absolute;inset:0;width:100%;display:grid;place-items:center;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.55))}
@@ -347,6 +349,21 @@ button.gio{display:block;width:100%;text-align:left;background:none;color:inheri
 @keyframes pw{from{transform:rotate(-7deg) translateY(0)}to{transform:rotate(-7deg) translateY(-14%)}}
 @media (prefers-reduced-motion:reduce){.pwall{animation:none}}
 .d-film .in{bottom:calc(96px + var(--sb))}
+/* commenti: un foglio da scrivere, nome facoltativo; si vedono solo quelli approvati */
+.vform{align-self:stretch;margin:14px 0 6px;padding:20px 18px 18px;border-radius:22px;background:linear-gradient(160deg,rgba(255,214,160,.09),rgba(255,255,255,.04));box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);display:flex;flex-direction:column;gap:14px}
+.vform textarea,.vform input{width:100%;border:0;background:none;color:var(--label);font:inherit;-webkit-user-select:text;user-select:text;outline:none}
+.vform textarea{min-height:130px;resize:none;font-family:"Unbounded",var(--font);font-weight:300;font-size:17px;line-height:1.5}
+.vform input{height:40px;border-top:1px solid var(--separator);font-size:16px}
+.vform ::placeholder{color:rgba(255,255,255,.38)}
+.vform .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.vrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.vrow .btnw{flex:none}.vrow .btnw[disabled]{opacity:.35}
+#vmsg{min-height:1em}
+.vnote{display:block;margin:0 0 30px;color:rgba(255,255,255,.45)}
+.vlist{align-self:stretch;display:flex;flex-direction:column;gap:14px}
+.vc{margin:0;padding:18px 18px 16px;border-radius:18px;background:rgba(255,255,255,.05)}
+.vc p{margin:0 0 12px;font-size:16px;line-height:1.55;color:rgba(255,255,255,.9);white-space:pre-line}
+.vc .tiny{font-size:10px}
 .standalone .d-salva .stabs,.standalone .d-salva .ssteps{display:none!important}.standalone .d-salva .sdone{display:block}
 
 /* ---------- Laboratorio ---------- */
@@ -443,10 +460,9 @@ button.gio{display:block;width:100%;text-align:left;background:none;color:inheri
       <div class="art" data-art="respiro"></div>
       <div class="in"><span class="tiny">02</span><h2 class="word sm">Meditazione e respiro</h2></div>
     </a>
-    <a class="door d-dio photo" href="#dio">
-      <img class="bg" src="img/dioride-video.jpg" alt="">
-      <div class="amb"></div>
-      <div class="in"><span class="tiny">l’ultima colonna sonora</span><h2 class="word">Dio ride</h2></div>
+    <a class="door d-dio" href="#dio">
+      <img class="poster" src="img/dioride-venezia.jpg" alt="La locandina di Dio ride, Mostra del Cinema di Venezia 2026">
+      <div class="in"><span class="tiny">l’ultima colonna sonora</span><h2 class="word sm">Dio ride</h2><span class="tiny">musica di paolo buonvino</span></div>
     </a>
     <a class="door knock" href="#laboratorio" id="tolab" aria-label="Interagisci con la musica: entra">
       <div class="under"><img class="bg b1" src="img/p-musiche.jpg" alt="" style="object-position:50% 30%"><img class="bg b2" src="img/p-respiro.jpg" alt="" style="object-position:40% 50%"><div class="amb"></div></div>
@@ -551,7 +567,7 @@ document.addEventListener('dblclick',function(e){e.preventDefault();},{passive:f
 document.addEventListener('contextmenu',function(e){e.preventDefault();});
 
 /* ---- Versione e aggiornamento: l'app salvata sulla Home tiene in memoria la pagina vecchia ---- */
-var BUILD='83', updBtn=document.getElementById('upd');
+var BUILD='84', updBtn=document.getElementById('upd');
 document.getElementById('ver').textContent=BUILD;
 function fresh(){ location.replace(location.pathname+'?v='+Date.now()+location.hash); }
 function checkVersion(){
@@ -665,7 +681,7 @@ var SEZ={
   dio:{n:'l’ultima colonna sonora',t:'Dio ride',lead:'Il nuovo film di Giovanni Veronesi, con Pierfrancesco Favino e Silvio Orlando, ha chiuso fuori concorso la Mostra del Cinema di Venezia 2026.',dio:true},
   film:{n:'08',t:'Filmografia',lead:'Quasi trent’anni di musica per il cinema e la televisione.',cat:true},
   anni:{n:'10',t:'Negli anni',lead:'Film, serie, dischi, palcoscenici: quasi trent’anni di musica.',anni:true},
-  voci:{n:'09',t:'Lascia il tuo commento',lead:'Un concerto non finisce con l’ultima nota.',p:['Se qualcosa ti ha emozionato, sorpreso o fatto riflettere, potrai raccontarlo qui: un pensiero, un racconto, un disegno.'],rows:[['lascia un pensiero','I vostri messaggi e le vostre ispirazioni']]}
+  voci:{n:'09',t:'Lascia il tuo commento',lead:'Un concerto non finisce con l’ultima nota.',p:['Se qualcosa ti ha emozionato, sorpreso o fatto riflettere, raccontalo qui: un pensiero, un ricordo, una parola.'],voci:true}
 };
 /* respiro: una seduta guidata di tre minuti. Si inspira per 4 secondi e si espira per 6 (sei respiri al minuto):
    il cerchio si apre e si chiude, e un suono lungo sale e scende insieme al respiro. Alla fine resta una frase */
@@ -845,7 +861,7 @@ function catInit(){
 /* dio ride: il videoclip si carica solo quando lo tocchi (prima c'è il fotogramma), la playlist si apre su Spotify */
 function dioHtml(){
   return '<div class="dvid" id="dvid"><img src="img/dioride-video.jpg" alt="Pierfrancesco Favino in Dio ride"><button type="button" aria-label="Guarda il videoclip"><i></i></button></div><span class="tiny dcap">videoclip · «oltre le nostre vie»</span>'
-   +'<div class="dpost"><img src="img/dioride.jpg" alt="La locandina di Dio ride" loading="lazy"><div class="dfacts"><div><span class="tiny">regia</span><b>Giovanni Veronesi</b></div><div><span class="tiny">con</span><b>Pierfrancesco Favino, Silvio Orlando, Alma Noce, Francesco Gheghi, Carlo Cecchi</b></div><div><span class="tiny">la colonna sonora</span><b>20 brani · CAM Sugar, Indiana Production</b></div></div></div>'
+   +'<div class="dpost"><img src="img/dioride-locandina.jpg" alt="La locandina di Dio ride" loading="lazy"><div class="dfacts"><div><span class="tiny">regia</span><b>Giovanni Veronesi</b></div><div><span class="tiny">con</span><b>Pierfrancesco Favino, Silvio Orlando, Alma Noce, Francesco Gheghi, Carlo Cecchi</b></div><div><span class="tiny">la colonna sonora</span><b>20 brani · CAM Sugar, Indiana Production</b></div></div></div>'
    +'<p class="par">Una storia del Seicento, un frate e il potere. La musica parte dalle emozioni dei personaggi: timbri antichi, canto in arabo e aramaico, e lo spazio per i silenzi del film.</p>'
    +'<blockquote class="quo">«Con una forza disarmante Dio ride ci ricorda ciò che è essenziale per l’essere umano e, soprattutto, da che parte stare.»</blockquote>'
    +'<a class="btnw" target="_blank" rel="noopener" href="https://open.spotify.com/playlist/7BN3fxQpJzlvMxWCd6aVaI">ascolta la colonna sonora su spotify →</a><a class="btnw g" href="#partiture">lo spartito di dio ride</a>';
@@ -863,6 +879,24 @@ function dioInit(){ var v=document.getElementById('dvid'); v.querySelector('butt
   window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); ev=e; ib.hidden=false; });
   ib.addEventListener('click',function(){ if(!ev) return; ev.prompt(); ev.userChoice.then(function(){ ev=null; ib.hidden=true; }); });
 })();
+/* commenti: si scrivono qui e arrivano in un Foglio Google di Francesco; sul sito compaiono solo quelli che ha spuntato. COMM_URL = indirizzo dell'app web (tools/commenti-apps-script.gs) */
+var COMM_URL='';
+function vociHtml(){
+  return '<form class="vform" id="vform" autocomplete="off"><textarea id="vt" maxlength="1200" placeholder="scrivi qui" aria-label="Il tuo commento"></textarea><input id="vn" maxlength="60" placeholder="il tuo nome (se vuoi)" aria-label="Il tuo nome, facoltativo"><input class="hp" id="vh" tabindex="-1" aria-hidden="true"><div class="vrow"><span class="tiny" id="vmsg"></span><button type="submit" class="btnw" id="vgo">invia</button></div></form>'
+   +'<span class="tiny vnote">ogni commento viene letto prima di comparire qui</span><div class="vlist" id="vlist"></div>';
+}
+function vociInit(){
+  var f=document.getElementById('vform'), t=document.getElementById('vt'), go=document.getElementById('vgo'), msg=document.getElementById('vmsg'), list=document.getElementById('vlist');
+  function upd(){ go.disabled=t.value.trim().length<2; } t.addEventListener('input',upd); upd();
+  f.addEventListener('submit',function(e){ e.preventDefault(); if(go.disabled) return;
+    if(!COMM_URL){ msg.textContent='i commenti si aprono a breve'; return; }
+    go.disabled=true; msg.textContent='invio…';
+    fetch(COMM_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({testo:t.value,nome:document.getElementById('vn').value,sito:document.getElementById('vh').value})})
+      .then(function(){ f.innerHTML='<p class="lead" style="margin:0">Grazie. Il tuo commento è arrivato: comparirà qui dopo essere stato letto.</p>'; })
+      .catch(function(){ msg.textContent='non è partito: riprova tra poco'; go.disabled=false; }); });
+  if(!COMM_URL) return;
+  fetch(COMM_URL).then(function(r){ return r.json(); }).then(function(a){ list.innerHTML=(a||[]).map(function(c){ var d=c.d?new Date(c.d):null; return '<figure class="vc"><p>'+esc(c.t)+'</p><span class="tiny">'+esc(c.n||'senza nome')+(d&&!isNaN(d)?' · '+d.toLocaleDateString('it-IT',{day:'numeric',month:'long'}):'')+'</span></figure>'; }).join(''); }).catch(function(){});
+}
 function concInit(){ [].forEach.call(szEl.querySelectorAll('.mush'),function(b){ b.addEventListener('click',function(){ var m=b.parentNode, open=!m.classList.contains('open'); [].forEach.call(szEl.querySelectorAll('.mus.open'),function(x){ x.classList.remove('open'); x.firstChild.setAttribute('aria-expanded','false'); }); if(open){ m.classList.add('open'); b.setAttribute('aria-expanded','true'); setTimeout(function(){ m.scrollIntoView({block:'nearest',behavior:'smooth'}); },260); } }); }); }
 function showSez(id){
   var s=SEZ[id], h=''; plStop(); vSez.classList.toggle('concerto',id==='musiche');
@@ -875,12 +909,13 @@ function showSez(id){
   if(s.tac) h='<div class="deskv" id="deskv"><div class="desk" id="desk">'+TAC.map(function(f){ return '<img src="img/'+f[0]+'" alt="" style="left:'+f[1]+'px;top:'+f[2]+'px;width:'+f[3]+'px;transform:rotate('+f[4]+'deg)">'; }).join('')+'</div></div><div class="deskh" id="deskh"><span class="tiny">'+s.n+'</span><h2 class="word">'+esc(s.t)+'</h2></div>';
   if(s.anni) h='<div class="yrw"><div class="yr" id="yr">1997</div></div>'+h+'<div class="rcs">'+ANNI.map(function(a,i){ return '<div class="rc'+(i%2?' r':'')+'" data-y="'+a[0]+'" style="width:'+[66,54,72,58,62][i%5]+'%;margin-top:'+[40,-30,70,10,-10][i%5]+'px"><div class="rp"><b>'+esc(a[1])+'</b></div><span class="tiny">'+a[0]+(a[2]?' · '+esc(a[2].toLowerCase()):'')+'</span><b class="rt">'+esc(a[1])+'</b>'+(a[4]?'<span class="tiny rn">'+esc(a[4])+'</span>':'')+'</div>'; }).join('')+'</div><p class="tiny gcred">elenco e locandine da wikipedia · da rivedere</p>';
   if(s.map) h+=mapHtml();
+  if(s.voci) h+=vociHtml();
   if(s.dio) h+=dioHtml();
   if(s.cat) h+=catHtml();
   vSez.onscroll=null; vSez.classList.remove('breathing'); vSez.classList.remove('quote');
   vSez.classList.toggle('full',!!s.tac);
   breathStop(); szEl.innerHTML=h; vSez.scrollTop=0; plInit(szEl); if(s.music) concInit(); if(s.tac) tacInit(); sezHint(id);
-  if(s.garden) gardenInit(); if(s.breath) breathInit(); if(s.anni) anniInit(); if(s.map) mapInit(); if(s.dio) dioInit(); if(s.cat) catInit();
+  if(s.garden) gardenInit(); if(s.breath) breathInit(); if(s.anni) anniInit(); if(s.map) mapInit(); if(s.voci) vociInit(); if(s.dio) dioInit(); if(s.cat) catInit();
 }
 /* giardini: parchi e giardini veri intorno a un punto, presi da OpenStreetMap. La posizione si chiede solo quando tocchi il tasto */
 function gardenInit(){
