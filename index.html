@@ -286,6 +286,68 @@ button.gio{display:block;width:100%;text-align:left;background:none;color:inheri
 #zclose{position:absolute;top:calc(12px + var(--st));right:14px;background:rgba(0,0,0,.5)}
 #zclose svg{pointer-events:none}
 @media (prefers-reduced-motion:reduce){.breath{animation:none}}
+/* musicisti: la foto di tutti e tre sopra l'elenco; sotto ogni foto chi l'ha scattata */
+.trio{align-self:stretch;margin:4px 0 0}.trio img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 70%;border-radius:16px}
+.fcr{display:block;margin:8px 0 0;font-size:10px;color:rgba(255,255,255,.42)}
+.musb .fcr{margin:-6px 0 12px}
+.musl{display:inline-block;margin:14px 0 0}
+.musb .par+.par{margin-top:10px}
+/* dio ride: porta con il fotogramma, pagina con videoclip, locandina e ascolto */
+.d-dio .bg{object-position:64% 40%}
+.d-dio .in{bottom:calc(96px + var(--sb))}
+.dvid{position:relative;align-self:stretch;margin:22px 0 8px;border-radius:16px;overflow:hidden;background:#111;aspect-ratio:16/9}
+.dvid img,.dvid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.dvid button{position:absolute;inset:0;width:100%;display:grid;place-items:center;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.55))}
+.dvid button i{width:62px;height:62px;border-radius:50%;background:#fff;position:relative}
+.dvid button i::before{content:"";position:absolute;left:25px;top:20px;border-left:17px solid #000;border-top:11px solid transparent;border-bottom:11px solid transparent}
+.dcap{display:block;margin:0 0 26px}
+.dpost{display:flex;gap:18px;align-items:flex-start;align-self:stretch;margin:6px 0 22px}
+.dpost img{flex:none;width:38%;border-radius:6px;box-shadow:0 14px 34px rgba(0,0,0,.6)}
+.dfacts{display:flex;flex-direction:column;gap:12px;min-width:0}
+.dfacts div{display:flex;flex-direction:column;gap:3px}.dfacts b{font-weight:400;font-size:14px;line-height:1.35}
+.quo{margin:6px 0 22px;padding-left:16px;border-left:1px solid rgba(255,255,255,.25);font-size:16px;line-height:1.55;color:rgba(255,255,255,.82);font-style:italic;max-width:38ch}
+.btnw{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px;border-radius:999px;background:#fff;color:#000;font-family:"Unbounded",var(--font);font-weight:300;font-size:11px;letter-spacing:.1em;text-transform:lowercase}
+.btnw+.btnw{margin-top:10px}.btnw.g{background:var(--surface);color:var(--label)}
+/* filmografia: locandine vere da imdb, tutte alla stessa altezza, per decennio */
+.cflt{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 8px}
+.cflt button{height:34px;padding:0 14px;border-radius:999px;background:var(--surface);font-family:"Unbounded",var(--font);font-weight:300;font-size:10.5px;letter-spacing:.1em;text-transform:lowercase;color:rgba(255,255,255,.7)}
+.cflt button.on{background:#fff;color:#000}
+.cdec{align-self:stretch;margin:30px 0 12px;display:flex;align-items:baseline;justify-content:space-between;border-top:1px solid var(--separator);padding-top:14px}
+.cdec b{font-family:"Unbounded",var(--font);font-weight:300;font-size:22px}
+.cgrid{align-self:stretch;display:grid;grid-template-columns:repeat(3,1fr);gap:20px 12px}
+.cgrid button{display:flex;flex-direction:column;gap:7px;text-align:left;min-width:0}
+.cpo{width:100%;aspect-ratio:2/3;border-radius:4px;overflow:hidden;background:#151515;display:flex;align-items:flex-end}
+.cpo img{width:100%;height:100%;object-fit:contain;object-position:50% 100%}
+.cpo.tc{align-items:center;justify-content:center;padding:10px;background:linear-gradient(160deg,#2a2622,#121212)}
+.cpo.tc span{font-family:"Unbounded",var(--font);font-weight:300;font-size:11px;line-height:1.2;text-transform:uppercase;text-align:center;overflow-wrap:anywhere}
+.cgrid .ct{font-size:12px;line-height:1.25;color:rgba(255,255,255,.9);overflow-wrap:anywhere}
+.cgrid .tiny{font-size:9px;letter-spacing:.1em}
+.cgrid .hid{display:none}
+#fcard{position:fixed;inset:0;z-index:31;background:rgba(0,0,0,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:calc(64px + var(--st)) 30px calc(40px + var(--sb));opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s;text-align:center}
+#fcard.on{opacity:1;visibility:visible;transition:opacity .3s}
+#fcard img{max-width:72%;max-height:54vh;border-radius:6px;box-shadow:0 20px 50px rgba(0,0,0,.7)}
+#fcard b{font-family:"Unbounded",var(--font);font-weight:300;font-size:20px;line-height:1.15;text-transform:uppercase;text-wrap:balance}
+#fcard p{margin:0;font-size:15px;color:var(--secondary)}
+#fcard .x{position:absolute;top:calc(12px + var(--st));right:14px}
+/* salva come app: la penultima porta, con i passi per iPhone e Android */
+.d-salva .in{top:calc(88px + var(--st));bottom:calc(96px + var(--sb));justify-content:center;gap:16px}
+.d-salva .word{font-size:30px!important}
+.stabs{display:flex;gap:8px}
+.stabs button{height:32px;padding:0 14px;border-radius:999px;background:var(--surface);font-family:"Unbounded",var(--font);font-weight:300;font-size:10.5px;letter-spacing:.1em;text-transform:lowercase;color:rgba(255,255,255,.7)}
+.stabs button.on{background:#fff;color:#000}
+.ssteps{list-style:none;margin:0;padding:0;counter-reset:s;max-width:34ch}
+.ssteps li{counter-increment:s;display:flex;gap:14px;align-items:baseline;padding:11px 0;border-top:1px solid var(--separator);font-size:15px;line-height:1.45;color:rgba(255,255,255,.88)}
+.ssteps li:first-child{border-top:0}
+.ssteps li::before{content:counter(s);flex:none;width:14px;font-family:"Unbounded",var(--font);font-weight:300;font-size:11px;color:rgba(255,255,255,.45)}
+.ssteps svg{display:inline-block;width:15px;height:15px;vertical-align:-2px;margin:0 2px}
+.ssteps.hid{display:none}
+.sdone{display:none;font-size:15px;color:rgba(255,255,255,.85)}
+.pwall{position:absolute;left:-30%;right:-30%;top:-12%;bottom:-12%;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;transform:rotate(-7deg);opacity:.42;animation:pw 60s linear infinite alternate}
+.pwall img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:3px}
+@keyframes pw{from{transform:rotate(-7deg) translateY(0)}to{transform:rotate(-7deg) translateY(-14%)}}
+@media (prefers-reduced-motion:reduce){.pwall{animation:none}}
+.d-film .in{bottom:calc(96px + var(--sb))}
+.standalone .d-salva .stabs,.standalone .d-salva .ssteps{display:none!important}.standalone .d-salva .sdone{display:block}
 
 /* ---------- Laboratorio ---------- */
 #lab{background:#000;touch-action:none;z-index:5}
@@ -381,6 +443,11 @@ button.gio{display:block;width:100%;text-align:left;background:none;color:inheri
       <div class="art" data-art="respiro"></div>
       <div class="in"><span class="tiny">02</span><h2 class="word sm">Meditazione e respiro</h2></div>
     </a>
+    <a class="door d-dio photo" href="#dio">
+      <img class="bg" src="img/dioride-video.jpg" alt="">
+      <div class="amb"></div>
+      <div class="in"><span class="tiny">l’ultima colonna sonora</span><h2 class="word">Dio ride</h2></div>
+    </a>
     <a class="door knock" href="#laboratorio" id="tolab" aria-label="Interagisci con la musica: entra">
       <div class="under"><img class="bg b1" src="img/p-musiche.jpg" alt="" style="object-position:50% 30%"><img class="bg b2" src="img/p-respiro.jpg" alt="" style="object-position:40% 50%"><div class="amb"></div></div>
       <div class="in"><span class="tiny">interagisci e gioca con la musica</span><h2 class="word big" aria-label="Interagisci"><span class="r"><i>I</i><i>N</i><i>T</i><i>E</i></span><span class="r"><i>R</i><i>A</i><i>G</i><i>I</i></span><span class="r"><i>S</i><i>C</i><i>I</i></span></h2><span class="tiny">metti le cuffie</span></div>
@@ -409,11 +476,26 @@ button.gio{display:block;width:100%;text-align:left;background:none;color:inheri
       <div class="art" data-art="partiture"></div>
       <div class="in"><span class="tiny">07</span><h2 class="word">Spartiti</h2></div>
     </a>
+    <a class="door d-film photo" href="#film">
+      <div class="pwall" aria-hidden="true"></div>
+      <div class="in"><span class="tiny">08</span><h2 class="word">Filmografia</h2></div>
+    </a>
     <a class="door d-voci type" href="#voci">
       <div class="amb"></div>
       <div class="art" data-art="voci"></div>
-      <div class="in"><span class="tiny">08</span><h2 class="word">Commenti</h2></div>
+      <div class="in"><span class="tiny">09</span><h2 class="word">Commenti</h2></div>
     </a>
+    <section class="door type d-salva">
+      <div class="amb"></div>
+      <div class="in"><span class="tiny">portala con te</span><h2 class="word">Salva l’app</h2>
+        <p class="ipar">Mettila sulla schermata Home del telefono: si apre a tutto schermo, come un’app, e si aggiorna da sola.</p>
+        <div class="stabs" role="tablist"><button type="button" data-os="ios" class="on">iphone</button><button type="button" data-os="and">android</button></div>
+        <ol class="ssteps" data-os="ios"><li><span>Apri il sito con Safari.</span></li><li><span>Tocca <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-label="condividi"><path d="M8 1.5v9M5 4.5l3-3 3 3M4.5 7H3.5v7.5h9V7h-1"/></svg> in basso (o in alto su iPad).</span></li><li><span>Scorri e scegli «Aggiungi alla schermata Home».</span></li><li><span>Tocca «Aggiungi». L’icona di Paolo è sulla Home.</span></li></ol>
+        <ol class="ssteps hid" data-os="and"><li><span>Apri il sito con Chrome.</span></li><li><span>Tocca <svg viewBox="0 0 16 16" fill="currentColor" aria-label="menu"><circle cx="8" cy="3" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="8" cy="13" r="1.3"/></svg> in alto a destra.</span></li><li><span>Scegli «Installa app» oppure «Aggiungi a schermata Home».</span></li><li><span>Conferma. L’icona di Paolo è sulla Home.</span></li></ol>
+        <button type="button" class="btnw" id="inst" hidden>installa l’app</button>
+        <p class="sdone">L’hai già salvata: la stai usando dalla schermata Home.</p>
+      </div>
+    </section>
     <section class="door type end">
       <div class="in"><span class="tiny">crediti</span><p class="word">Paolo Buonvino</p><span class="tiny">racconti di ispirazione</span><button id="upd" class="upd press" type="button">versione <span id="ver"></span> · aggiorna</button></div>
     </section>
@@ -469,7 +551,7 @@ document.addEventListener('dblclick',function(e){e.preventDefault();},{passive:f
 document.addEventListener('contextmenu',function(e){e.preventDefault();});
 
 /* ---- Versione e aggiornamento: l'app salvata sulla Home tiene in memoria la pagina vecchia ---- */
-var BUILD='82', updBtn=document.getElementById('upd');
+var BUILD='83', updBtn=document.getElementById('upd');
 document.getElementById('ver').textContent=BUILD;
 function fresh(){ location.replace(location.pathname+'?v='+Date.now()+location.hash); }
 function checkVersion(){
@@ -516,7 +598,7 @@ var doorsEl=document.getElementById('doors'), doorList=[].slice.call(doorsEl.chi
   function set(){ var i=Math.round(doorsEl.scrollLeft/Math.max(1,doorsEl.clientWidth)); if(i===last) return; last=i; var d=doorList[i], lab=d&&d.id==='tolab', inv=d&&d.classList.contains('d-invito'), lastD=i>=doorList.length-1, txt=i===0?'scorri':inv?'scorri ancora':lastD?(lab?'tocca per entrare':'tocca per aprire'):(lab?'tocca per entrare':'tocca per aprire')+' \u00b7 scorri per continuare'; h.style.opacity=0; clearTimeout(tm); tm=setTimeout(function(){ tx.textContent=txt; h.classList.toggle('tap',lastD); h.style.opacity=1; },last<0?0:350); }
   doorsEl.addEventListener('scroll',set,{passive:true}); set(); })();
 (function(){ var np=document.getElementById('navp'), nn=document.getElementById('navn'), chap=document.getElementById('chap'), row=document.getElementById('chaprow'), fill=document.getElementById('chapfill'), last=-1, idle=0;
-  var NAMES={'d-invito':'invito','d-musiche':'concerto','d-respiro':'respiro','knock':'interagisci','d-taccuino':'taccuino','d-letture':'letture','d-insieme':'giochi','d-partiture':'spartiti','d-voci':'commenti','end':'crediti'};
+  var NAMES={'d-invito':'invito','d-musiche':'concerto','d-respiro':'respiro','d-dio':'dio ride','knock':'interagisci','d-taccuino':'taccuino','d-letture':'letture','d-insieme':'giochi','d-partiture':'spartiti','d-film':'filmografia','d-voci':'commenti','d-salva':'salva l’app','end':'crediti'};
   function go(i){ i=Math.max(0,Math.min(doorList.length-1,i)); doorsEl.scrollTo({left:i*doorsEl.clientWidth,behavior:'smooth'}); }
   var btns=doorList.map(function(d,i){ if(!i) return null; var k=Object.keys(NAMES).filter(function(c){ return d.classList.contains(c); })[0], b=document.createElement('button'); b.type='button'; b.textContent=NAMES[k]||''; b.addEventListener('click',function(){ go(i); }); row.appendChild(b); return b; });
   function cur(){ return Math.round(doorsEl.scrollLeft/Math.max(1,doorsEl.clientWidth)); }
@@ -580,8 +662,10 @@ var SEZ={
   giardini:{n:'06',t:'Giardini che ispirano',lead:'Un invito a cercare bellezza anche fuori dalle pagine.',garden:true},
   insieme:{n:'06',t:'I giochi del compositore',lead:'Durante i miei concerti invito a improvvisare con me una persona del pubblico che non è musicista e non ha mai suonato prima.',p:['Ogni incontro dà vita a una musica che prima non esisteva. Tocca una città sulla mappa, oppure sceglila dall’elenco sotto, e premi play.'],map:true},
   partiture:{n:'07',t:'Suona la mia musica',lead:'La musica è anche un gesto che passa di mano in mano.',p:['Qui troverai alcune mie partiture in PDF: si aprono e le puoi salvare dove vuoi.'],rows:[['partitura','Le cose non dette'],['partitura','Come fratelli'],['da «i medici»','Love for Duty'],['partitura','Dio ride']]},
+  dio:{n:'l’ultima colonna sonora',t:'Dio ride',lead:'Il nuovo film di Giovanni Veronesi, con Pierfrancesco Favino e Silvio Orlando, ha chiuso fuori concorso la Mostra del Cinema di Venezia 2026.',dio:true},
+  film:{n:'08',t:'Filmografia',lead:'Quasi trent’anni di musica per il cinema e la televisione.',cat:true},
   anni:{n:'10',t:'Negli anni',lead:'Film, serie, dischi, palcoscenici: quasi trent’anni di musica.',anni:true},
-  voci:{n:'08',t:'Lascia il tuo commento',lead:'Un concerto non finisce con l’ultima nota.',p:['Se qualcosa ti ha emozionato, sorpreso o fatto riflettere, potrai raccontarlo qui: un pensiero, un racconto, un disegno.'],rows:[['lascia un pensiero','I vostri messaggi e le vostre ispirazioni']]}
+  voci:{n:'09',t:'Lascia il tuo commento',lead:'Un concerto non finisce con l’ultima nota.',p:['Se qualcosa ti ha emozionato, sorpreso o fatto riflettere, potrai raccontarlo qui: un pensiero, un racconto, un disegno.'],rows:[['lascia un pensiero','I vostri messaggi e le vostre ispirazioni']]}
 };
 /* respiro: una seduta guidata di tre minuti. Si inspira per 4 secondi e si espira per 6 (sei respiri al minuto):
    il cerchio si apre e si chiude, e un suono lungo sale e scende insieme al respiro. Alla fine resta una frase */
@@ -726,13 +810,59 @@ function plInit(root){ [].forEach.call(root.querySelectorAll('.plr'),function(el
 window.addEventListener('hashchange',function(){ plStop(); });
 /* il concerto: la scaletta è un lettore. I brani senza file dicono che la registrazione arriva */
 var BRANI=[['Intro',''],['Fatima',''],['Where Are You?',''],['A casa tutti bene: Una nuova alba, Risvegli, Sconvolti',''],['Caos calmo',''],['Le cose non dette',''],['Eppure sentire',''],['L’ultimo bacio',''],['Apertura',''],['Il gioco del compositore','giochi/lecce.m4a'],['I Medici: Dulcis amor, Decadence',''],['Renaissance',''],['L’amante perduto',''],['Human Rights',''],['Pizzini',''],['Dio ride',''],['L’incanto sospeso','']];
-var MUSICI=[['Paolo Buonvino','pianoforte','img/m-paolo.jpg','Compositore, pianista e direttore d’orchestra. Da quasi trent’anni scrive musica per il cinema, la televisione e il teatro.'],['Pasquale Laino','sassofono e clarinetto','','Sassofonista e compositore. Cofondatore dei Klezroym e del quartetto di sassofoni Arundo Donax, scrive anche per il cinema e la televisione.'],['Francesco Coia','elettronica','img/m-francesco.jpg','Compositore e sound designer. Lavora alla musica per il cinema e, nei concerti, all’elettronica.']];
+var MUSICI=[['Paolo Buonvino','pianoforte','img/mus-paolo.jpg',['Nato a Scordia, in Sicilia, nel 1968, si diploma in pianoforte al Conservatorio di Reggio Calabria e comincia come assistente musicale di Franco Battiato.','Dal 1997 scrive per il cinema e la televisione: con Gabriele Muccino da «Ecco fatto» a «L’ultimo bacio», «Ricordati di me» e «Le cose non dette», con Giovanni Veronesi, Michele Placido, Paolo Virzì, Carlo Verdone, Roberto Faenza, fino a «I Medici», «Il Gattopardo» e «Dio ride».','Con «Caos calmo» ha vinto il David di Donatello e il Nastro d’argento; nel 1999 il premio Rota alla Mostra di Venezia per «Come te nessuno mai». Ha lavorato con Carmen Consoli, Elisa, Jovanotti, Fiorella Mannoia, Negramaro, ed è stato direttore artistico del Teatro Massimo Bellini di Catania.'],'#film'],['Pasquale Laino','sassofoni e clarinetti','img/mus-pasquale.jpg',['Sassofonista, clarinettista e compositore, si diploma al Conservatorio di Perugia nel 1991. Nel 1993 fonda il quartetto di sassofoni Arundo Donax con Mario Raja, Pietro Tonolo e Rossano Emili; dal 1996 è tra i fondatori dei Klezroym, con cui incide cinque dischi e suona in tutta Europa.','Ha insegnato improvvisazione e composizione al Conservatorio di Perugia. Con Paolo Buonvino lavora dalla colonna sonora di «Apnea» fino a «Dio ride»; scrive per il cinema e la televisione, da «La dama velata» a «Sotto copertura», e ha suonato con l’Orchestra Sinfonica della Rai, il Teatro dell’Opera di Roma, Carmen Consoli, Ascanio Celestini, Tosca e Mannarino.']],['Francesco Coia','elettronica','img/mus-francesco.jpg',['Compositore e sound designer, lavora fra orchestra, elettronica e sperimentazione per cinema, serie, teatro, danza e videogiochi.','Si diploma in jazz al Conservatorio di Pescara e fa il master in Film Scoring al Saint Louis College of Music di Roma, entrambi con il massimo dei voti; studia anche al Royal Conservatoire di Anversa, all’Orpheus Institute di Gand e alla Berklee.','Nei concerti di Paolo, «La musica oltre le storie» e «Racconti di ispirazione», suona l’elettronica, e lo affianca in studio, anche per «Dio ride». Lavora inoltre con Aska Matsumiya.']]];
+var FOTO='foto marcello moscara';
 function concertoHtml(){
   var h='<div class="chero" aria-hidden="true"><img src="img/p-lab.jpg" alt=""></div>';
   h+='<div class="cplay"><span class="tiny">i brani suonati al concerto · lecce, 28 novembre 2026</span><ol class="trk">'+BRANI.map(function(b,i){ return '<li><span class="tn">'+(i+1)+'</span><span class="tt">'+esc(b[0])+'</span></li>'; }).join('')+'</ol></div>';
-  h+='<span class="tiny chi">chi ha suonato · tocca un nome</span>'+MUSICI.map(function(m,i){ return '<div class="mus"><button type="button" class="mush" aria-expanded="false"><span class="tiny">'+esc(m[1])+'</span><b>'+esc(m[0])+'</b><i aria-hidden="true"></i></button><div class="musb">'+(m[2]?'<img src="'+m[2]+'" alt="'+esc(m[0])+'" loading="lazy">':'')+'<p class="par">'+esc(m[3])+'</p></div></div>'; }).join('');
+  h+='<span class="tiny chi">chi ha suonato · tocca un nome</span><figure class="trio"><img src="img/mus-trio.jpg" alt="Francesco Coia, Paolo Buonvino e Pasquale Laino sul palco" loading="lazy"><span class="tiny fcr">'+FOTO+'</span></figure>'+MUSICI.map(function(m,i){ return '<div class="mus"><button type="button" class="mush" aria-expanded="false"><span class="tiny">'+esc(m[1])+'</span><b>'+esc(m[0])+'</b><i aria-hidden="true"></i></button><div class="musb">'+(m[2]?'<img src="'+m[2]+'" alt="'+esc(m[0])+'" loading="lazy"><span class="tiny fcr">'+FOTO+'</span>':'')+m[3].map(function(x){ return '<p class="par">'+esc(x)+'</p>'; }).join('')+(m[4]?'<a class="tiny lnk musl" href="'+m[4]+'">tutti i suoi film →</a>':'')+'</div></div>'; }).join('');
   return h+'<a class="tiny lnk" target="_blank" rel="noopener" href="https://open.spotify.com/playlist/37i9dQZF1DZ06evO4dUBlR">la musica di Paolo su Spotify →</a>';
 }
+/* filmografia: le locandine sono quelle di IMDb, salvate in img/cat (anno, titolo, regia, tipo, file, codice imdb). Le tre senza locandina vera restano col solo titolo */
+var CAT=[[2026,"Dio ride","Giovanni Veronesi","film","dio-ride.jpg","tt37601990"],[2026,"Le cose non dette","Gabriele Muccino","film","le-cose-non-dette.jpg","tt37096260"],[2025,"Sicilia Express","Ficarra e Picone","serie","sicilia-express.jpg","tt38566460"],[2025,"Il Gattopardo","Tom Shankland","serie","il-gattopardo.jpg","tt15198870"],[2024,"Fino alla fine","Gabriele Muccino","film","fino-alla-fine.jpg","tt29293152"],[2022,"Franco Battiato. La voce del padrone","Marco Spagnoli","documentario","franco-battiato-la-voce-del-padrone.jpg","tt17052492"],[2021,"A casa tutti bene. La serie","Gabriele Muccino","serie","a-casa-tutti-bene-la-serie.jpg","tt16453324"],[2022,"Incastrati","Ficarra e Picone","serie","incastrati.jpg","tt16745502"],[2020,"Fatima","Marco Pontecorvo","film","fatima.jpg","tt2197936"],[2020,"Le mythe Dior","Matteo Garrone","corto","","tt12668414"],[2018,"Ma mère est folle","Diane Kurys","film","ma-mere-est-folle.jpg","tt7576426"],[2018,"I villeggianti","Valeria Bruni Tedeschi","film","i-villeggianti.jpg","tt7216918"],[2016,"I Medici","Sergio Mimica-Gezzan, Jon Cassar, Christian Duguay","serie","i-medici.jpg","tt5057130"],[2016,"7 minuti","Michele Placido","film","7-minuti.jpg","tt6085482"],[2015,"Padri e figlie","Gabriele Muccino","film","padri-e-figlie.jpg","tt2582502"],[2014,"Un uccello molto serio","Lorenzo Indovina","corto","un-uccello-molto-serio.jpg","tt3336396"],[2014,"Fratelli unici","Alessio Maria Federici","film","fratelli-unici.jpg","tt3764194"],[2014,"Anita B.","Roberto Faenza","film","anita-b.jpg","tt2884308"],[2013,"Indovina chi viene a Natale?","Fausto Brizzi","film","indovina-chi-viene-a-natale.jpg","tt3420060"],[2013,"Aspirante vedovo","Massimo Venier","film","aspirante-vedovo.jpg","tt3254706"],[2013,"Con il fiato sospeso","Costanza Quatriglio","corto","con-il-fiato-sospeso.jpg","tt3154404"],[2013,"Mi rifaccio vivo","Sergio Rubini","film","mi-rifaccio-vivo.jpg","tt2867096"],[2012,"Tutto tutto niente niente","Giulio Manfredonia","film","tutto-tutto-niente-niente.jpg","tt2456720"],[2012,"Terramatta","Costanza Quatriglio","documentario","terramatta.jpg","tt2384560"],[2012,"If I Were You","Joan Carr-Wiggin","film","if-i-were-you.jpg","tt1587309"],[2011,"Il giorno in più","Massimo Venier","film","il-giorno-in-piu.jpg","tt1815753"],[2011,"Anche se è amore non si vede","Ficarra e Picone","film","anche-se-e-amore-non-si-vede.jpg","tt2109087"],[2010,"Baciami ancora","Gabriele Muccino","film","baciami-ancora.jpg","tt1332486"],[2010,"Io e mio figlio. Nuove storie per il commissario Vivaldi","Luciano Odorisio","serie","","tt1233559"],[2009,"La matassa","Ficarra e Picone, Giambattista Avellino","film","la-matassa.jpg","tt1409836"],[2009,"Italians","Giovanni Veronesi","film","italians.jpg","tt1082007"],[2009,"4 padri single","Paolo Monico","film","4-padri-single.jpg","tt1252289"],[2008,"Caos calmo","Antonello Grimaldi","film","caos-calmo.jpg","tt0929412"],[2007,"I Viceré","Roberto Faenza","film","i-vicere.jpg","tt0196186"],[2007,"Cemento armato","Marco Martani","film","cemento-armato.jpg","tt1104688"],[2007,"Manuale d’amore 2","Giovanni Veronesi","film","manuale-damore-2.jpg","tt0847745"],[2006,"N (Io e Napoleone)","Paolo Virzì","film","n-io-e-napoleone.jpg","tt0462002"],[2006,"Il mio miglior nemico","Carlo Verdone","film","il-mio-miglior-nemico.jpg","tt0486138"],[2005,"Apnea","Roberto Dordit","film","apnea.jpg","tt0484092"],[2005,"Romanzo criminale","Michele Placido","film","romanzo-criminale.jpg","tt0418110"],[2005,"Una famiglia in giallo","Alberto Simone","serie","una-famiglia-in-giallo.jpg","tt0426683"],[2005,"Manuale d’amore","Giovanni Veronesi","film","manuale-damore.jpg","tt0417944"],[2005,"Mio figlio","Luciano Odorisio","film tv","mio-figlio.jpg","tt0444973"],[2004,"Il fantasma di Corleone","Marco Amenta","documentario","il-fantasma-di-corleone.jpg","tt0824327"],[2004,"Paolo Borsellino","Gianluca Maria Tavarelli","film tv","paolo-borsellino.jpg","tt0433614"],[2003,"Sulla mia pelle","Valerio Jalongo","film","sulla-mia-pelle.jpg","tt0477884"],[2003,"Je reste !","Diane Kurys","film","je-reste.jpg","tt0348841"],[2003,"La vita come viene","Stefano Incerti","film","la-vita-come-viene.jpg","tt0373430"],[2003,"Piazza delle Cinque Lune","Renzo Martinelli","film","piazza-delle-cinque-lune.jpg","tt0366900"],[2003,"Ferrari","Carlo Carlei","film tv","ferrari.jpg","tt0346946"],[2003,"Ricordati di me","Gabriele Muccino","film","ricordati-di-me.jpg","tt0323807"],[2002,"Il giovane Casanova","Giacomo Battiato","film tv","","tt0195587"],[2001,"Laguna","Dennis Berry","film","laguna.jpg","tt0329276"],[2001,"L’impero","Lamberto Bava","serie","limpero.jpg","tt0281449"],[2001,"L’ultimo bacio","Gabriele Muccino","film","lultimo-bacio.jpg","tt0265930"],[2000,"Padre Pio","Carlo Carlei","film tv","padre-pio.jpg","tt0211559"],[2000,"Der Kardinal","Berthold Mittermayr","film tv","der-kardinal.jpg","tt0211457"],[1999,"L’amante perduto","Roberto Faenza","film tv","lamante-perduto.jpg","tt0177514"],[1999,"Come te nessuno mai","Gabriele Muccino","film","come-te-nessuno-mai.jpg","tt0181396"],[1999,"Caraibi","Lamberto Bava","serie","caraibi.jpg","tt0167554"],[1998,"Ecco fatto","Gabriele Muccino","film","ecco-fatto.jpg","tt0150434"],[1998,"Dancing North","Paolo Quaregna","film","dancing-north.jpg","tt0196481"],[1998,"L’elefante bianco","Gianfranco Albano","film tv","lelefante-bianco.jpg","tt0169847"],[1997,"La piovra 8 e 9","Giacomo Battiato","serie","la-piovra-8-e-9.jpg","tt0086779"]];
+var CKIND={film:'film',serie:'serie',doc:'documentari e corti'};
+function catKind(k){ return k==='film'||k==='film tv'?'film':k==='serie'?'serie':'doc'; }
+function catHtml(){
+  var h='<div class="cflt" id="cflt"><button type="button" class="on" data-k="">tutto</button>'+Object.keys(CKIND).map(function(k){ return '<button type="button" data-k="'+k+'">'+CKIND[k]+'</button>'; }).join('')+'</div>';
+  var dec=null;
+  CAT.forEach(function(c,i){ var d=Math.floor(c[0]/10)*10;
+    if(d!==dec){ if(dec!==null) h+='</div>'; dec=d; h+='<div class="cdec" data-d="'+d+'"><b>'+d+'</b><span class="tiny"></span></div><div class="cgrid" data-d="'+d+'">'; }
+    h+='<button type="button" data-i="'+i+'" data-k="'+catKind(c[3])+'"><span class="cpo'+(c[4]?'':' tc')+'">'+(c[4]?'<img src="img/cat/'+c[4]+'" alt="" loading="lazy">':'<span>'+esc(c[1])+'</span>')+'</span><span class="ct">'+esc(c[1])+'</span><span class="tiny">'+esc(c[3])+' · '+c[0]+'</span></button>'; });
+  return h+'</div><p class="tiny" style="margin-top:34px">locandine e dati: imdb, paolobuonvino.com</p><div id="fcard"><button type="button" class="round press x" aria-label="Chiudi"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4.5 4.5l9 9M13.5 4.5l-9 9"/></svg></button><img alt=""><span class="tiny"></span><b></b><p></p><a class="btnw g" target="_blank" rel="noopener">scheda su imdb →</a></div>';
+}
+function catInit(){
+  var fl=document.getElementById('cflt'), card=document.getElementById('fcard');
+  function count(){ [].forEach.call(szEl.querySelectorAll('.cgrid'),function(g){ var n=g.querySelectorAll('button:not(.hid)').length, hd=szEl.querySelector('.cdec[data-d="'+g.getAttribute('data-d')+'"]'); hd.querySelector('.tiny').textContent=n===1?'1 titolo':n+' titoli'; hd.style.display=g.style.display=n?'':'none'; }); }
+  fl.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; [].forEach.call(fl.children,function(x){ x.classList.toggle('on',x===b); }); var k=b.getAttribute('data-k');
+    [].forEach.call(szEl.querySelectorAll('.cgrid button'),function(x){ x.classList.toggle('hid',!!k&&x.getAttribute('data-k')!==k); }); count(); });
+  szEl.querySelectorAll('.cgrid').forEach(function(g){ g.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; var c=CAT[+b.getAttribute('data-i')], im=card.querySelector('img');
+    if(c[4]){ im.src='img/cat/'+c[4]; im.style.display=''; } else im.style.display='none';
+    card.querySelector('.tiny').textContent=c[3]+' · '+c[0]; card.querySelector('b').textContent=c[1]; card.querySelector('p').textContent='regia di '+c[2]; card.querySelector('a').href='https://www.imdb.com/title/'+c[5]+'/';
+    card.classList.add('on'); }); });
+  card.addEventListener('click',function(e){ if(e.target===card||e.target.closest('.x')) card.classList.remove('on'); });
+  count();
+}
+/* dio ride: il videoclip si carica solo quando lo tocchi (prima c'è il fotogramma), la playlist si apre su Spotify */
+function dioHtml(){
+  return '<div class="dvid" id="dvid"><img src="img/dioride-video.jpg" alt="Pierfrancesco Favino in Dio ride"><button type="button" aria-label="Guarda il videoclip"><i></i></button></div><span class="tiny dcap">videoclip · «oltre le nostre vie»</span>'
+   +'<div class="dpost"><img src="img/dioride.jpg" alt="La locandina di Dio ride" loading="lazy"><div class="dfacts"><div><span class="tiny">regia</span><b>Giovanni Veronesi</b></div><div><span class="tiny">con</span><b>Pierfrancesco Favino, Silvio Orlando, Alma Noce, Francesco Gheghi, Carlo Cecchi</b></div><div><span class="tiny">la colonna sonora</span><b>20 brani · CAM Sugar, Indiana Production</b></div></div></div>'
+   +'<p class="par">Una storia del Seicento, un frate e il potere. La musica parte dalle emozioni dei personaggi: timbri antichi, canto in arabo e aramaico, e lo spazio per i silenzi del film.</p>'
+   +'<blockquote class="quo">«Con una forza disarmante Dio ride ci ricorda ciò che è essenziale per l’essere umano e, soprattutto, da che parte stare.»</blockquote>'
+   +'<a class="btnw" target="_blank" rel="noopener" href="https://open.spotify.com/playlist/7BN3fxQpJzlvMxWCd6aVaI">ascolta la colonna sonora su spotify →</a><a class="btnw g" href="#partiture">lo spartito di dio ride</a>';
+}
+function dioInit(){ var v=document.getElementById('dvid'); v.querySelector('button').addEventListener('click',function(){ v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/JHuesxPEKtY?autoplay=1&playsinline=1&rel=0" title="Oltre le nostre vie, videoclip" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'; }); }
+/* filmografia: la porta è un muro di locandine. Salva l'app: passi per iPhone o Android (si sceglie da solo), e se è già sulla Home lo dice */
+(function(){
+  var w=document.querySelector('.d-film .pwall'); if(w) w.innerHTML=CAT.filter(function(c){ return c[4]; }).slice(0,30).map(function(c){ return '<img src="img/cat/'+c[4]+'" alt="" loading="lazy">'; }).join('');
+  var st=window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true; if(st) document.documentElement.classList.add('standalone');
+  var box=document.querySelector('.d-salva'), and=/android/i.test(navigator.userAgent);
+  function pick(os){ [].forEach.call(box.querySelectorAll('.stabs button'),function(b){ b.classList.toggle('on',b.getAttribute('data-os')===os); }); [].forEach.call(box.querySelectorAll('.ssteps'),function(o){ o.classList.toggle('hid',o.getAttribute('data-os')!==os); }); }
+  box.querySelector('.stabs').addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) pick(b.getAttribute('data-os')); });
+  if(and) pick('and');
+  var ev=null, ib=document.getElementById('inst');
+  window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); ev=e; ib.hidden=false; });
+  ib.addEventListener('click',function(){ if(!ev) return; ev.prompt(); ev.userChoice.then(function(){ ev=null; ib.hidden=true; }); });
+})();
 function concInit(){ [].forEach.call(szEl.querySelectorAll('.mush'),function(b){ b.addEventListener('click',function(){ var m=b.parentNode, open=!m.classList.contains('open'); [].forEach.call(szEl.querySelectorAll('.mus.open'),function(x){ x.classList.remove('open'); x.firstChild.setAttribute('aria-expanded','false'); }); if(open){ m.classList.add('open'); b.setAttribute('aria-expanded','true'); setTimeout(function(){ m.scrollIntoView({block:'nearest',behavior:'smooth'}); },260); } }); }); }
 function showSez(id){
   var s=SEZ[id], h=''; plStop(); vSez.classList.toggle('concerto',id==='musiche');
@@ -745,10 +875,12 @@ function showSez(id){
   if(s.tac) h='<div class="deskv" id="deskv"><div class="desk" id="desk">'+TAC.map(function(f){ return '<img src="img/'+f[0]+'" alt="" style="left:'+f[1]+'px;top:'+f[2]+'px;width:'+f[3]+'px;transform:rotate('+f[4]+'deg)">'; }).join('')+'</div></div><div class="deskh" id="deskh"><span class="tiny">'+s.n+'</span><h2 class="word">'+esc(s.t)+'</h2></div>';
   if(s.anni) h='<div class="yrw"><div class="yr" id="yr">1997</div></div>'+h+'<div class="rcs">'+ANNI.map(function(a,i){ return '<div class="rc'+(i%2?' r':'')+'" data-y="'+a[0]+'" style="width:'+[66,54,72,58,62][i%5]+'%;margin-top:'+[40,-30,70,10,-10][i%5]+'px"><div class="rp"><b>'+esc(a[1])+'</b></div><span class="tiny">'+a[0]+(a[2]?' · '+esc(a[2].toLowerCase()):'')+'</span><b class="rt">'+esc(a[1])+'</b>'+(a[4]?'<span class="tiny rn">'+esc(a[4])+'</span>':'')+'</div>'; }).join('')+'</div><p class="tiny gcred">elenco e locandine da wikipedia · da rivedere</p>';
   if(s.map) h+=mapHtml();
+  if(s.dio) h+=dioHtml();
+  if(s.cat) h+=catHtml();
   vSez.onscroll=null; vSez.classList.remove('breathing'); vSez.classList.remove('quote');
   vSez.classList.toggle('full',!!s.tac);
   breathStop(); szEl.innerHTML=h; vSez.scrollTop=0; plInit(szEl); if(s.music) concInit(); if(s.tac) tacInit(); sezHint(id);
-  if(s.garden) gardenInit(); if(s.breath) breathInit(); if(s.anni) anniInit(); if(s.map) mapInit();
+  if(s.garden) gardenInit(); if(s.breath) breathInit(); if(s.anni) anniInit(); if(s.map) mapInit(); if(s.dio) dioInit(); if(s.cat) catInit();
 }
 /* giardini: parchi e giardini veri intorno a un punto, presi da OpenStreetMap. La posizione si chiede solo quando tocchi il tasto */
 function gardenInit(){
