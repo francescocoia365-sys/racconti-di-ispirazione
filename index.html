@@ -208,6 +208,13 @@ button.gio{display:block;width:100%;text-align:left;background:none;color:inheri
 .rowi{width:100%;display:flex;flex-direction:column;gap:8px;padding:20px 0;border-top:1px solid var(--separator);margin-top:8px}
 .rowi+.rowi{margin-top:0}
 .rowi b{font-family:"Unbounded",var(--font);font-weight:300;font-size:15px;line-height:1.3;letter-spacing:.02em;text-transform:uppercase}
+.book{width:100%;display:flex;flex-direction:column;gap:8px;padding:24px 0;border-top:1px solid var(--separator)}
+.book b{font-family:"Unbounded",var(--font);font-weight:300;font-size:19px;line-height:1.25;letter-spacing:.02em;text-transform:uppercase}
+.book i{font-style:normal;font-size:15px;color:rgba(255,255,255,.72);margin-top:-4px}
+.book .par{margin:6px 0 0}
+.book blockquote{white-space:pre-line;margin:10px 0 2px;padding-left:14px;border-left:1px solid rgba(255,255,255,.4);font-size:17px;line-height:1.5}
+.book blockquote .tiny{display:block;white-space:normal;margin-top:10px;color:rgba(255,255,255,.5)}
+.book .ed{color:rgba(255,255,255,.5)}
 .rowi .soon{color:rgba(255,255,255,.38)}
 .gar{display:flex;gap:10px;align-items:center;width:100%;margin:16px 0 4px}
 .gar .upd{margin:0;flex:none;background:#fff;color:#000}
@@ -473,7 +480,7 @@ button.gio{display:block;width:100%;text-align:left;background:none;color:inheri
     <a class="door d-taccuino photo" href="#taccuino">
       <img class="bg" src="img/p-taccuino.jpg" alt="" style="object-position:50% 40%">
       <div class="amb"></div>
-      <div class="sheets"><img src="img/tac-1.jpg" alt="" style="left:-6%;top:30%;transform:rotate(-8deg)"><img src="img/tac-2.jpg" alt="" style="left:40%;top:20%;transform:rotate(6deg)"><img src="img/tac-4.jpg" alt="" style="left:58%;top:50%;transform:rotate(-4deg)"><img src="img/tac-5.jpg" alt="" style="left:10%;top:58%;transform:rotate(5deg)"></div>
+      <div class="sheets"><img src="img/tac-armonia.jpg" alt="" style="left:-4%;top:28%;transform:rotate(-7deg)"><img src="img/tac-zeus-muse.jpg" alt="" style="left:42%;top:18%;transform:rotate(5deg)"><img src="img/tac-zeus-titani.jpg" alt="" style="left:22%;top:52%;transform:rotate(-3deg)"></div>
       <div class="art" data-art="taccuino"></div>
       <div class="in"><span class="tiny">04</span><h2 class="word">Taccuino</h2></div>
     </a>
@@ -568,7 +575,7 @@ document.addEventListener('dblclick',function(e){e.preventDefault();},{passive:f
 document.addEventListener('contextmenu',function(e){e.preventDefault();});
 
 /* ---- Versione e aggiornamento: l'app salvata sulla Home tiene in memoria la pagina vecchia ---- */
-var BUILD='86', updBtn=document.getElementById('upd');
+var BUILD='87', updBtn=document.getElementById('upd');
 document.getElementById('ver').textContent=BUILD;
 function fresh(){ location.replace(location.pathname+'?v='+Date.now()+location.hash); }
 function checkVersion(){
@@ -670,12 +677,15 @@ var ART=(function(){
   A.anni=wrap(s);                                                          // finestre lungo una linea del tempo
   return A;
 })();
+/* letture: [autore, titolo, sottotitolo, editore e anno, due righe, frase scelta (vuota = non c'e')] */
+var LIBRI=[['Rolando O. Benenzon','Manuale di musicoterapia','Contributo alla conoscenza del contesto non-verbale','Borla, 1983','Il suono, il ritmo e il silenzio come primo luogo d\u2019incontro fra le persone, prima delle parole.',''],
+['Anonimo, IV secolo a.C.','Neiye','Il Tao dell\u2019armonia interiore','Garzanti \u00b7 a cura di Amina Crisma \u00b7 collana diretta da Vito Mancuso','Uno dei testi pi\u00f9 antichi del taoismo: la \u00abcoltivazione interiore\u00bb, l\u2019armonia fra il respiro, il corpo e il mondo.',"Quando allarghi la tua mente e la lasci andare,\nQuando rilassi il tuo respiro vitale e lo espandi,\nQuando il tuo corpo \u00e8 calmo e immobile:\nE puoi mantenere l\u0027Uno e scartare la miriade di disturbi.\nVedrai il profitto e non ne sarai attratto,\nVedrai del male e non ne sarai spaventato.\nRilassato e rilassato, ma acutamente sensibile,\nNella solitudine ti diletti nella tua stessa persona.\nQuesto si chiama \"girare il respiro vitale\":\nI tuoi pensieri e le tue azioni sembrano celesti.",'Neiye, versetto 24 \u00b7 IV secolo a.C.']];
 var SEZ={
   invito:{n:'',t:'Un invito',lead:'L’ispirazione, ossigeno per l’anima.',p:['In queste pagine ho raccolto alcune delle cose che, nel tempo, hanno dato e continuano a dare ossigeno alla mia vita. Pensieri, incontri, parole, immagini, suoni ed emozioni che hanno acceso qualcosa dentro di me.','Ho scelto di condividerli perché credo che l’ispirazione, come il respiro, sia ancora più preziosa quando diventa un’esperienza condivisa.']},
   musiche:{n:'01',t:'Il concerto',lead:'Le musiche che avete ascoltato, e chi le ha suonate.',music:true},
   respiro:{n:'02',t:'Meditazione e respiro',lead:'Un esercizio di respiro guidato: tredici respiri, tre minuti.',p:['1. Siediti comodo e metti le cuffie.','2. Premi «inizia» e segui le parole sullo schermo: inspira dal naso per 4 secondi, trattieni per 4, espira piano dalla bocca per 6.','3. Se perdi il ritmo, riprendi dal prossimo «inspira».'],breath:true},
   taccuino:{n:'04',t:'Pagine dal mio taccuino',lead:'Frammenti, pensieri, intuizioni. Un modo di custodire ciò che nasce.',tac:true},
-  letture:{n:'05',t:'Letture che mi hanno ispirato',lead:'Parole che lasciano un segno, aprono strade, ci cambiano un poco.',rows:[['letture','Libri, pagine e brevi commenti personali']]},
+  letture:{n:'05',t:'Letture che mi hanno ispirato',lead:'Parole che lasciano un segno, aprono strade, ci cambiano un poco.',books:LIBRI},
   giardini:{n:'06',t:'Giardini che ispirano',lead:'Un invito a cercare bellezza anche fuori dalle pagine.',garden:true},
   insieme:{n:'06',t:'I giochi del compositore',lead:'Durante i miei concerti invito a improvvisare con me una persona del pubblico che non è musicista e non ha mai suonato prima.',p:['Ogni incontro dà vita a una musica che prima non esisteva. Tocca una città sulla mappa, oppure sceglila dall’elenco sotto, e premi play.'],map:true},
   partiture:{n:'07',t:'Suona la mia musica',lead:'La musica è anche un gesto che passa di mano in mano.',p:['Qui troverai alcune mie partiture in PDF: si aprono e le puoi salvare dove vuoi.'],rows:[['partitura','Le cose non dette'],['partitura','Come fratelli'],['da «i medici»','Love for Duty'],['partitura','Dio ride']]},
@@ -750,7 +760,7 @@ function breathInit(){
   });
 }
 /* taccuino: una scrivania. I fogli stanno sparsi, storti, uno sopra l'altro; trascini per spostarti, due dita o due tocchi per avvicinarti a un foglio */
-var TAC=[['tac-1.jpg',60,150,560,-7],['tac-2.jpg',700,40,430,5],['tac-4.jpg',1120,420,440,-3],['tac-3.jpg',140,700,500,4],['tac-5.jpg',640,640,420,-11],['tac-6.jpg',980,1120,430,8],['tac-2.jpg',260,1330,400,-5],['tac-1.jpg',1040,1680,520,6]], DW=1640, DH=2100;
+var TAC=[['tac-armonia.jpg',70,150,560,-5],['tac-zeus-muse.jpg',720,60,560,4],['tac-zeus-titani.jpg',380,800,560,-2]], DW=1360, DH=1500;
 function tacInit(){
   var v=document.getElementById('deskv'), d=document.getElementById('desk'), head=document.getElementById('deskh');
   var s=1, tx=0, ty=0, fit=1, pts={}, start=null, lastTap=0, moved=false;
@@ -827,7 +837,7 @@ function plInit(root){ [].forEach.call(root.querySelectorAll('.plr'),function(el
 window.addEventListener('hashchange',function(){ plStop(); });
 /* il concerto: la scaletta è un lettore. I brani senza file dicono che la registrazione arriva */
 var BRANI=[['Intro',''],['Fatima',''],['Where Are You?',''],['A casa tutti bene: Una nuova alba, Risvegli, Sconvolti',''],['Caos calmo',''],['Le cose non dette',''],['Eppure sentire',''],['L’ultimo bacio',''],['Apertura',''],['Il gioco del compositore','giochi/lecce.m4a'],['I Medici: Dulcis amor, Decadence',''],['Renaissance',''],['L’amante perduto',''],['Human Rights',''],['Pizzini',''],['Dio ride',''],['L’incanto sospeso','']];
-var MUSICI=[['Paolo Buonvino','pianoforte','img/mus-paolo.jpg',['Nato a Scordia, in Sicilia, nel 1968, si diploma in pianoforte al Conservatorio di Reggio Calabria e comincia come assistente musicale di Franco Battiato.','Dal 1997 scrive per il cinema e la televisione: con Gabriele Muccino da «Ecco fatto» a «L’ultimo bacio», «Ricordati di me» e «Le cose non dette», con Giovanni Veronesi, Michele Placido, Paolo Virzì, Carlo Verdone, Roberto Faenza, fino a «I Medici», «Il Gattopardo» e «Dio ride».','Con «Caos calmo» ha vinto il David di Donatello e il Nastro d’argento; nel 1999 il premio Rota alla Mostra di Venezia per «Come te nessuno mai». Ha lavorato con Carmen Consoli, Elisa, Jovanotti, Fiorella Mannoia, Negramaro, ed è stato direttore artistico del Teatro Massimo Bellini di Catania.'],'#film'],['Pasquale Laino','sassofoni e clarinetti','img/mus-pasquale.jpg',['Sassofonista, clarinettista e compositore, si diploma al Conservatorio di Perugia nel 1991. Nel 1993 fonda il quartetto di sassofoni Arundo Donax con Mario Raja, Pietro Tonolo e Rossano Emili; dal 1996 è tra i fondatori dei Klezroym, con cui incide cinque dischi e suona in tutta Europa.','Ha insegnato improvvisazione e composizione al Conservatorio di Perugia. Con Paolo Buonvino lavora dalla colonna sonora di «Apnea» fino a «Dio ride»; scrive per il cinema e la televisione, da «La dama velata» a «Sotto copertura», e ha suonato con l’Orchestra Sinfonica della Rai, il Teatro dell’Opera di Roma, Carmen Consoli, Ascanio Celestini, Tosca e Mannarino.']]];
+var MUSICI=[['Paolo Buonvino','pianoforte','img/mus-paolo.jpg',['Nato a Scordia, in Sicilia, nel 1968, si diploma in pianoforte al Conservatorio di Reggio Calabria e comincia come assistente musicale di Franco Battiato.','Dal 1997 scrive per il cinema e la televisione: con Gabriele Muccino da «Ecco fatto» a «L’ultimo bacio», «Ricordati di me» e «Le cose non dette», con Giovanni Veronesi, Michele Placido, Paolo Virzì, Carlo Verdone, Roberto Faenza, fino a «I Medici», «Il Gattopardo» e «Dio ride».','Con «Caos calmo» ha vinto il David di Donatello e il Nastro d’argento; nel 1999 il premio Rota alla Mostra di Venezia per «Come te nessuno mai». Ha lavorato con Carmen Consoli, Elisa, Jovanotti, Fiorella Mannoia, Negramaro, ed è stato direttore artistico del Teatro Massimo Bellini di Catania.'],'#film'],['Pasquale Laino','sassofoni e clarinetti','img/mus-pasquale.jpg',['Si diploma al Conservatorio di Perugia nel 1991. Nel 1993 fonda con Mario Raja, Pietro Tonolo e Rossano Emili il quartetto di sassofoni Arundo Donax, con cui incide tre dischi; dal 1996 è tra i fondatori dei Klezroym, con cui incide cinque dischi e suona in tutta Europa. Dal 1999 fa parte degli Open Trios di Giovanni Bietti.','Dal 2004 al 2009 insegna al Conservatorio di Perugia nel laboratorio di improvvisazione e composizione per strumenti a fiato. Nel 2004 scrive con Paolo Buonvino la colonna sonora di «Apnea» di Roberto Dordit; dal 2005 al 2012 compone le musiche di documentari storici per Raitre, e nel 2010 incide con Alessandro Gwis e Andrea Avena «The river will carry me».','Dal 2013 partecipa alle colonne sonore di molte serie televisive, fra cui «La dama velata», «Sotto copertura», «Non dirlo al mio capo», «Tutto può succedere», «Cops – Una banda di poliziotti», «Doc», «Buongiorno, mamma!», «I fantastici 5», «Tutto quello che ho», «Qualcosa di Lilla» ed «Erica – Una detective per caso».','Ha suonato con l’Orchestra Sinfonica della Rai di Roma, il Teatro dell’Opera di Roma, Franco Piersanti, Paolo Buonvino, Carlo Cecchi, Paolo Rossi, Egisto Marcucci, Angela Pagano, Ulderico Pesce, Mango, i Matia Bazar, Carmen Consoli, Ascanio Celestini, Marco Presta e Antonello Dose, Massimo Venturiello, Tosca, Aurelio Gatti, Alessandro Mannarino e l’Orchestra di Piazza Vittorio.']]];
 /* bio di Francesco tolta il 17.12 su sua richiesta ("per adesso"): per rimetterla aggiungere MUSICI_OFF[0] in fondo a MUSICI */
 var MUSICI_OFF=[['Francesco Coia','elettronica','img/mus-francesco.jpg',['Compositore e sound designer, lavora fra orchestra, elettronica e sperimentazione per cinema, serie, teatro, danza e videogiochi.','Si diploma in jazz al Conservatorio di Pescara e fa il master in Film Scoring al Saint Louis College of Music di Roma, entrambi con il massimo dei voti; studia anche al Royal Conservatoire di Anversa, all’Orpheus Institute di Gand e alla Berklee.','Nei concerti di Paolo, «La musica oltre le storie» e «Racconti di ispirazione», suona l’elettronica, e lo affianca in studio, anche per «Dio ride». Lavora inoltre con Aska Matsumiya.']]];
 var FOTO='foto marcello moscara';
@@ -906,6 +916,7 @@ function showSez(id){
   h+='<span class="tiny">'+s.n+'</span><h2 class="word">'+esc(s.t)+'</h2><p class="lead">'+esc(s.lead)+'</p>';
   (s.p||[]).forEach(function(x){ h+='<p class="par">'+esc(x)+'</p>'; });
   (s.rows||[]).forEach(function(r){ h+='<div class="rowi"><span class="tiny">'+esc(r[0])+'</span><b>'+esc(r[1])+'</b><span class="tiny soon">presto</span></div>'; });
+  if(s.books) h+='<div class="books">'+s.books.map(function(b){ return '<div class="book"><span class="tiny">'+esc(b[0])+'</span><b>'+esc(b[1])+'</b><i>'+esc(b[2])+'</i><p class="par">'+esc(b[4])+'</p>'+(b[5]?'<blockquote>'+esc(b[5])+(b[6]?'<span class="tiny">'+esc(b[6])+'</span>':'')+'</blockquote>':'')+'<span class="tiny ed">'+esc(b[3])+'</span></div>'; }).join('')+'</div>';
   if(s.garden) h+='<div class="gar"><button type="button" class="upd press" id="gnear">vicino a me</button><form id="gform"><input id="gq" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="oppure una città" aria-label="Cerca una città"></form></div><p class="tiny" id="gmsg"></p><div id="glist"></div><p class="tiny gcred">dati © openstreetmap</p>';
   if(s.music) h+=concertoHtml();
   if(s.breath) h=h+'<div class="bbox" id="bbox"><div class="bstage"><div class="bring" id="bring"></div><span class="tiny" id="blab"></span></div><div id="bquo"></div><button type="button" class="upd press" id="bgo">inizia</button><span class="tiny bnote">dura tre minuti</span><label class="hapl" aria-hidden="true"><input type="checkbox" switch id="hap" tabindex="-1"></label></div>';
