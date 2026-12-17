@@ -511,11 +511,13 @@ button.gio{display:block;width:100%;text-align:left;background:none;color:inheri
       <div class="pwall" aria-hidden="true"></div>
       <div class="in"><span class="tiny">08</span><h2 class="word">Filmografia</h2></div>
     </a>
+    <!-- commenti tolti il 17.12 (Francesco): per rimetterli togli questo commento
     <a class="door d-voci type" href="#voci">
       <div class="amb"></div>
       <div class="art" data-art="voci"></div>
       <div class="in"><span class="tiny">09</span><h2 class="word">Commenti</h2></div>
     </a>
+    -->
     <section class="door type d-salva">
       <div class="amb"></div>
       <div class="in"><span class="tiny">portala con te</span><h2 class="word">Salva l’app</h2>
@@ -582,7 +584,7 @@ document.addEventListener('dblclick',function(e){e.preventDefault();},{passive:f
 document.addEventListener('contextmenu',function(e){e.preventDefault();});
 
 /* ---- Versione e aggiornamento: l'app salvata sulla Home tiene in memoria la pagina vecchia ---- */
-var BUILD='89', updBtn=document.getElementById('upd');
+var BUILD='90', updBtn=document.getElementById('upd');
 document.getElementById('ver').textContent=BUILD;
 function fresh(){ location.replace(location.pathname+'?v='+Date.now()+location.hash); }
 function checkVersion(){
