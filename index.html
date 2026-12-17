@@ -112,7 +112,7 @@ body{height:100%;width:100%}
 .cplay{margin-top:26px}.cplay .plr{background:rgba(120,165,255,.12);box-shadow:inset 0 0 0 1px rgba(150,190,255,.18)}
 .trk{list-style:none;margin:14px 0 0;padding:0}
 .trk li{display:flex;align-items:baseline;gap:14px;padding:12px 4px;color:rgba(255,255,255,.9);font-size:15px;line-height:1.35;border-top:1px solid rgba(255,255,255,.08)}
-.trk .tsp{flex:none;color:rgba(255,255,255,.55);text-decoration:none}.trkh{margin:8px 0 0;color:rgba(255,255,255,.55)}
+.trk .tsp{flex:none;color:rgba(255,255,255,.55);text-decoration:none}.trkh{margin:8px 0 0;color:rgba(255,255,255,.55)}.plist{display:block;margin:12px 0 4px;padding:12px 16px;border:1px solid rgba(255,255,255,.35);border-radius:999px;color:#fff;text-decoration:none;font-size:15px;text-align:center}
 .trk li:first-child{border-top:0}
 .trk .tn{flex:none;width:20px;font-size:11px;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.4)}.trk .tt{flex:1}
 .trk .tp{flex:none;align-self:center;border-left:8px solid rgba(255,255,255,.8);border-top:5px solid transparent;border-bottom:5px solid transparent}
@@ -582,7 +582,7 @@ document.addEventListener('dblclick',function(e){e.preventDefault();},{passive:f
 document.addEventListener('contextmenu',function(e){e.preventDefault();});
 
 /* ---- Versione e aggiornamento: l'app salvata sulla Home tiene in memoria la pagina vecchia ---- */
-var BUILD='88', updBtn=document.getElementById('upd');
+var BUILD='89', updBtn=document.getElementById('upd');
 document.getElementById('ver').textContent=BUILD;
 function fresh(){ location.replace(location.pathname+'?v='+Date.now()+location.hash); }
 function checkVersion(){
@@ -690,7 +690,7 @@ var LIBRI=[['Rolando O. Benenzon','Manuale di musicoterapia','Contributo alla co
 var SEZ={
   invito:{n:'',t:'Un invito',lead:'L’ispirazione, ossigeno per l’anima.',p:['In queste pagine ho raccolto alcune delle cose che, nel tempo, hanno dato e continuano a dare ossigeno alla mia vita. Pensieri, incontri, parole, immagini, suoni ed emozioni che hanno acceso qualcosa dentro di me.','Ho scelto di condividerli perché credo che l’ispirazione, come il respiro, sia ancora più preziosa quando diventa un’esperienza condivisa.']},
   musiche:{n:'01',t:'Il concerto',lead:'Le musiche che avete ascoltato, e chi le ha suonate.',music:true},
-  respiro:{n:'02',t:'Meditazione e respiro',lead:'Per cercare ispirazione, molto spesso bisogna fare silenzio, e meditare è uno dei modi migliori. Il respiro è la chiave per fare silenzio.',p:['Siediti comodo, metti le cuffie e premi «inizia»: ti accompagna «Fatima», una delle musiche più calme di Paolo, come l’ha suonata al concerto di Lecce.','Inspira dal naso per 4 secondi, trattieni per 4, espira piano dalla bocca per 6. Se perdi il ritmo, riprendi dal prossimo «inspira».','Questo è solo un piccolo esempio di esercizio di respiro.'],breath:true},
+  respiro:{n:'02',t:'Meditazione e respiro',lead:'Per cercare ispirazione, molto spesso bisogna fare silenzio, e meditare è uno dei modi migliori. Il respiro è la chiave per fare silenzio.',p:['Siediti comodo, metti le cuffie e premi «inizia».','Inspira dal naso per 4 secondi, trattieni per 4, espira piano dalla bocca per 6. Se perdi il ritmo, riprendi dal prossimo «inspira».','Questo è solo un piccolo esempio di esercizio di respiro.'],breath:true},
   taccuino:{n:'04',t:'Pagine dal mio taccuino',lead:'Frammenti, pensieri, intuizioni. Un modo di custodire ciò che nasce.',tac:true},
   letture:{n:'05',t:'Letture che mi hanno ispirato',lead:'Parole che lasciano un segno, aprono strade, ci cambiano un poco.',books:LIBRI},
   giardini:{n:'06',t:'Giardini che ispirano',lead:'Un invito a cercare bellezza anche fuori dalle pagine.',garden:true},
@@ -719,8 +719,7 @@ function breathInit(){
     var g=ctx.createGain(); g.gain.value=0; var lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=420; lp.Q.value=0.4;
     var dl=ctx.createDelay(1), fb=ctx.createGain(), wet=ctx.createGain(); dl.delayTime.value=0.37; fb.gain.value=0.45; wet.gain.value=0.5;
     g.connect(lp); lp.connect(ctx.destination); lp.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(wet); wet.connect(ctx.destination);
-    var os=[], mus=null;                               // la musica: «Fatima» dal concerto di Lecce, sotto il respiro
-    try{ var el=new Audio('audio/respiro-fatima.m4a'); el.preload='auto'; el.playsInline=true; var src=ctx.createMediaElementSource(el), mg=ctx.createGain(); mg.gain.value=0; src.connect(mg); mg.connect(ctx.destination); el.play(); mg.gain.setTargetAtTime(0.85,ctx.currentTime,1.5); mus={el:el,g:mg}; }catch(e){}
+    var os=[], mus=null; [[164.81,.5],[246.94,.22],[329.63,.4],[493.88,.1]].forEach(function(f){ [-3,3].forEach(function(c){ var o=ctx.createOscillator(), a=ctx.createGain(); o.frequency.value=f[0]; o.detune.value=c; a.gain.value=f[1]*0.5; o.connect(a); a.connect(g); o.start(); os.push(o); }); });   // il suono di prima (Fatima tolta il 17.12: audio/respiro-fatima.m4a resta per rimetterla)
     return {g:g,lp:lp,os:os,mus:mus};
   }
   function phase(isIn){              // il suono segue il respiro: sale inspirando, scende espirando
@@ -851,7 +850,7 @@ var MUSICI_OFF=[['Francesco Coia','elettronica','img/mus-francesco.jpg',['Compos
 var FOTO='foto marcello moscara';
 function concertoHtml(){
   var h='<div class="chero" aria-hidden="true"><img src="img/p-lab.jpg" alt=""></div>';
-  h+='<div class="cplay"><span class="tiny">i brani suonati al concerto · lecce, 28 novembre 2026</span><p class="tiny trkh">ascolta gli originali: tocca «originale» accanto a ogni brano, si apre su Spotify</p><ol class="trk">'+BRANI.map(function(b,i){ return '<li><span class="tn">'+(i+1)+'</span><span class="tt">'+esc(b[0])+'</span>'+(b[2]?'<a class="tiny lnk tsp" target="_blank" rel="noopener" href="https://open.spotify.com/'+b[2]+'">originale ↗</a>':'')+'</li>'; }).join('')+'</ol></div>';
+  h+='<div class="cplay"><span class="tiny">i brani suonati al concerto · lecce, 28 novembre 2026</span><a class="plist" target="_blank" rel="noopener" href="https://open.spotify.com/playlist/00ja1Tc6rcOVuvGxWmbLbw">▶ ascolta gli originali · la playlist del concerto su Spotify ↗</a><ol class="trk">'+BRANI.map(function(b,i){ return '<li><span class="tn">'+(i+1)+'</span><span class="tt">'+esc(b[0])+'</span>'+(b[2]?'<a class="tiny lnk tsp" target="_blank" rel="noopener" href="https://open.spotify.com/'+b[2]+'">originale ↗</a>':'')+'</li>'; }).join('')+'</ol></div>';
   h+='<span class="tiny chi">chi ha suonato · tocca un nome</span><figure class="trio"><img src="img/mus-trio.jpg" alt="Francesco Coia, Paolo Buonvino e Pasquale Laino sul palco" loading="lazy"><span class="tiny fcr">'+FOTO+'</span></figure>'+MUSICI.map(function(m,i){ return '<div class="mus"><button type="button" class="mush" aria-expanded="false"><span class="tiny">'+esc(m[1])+'</span><b>'+esc(m[0])+'</b><i aria-hidden="true"></i></button><div class="musb">'+(m[2]?'<img src="'+m[2]+'" alt="'+esc(m[0])+'" loading="lazy"><span class="tiny fcr">'+FOTO+'</span>':'')+m[3].map(function(x){ return '<p class="par">'+esc(x)+'</p>'; }).join('')+(m[4]?'<a class="tiny lnk musl" href="'+m[4]+'">tutti i suoi film →</a>':'')+'</div></div>'; }).join('');
   return h+'<a class="tiny lnk" target="_blank" rel="noopener" href="https://open.spotify.com/playlist/37i9dQZF1DZ06evO4dUBlR">la musica di Paolo su Spotify →</a>';
 }
