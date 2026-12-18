@@ -208,6 +208,36 @@ button.gio{display:block;width:100%;text-align:left;background:none;color:inheri
 .par{margin:0 0 16px;font-size:16px;line-height:1.55;color:var(--secondary);max-width:38ch;text-wrap:pretty}
 .rowi{width:100%;display:flex;flex-direction:column;gap:8px;padding:20px 0;border-top:1px solid var(--separator);margin-top:8px}
 .rowi+.rowi{margin-top:0}
+button.rowi{background:none;border:0;border-top:1px solid var(--separator);color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-appearance:none}
+.bkg{display:grid;grid-template-columns:1fr 1fr;gap:28px 18px;margin-top:22px}
+.bkgh{grid-column:1/-1;margin:10px 0 -10px;padding-top:18px;border-top:1px solid var(--separator);color:rgba(255,255,255,.6)}
+.bk{display:flex;flex-direction:column;gap:8px;background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-appearance:none}
+.bk b{font-weight:400;font-size:15px;line-height:1.3}
+.bk .tiny{color:rgba(255,255,255,.55)}
+.bkc{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:3px;box-shadow:0 10px 24px rgba(0,0,0,.45);background:#1b1d22}
+.bkc.txt{display:flex;flex-direction:column;justify-content:space-between;padding:16px 14px;background:linear-gradient(160deg,#2b2a33,#15161b);border:1px solid rgba(255,255,255,.12)}
+.bkc.txt b{font-family:"Unbounded",var(--font);font-weight:300;font-size:15px;line-height:1.25;text-transform:uppercase;letter-spacing:.02em}
+.bkc.txt span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+#ovl{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;background:var(--bg);opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .3s,transform .3s,visibility 0s .3s}
+#ovl.on{opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .3s}
+#ovl .ovh{flex:none;display:flex;align-items:center;gap:12px;padding:calc(10px + var(--st,0px)) 14px 10px;border-bottom:1px solid var(--separator)}
+#ovl .ovb{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}
+#ovl .back{display:flex;align-items:center;gap:6px;background:none;border:0;color:inherit;font:inherit;font-size:15px;padding:8px 4px;cursor:pointer}
+#ovl .ovt{flex:1;min-width:0;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:rgba(255,255,255,.7)}
+#ovl .ova{font-size:13px;color:#9cc0ff;text-decoration:none;background:none;border:0;padding:8px 2px;cursor:pointer}
+#ovl.score .ovb{background:#f4f2ee}
+#ovl.score .pages{padding:10px}
+#ovl.score .pages img{display:block;width:100%;height:auto;margin:0 auto 10px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+#ovl.score.zm .pages{width:200%}
+#ovl .bkd{padding:26px 22px 60px;display:flex;flex-direction:column;gap:10px}
+#ovl .bkd .bkc{width:42%;margin:0 auto 18px}
+#ovl .bkd b{font-family:"Unbounded",var(--font);font-weight:300;font-size:21px;line-height:1.25;text-transform:uppercase;letter-spacing:.02em}
+#ovl .bkd i{font-style:normal;color:rgba(255,255,255,.72)}
+#ovl .bkd blockquote{white-space:pre-line;margin:12px 0 4px;padding-left:14px;border-left:1px solid rgba(255,255,255,.4);font-size:17px;line-height:1.5}
+#ovl .bkd blockquote .tiny{display:block;white-space:normal;margin-top:10px;color:rgba(255,255,255,.5)}
+#ovl .bkd .ed{color:rgba(255,255,255,.5)}
+#ovl .bkd .lnk{margin-top:10px}
+
 .rowi b{font-family:"Unbounded",var(--font);font-weight:300;font-size:15px;line-height:1.3;letter-spacing:.02em;text-transform:uppercase}
 .book{width:100%;display:flex;flex-direction:column;gap:8px;padding:24px 0;border-top:1px solid var(--separator)}
 .book b{font-family:"Unbounded",var(--font);font-weight:300;font-size:19px;line-height:1.25;letter-spacing:.02em;text-transform:uppercase}
@@ -469,15 +499,20 @@ button.gio{display:block;width:100%;text-align:left;background:none;color:inheri
       <div class="art" data-art="musiche"></div>
       <div class="in"><span class="tiny">01</span><h2 class="word">Il concerto</h2></div>
     </a>
-    <a class="door d-respiro type" href="#respiro">
-      <img class="bg" src="img/p-respiro.jpg" alt="" style="object-position:40% 50%">
-      <div class="amb"></div>
-      <div class="art" data-art="respiro"></div>
-      <div class="in"><span class="tiny">02</span><h2 class="word sm">Meditazione e respiro</h2></div>
-    </a>
     <a class="door d-dio" href="#dio">
       <img class="poster" src="img/dioride-venezia.jpg" alt="La locandina di Dio ride, Mostra del Cinema di Venezia 2026">
       <div class="in"><span class="tiny">l’ultima colonna sonora</span><h2 class="word sm">Dio ride</h2><span class="tiny">musica di paolo buonvino</span></div>
+    </a>
+    <a class="door d-letture type" href="#letture">
+      <img class="bg" src="img/p-letture.jpg" alt="" style="object-position:30% 50%">
+      <div class="amb"></div>
+      <div class="art" data-art="letture"></div>
+      <div class="in"><span class="tiny">02</span><h2 class="word">Letture</h2></div>
+    </a>
+    <a class="door d-insieme type" href="#insieme">
+      <div class="amb"></div>
+      <div class="art" data-art="insieme"></div>
+      <div class="in"><span class="tiny">03</span><h2 class="word sm">I giochi del compositore</h2></div>
     </a>
     <a class="door knock" href="#laboratorio" id="tolab" aria-label="Interagisci con la musica: entra">
       <div class="under"><img class="bg b1" src="img/p-musiche.jpg" alt="" style="object-position:50% 30%"><img class="bg b2" src="img/p-respiro.jpg" alt="" style="object-position:40% 50%"><div class="amb"></div></div>
@@ -491,25 +526,20 @@ button.gio{display:block;width:100%;text-align:left;background:none;color:inheri
       <div class="art" data-art="taccuino"></div>
       <div class="in"><span class="tiny">04</span><h2 class="word">Taccuino</h2></div>
     </a>
-    <a class="door d-letture type" href="#letture">
-      <img class="bg" src="img/p-letture.jpg" alt="" style="object-position:30% 50%">
+    <a class="door d-respiro type" href="#respiro">
+      <img class="bg" src="img/p-respiro.jpg" alt="" style="object-position:40% 50%">
       <div class="amb"></div>
-      <div class="art" data-art="letture"></div>
-      <div class="in"><span class="tiny">05</span><h2 class="word">Letture</h2></div>
-    </a>
-    <a class="door d-insieme type" href="#insieme">
-      <div class="amb"></div>
-      <div class="art" data-art="insieme"></div>
-      <div class="in"><span class="tiny">06</span><h2 class="word sm">I giochi del compositore</h2></div>
+      <div class="art" data-art="respiro"></div>
+      <div class="in"><span class="tiny">05</span><h2 class="word sm">Meditazione e respiro</h2></div>
     </a>
     <a class="door d-partiture type" href="#partiture">
       <div class="amb"></div>
       <div class="art" data-art="partiture"></div>
-      <div class="in"><span class="tiny">07</span><h2 class="word">Spartiti</h2></div>
+      <div class="in"><span class="tiny">06</span><h2 class="word">Spartiti</h2></div>
     </a>
     <a class="door d-film photo" href="#film">
       <div class="pwall" aria-hidden="true"></div>
-      <div class="in"><span class="tiny">08</span><h2 class="word">Filmografia</h2></div>
+      <div class="in"><span class="tiny">07</span><h2 class="word">Filmografia</h2></div>
     </a>
     <!-- commenti tolti il 17.12 (Francesco): per rimetterli togli questo commento
     <a class="door d-voci type" href="#voci">
@@ -538,6 +568,7 @@ button.gio{display:block;width:100%;text-align:left;background:none;color:inheri
 <section class="view" id="sez">
   <a class="round press sback" href="#home" aria-label="Indietro"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4L6 9l5 5"/></svg><span>indietro</span></a>
   <div class="sz" id="sz"></div>
+  <div id="ovl" role="dialog" aria-modal="true"><div class="ovh"><button type="button" class="back" id="ovback"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3L5 8l5 5"/></svg>indietro</button><span class="ovt" id="ovt"></span><span id="ova"></span></div><div class="ovb" id="ovb"></div></div>
   <div id="zoom"><img id="zimg" alt=""><button type="button" class="round press" id="zclose" aria-label="Chiudi"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4.5 4.5l9 9M13.5 4.5l-9 9"/></svg></button></div>
 </section>
 
@@ -584,7 +615,7 @@ document.addEventListener('dblclick',function(e){e.preventDefault();},{passive:f
 document.addEventListener('contextmenu',function(e){e.preventDefault();});
 
 /* ---- Versione e aggiornamento: l'app salvata sulla Home tiene in memoria la pagina vecchia ---- */
-var BUILD='93', updBtn=document.getElementById('upd');
+var BUILD='94', updBtn=document.getElementById('upd');
 document.getElementById('ver').textContent=BUILD;
 function fresh(){ location.replace(location.pathname+'?v='+Date.now()+location.hash); }
 function checkVersion(){
@@ -687,19 +718,27 @@ var ART=(function(){
   return A;
 })();
 /* letture: [autore, titolo, sottotitolo, editore e anno, due righe, frase scelta (vuota = non c'e')] */
-var LIBRI=[['Rolando O. Benenzon','Manuale di musicoterapia','Contributo alla conoscenza del contesto non-verbale','Borla, 1983','Il suono, il ritmo e il silenzio come primo luogo d\u2019incontro fra le persone, prima delle parole.',''],
-['Anonimo, IV secolo a.C.','Neiye','Il Tao dell\u2019armonia interiore','Garzanti \u00b7 a cura di Amina Crisma \u00b7 collana diretta da Vito Mancuso','Uno dei testi pi\u00f9 antichi del taoismo: la \u00abcoltivazione interiore\u00bb, l\u2019armonia fra il respiro, il corpo e il mondo.',"Quando allarghi la tua mente e la lasci andare,\nQuando rilassi il tuo respiro vitale e lo espandi,\nQuando il tuo corpo \u00e8 calmo e immobile:\nE puoi mantenere l\u0027Uno e scartare la miriade di disturbi.\nVedrai il profitto e non ne sarai attratto,\nVedrai del male e non ne sarai spaventato.\nRilassato e rilassato, ma acutamente sensibile,\nNella solitudine ti diletti nella tua stessa persona.\nQuesto si chiama \"girare il respiro vitale\":\nI tuoi pensieri e le tue azioni sembrano celesti.",'Neiye, versetto 24 \u00b7 IV secolo a.C.']];
+/* letture: copertine; un tocco apre la scheda. c = copertina in img/ ('' = solo titolo), g = gruppo sopra il libro */
+var LIBRI=[
+ {a:'Nazioni Unite, 1948',t:'Dichiarazione universale dei diritti umani',s:'Parigi, 10 dicembre 1948',c:'',d:'Il testo con cui l\u2019Assemblea generale delle Nazioni Unite riconosce a ogni essere umano gli stessi diritti, uguali e inalienabili.',q:'Tutti gli esseri umani nascono liberi ed eguali in dignit\u00e0 e diritti. Essi sono dotati di ragione e di coscienza e devono agire gli uni verso gli altri in spirito di fratellanza.',qs:'Articolo 1',u:'https://www.ohchr.org/en/human-rights/universal-declaration/translations/italian',ul:'leggi il testo ufficiale'},
+ {a:'John Blacking',t:'Come \u00e8 musicale l\u2019uomo?',s:'',e:'Ricordi \u00b7 Unicopli',c:'lib-blacking.jpg',d:'Un etnomusicologo racconta la musica come qualcosa che appartiene a tutti gli esseri umani, non solo a chi la studia.',q:'La cosa pi\u00f9 difficile \u00e8 amare e la musica aiuta l\u2019uomo in questo arduo compito.',qs:'John Blacking'},
+ {a:'Esiodo',t:'Teogonia',s:'La nascita delle Muse',e:'traduzione di Ettore Romagnoli, 1929',c:'',d:'Per saperne di pi\u00f9 sulla nascita della parola \u00abmusica\u00bb: il racconto delle Muse, figlie di Zeus e di Mnemosine.'},
+ {g:'Alcune letture condivise con il mio amico Battiato',a:'Isacco di Ninive',t:'Un\u2019umile speranza',s:'Antologia',e:'Qiqajon \u00b7 a cura di Sabino Chial\u00e0',c:'lib-isacco.jpg',d:''},
+ {a:'Marco Ragghianti',t:'La contemplazione cristiana',s:'La preghiera del silenzio per la trasformazione dell\u2019anima',e:'Appunti di Viaggio',c:'lib-ragghianti.jpg',d:''},
+ {a:'Jal\u0101l al-D\u012bn R\u016bm\u012b',t:'Il libro delle profondit\u00e0 interiori',s:'',e:'Luni Editrice',c:'lib-rumi.jpg',d:'',q:'La ferita \u00e8 il luogo dove entra la luce.',qs:'R\u016bm\u012b'},
+ {a:'Rolando O. Benenzon',t:'Manuale di musicoterapia',s:'Contributo alla conoscenza del contesto non-verbale',e:'Borla, 1983',c:'lib-benenzon.jpg',d:'Il suono, il ritmo e il silenzio come primo luogo d\u2019incontro fra le persone, prima delle parole.'},
+ {a:'Anonimo, IV secolo a.C.',t:'Neiye',s:'Il Tao dell\u2019armonia interiore',e:'Garzanti \u00b7 a cura di Amina Crisma \u00b7 collana diretta da Vito Mancuso',c:'',d:'Uno dei testi pi\u00f9 antichi del taoismo: la \u00abcoltivazione interiore\u00bb, l\u2019armonia fra il respiro, il corpo e il mondo.',q:"Quando allarghi la tua mente e la lasci andare,\nQuando rilassi il tuo respiro vitale e lo espandi,\nQuando il tuo corpo \u00e8 calmo e immobile:\nE puoi mantenere l\u0027Uno e scartare la miriade di disturbi.\nVedrai il profitto e non ne sarai attratto,\nVedrai del male e non ne sarai spaventato.\nRilassato e rilassato, ma acutamente sensibile,\nNella solitudine ti diletti nella tua stessa persona.\nQuesto si chiama \"girare il respiro vitale\":\nI tuoi pensieri e le tue azioni sembrano celesti.",qs:'Neiye, versetto 24 \u00b7 IV secolo a.C.'}];
 var SEZ={
   invito:{n:'',t:'Un invito',lead:'L’ispirazione, ossigeno per l’anima.',p:['In queste pagine ho raccolto alcune delle cose che, nel tempo, hanno dato e continuano a dare ossigeno alla mia vita. Pensieri, incontri, parole, immagini, suoni ed emozioni che hanno acceso qualcosa dentro di me.','Ho scelto di condividerli perché credo che l’ispirazione, come il respiro, sia ancora più preziosa quando diventa un’esperienza condivisa.']},
   musiche:{n:'01',t:'Il concerto',lead:'Le musiche che avete ascoltato, e chi le ha suonate.',music:true},
-  respiro:{n:'02',t:'Meditazione e respiro',lead:'Per cercare ispirazione, molto spesso bisogna fare silenzio, e meditare è uno dei modi migliori. Il respiro è la chiave per fare silenzio.',p:['Siediti comodo, metti le cuffie e premi «inizia».','Inspira dal naso per 4 secondi, trattieni per 4, espira piano dalla bocca per 6. Se perdi il ritmo, riprendi dal prossimo «inspira».','Questo è solo un piccolo esempio di esercizio di respiro.'],breath:true},
+  respiro:{n:'05',t:'Meditazione e respiro',lead:'Per cercare ispirazione, molto spesso bisogna fare silenzio, e meditare è uno dei modi migliori. Il respiro è la chiave per fare silenzio.',p:['Siediti comodo, metti le cuffie e premi «inizia».','Inspira dal naso per 4 secondi, trattieni per 4, espira piano dalla bocca per 6. Se perdi il ritmo, riprendi dal prossimo «inspira».','Questo è solo un piccolo esempio di esercizio di respiro.'],breath:true},
   taccuino:{n:'04',t:'Pagine dal mio taccuino',lead:'Frammenti, pensieri, intuizioni. Un modo di custodire ciò che nasce.',tac:true},
-  letture:{n:'05',t:'Letture che mi hanno ispirato',lead:'Parole che lasciano un segno, aprono strade, ci cambiano un poco.',books:LIBRI},
+  letture:{n:'02',t:'Letture che mi hanno ispirato',lead:'Parole che lasciano un segno, aprono strade, ci cambiano un poco.',books:LIBRI},
   giardini:{n:'06',t:'Giardini che ispirano',lead:'Un invito a cercare bellezza anche fuori dalle pagine.',garden:true},
-  insieme:{n:'06',t:'I giochi del compositore',lead:'Durante i miei concerti invito a improvvisare con me una persona del pubblico che non è musicista e non ha mai suonato prima.',p:['Ogni incontro dà vita a una musica che prima non esisteva. Tocca una città sulla mappa, oppure sceglila dall’elenco sotto, e premi play.'],map:true},
-  partiture:{n:'07',t:'Suona la mia musica',lead:'La musica è anche un gesto che passa di mano in mano.',p:['Qui troverai alcune mie partiture in PDF: si aprono e le puoi salvare dove vuoi.'],rows:[['da «i medici» · pianoforte','Love for Duty','https://www.paolobuonvino.com/download/love-for-duty-i-medici/?wpdmdl=3344'],['da «a casa tutti bene» · trascrizione','Lu tempu è luntanu','https://www.paolobuonvino.com/wp-content/uploads/2025/07/Lu-Tempu-e-Luntanu-Piano.pdf'],['partitura','Le cose non dette'],['partitura','Come fratelli'],['partitura','Dio ride']]},
+  insieme:{n:'03',t:'I giochi del compositore',lead:'Durante i miei concerti invito a improvvisare con me una persona del pubblico che non è musicista e non ha mai suonato prima.',p:['Ogni incontro dà vita a una musica che prima non esisteva. Tocca una città sulla mappa, oppure sceglila dall’elenco sotto, e premi play.'],map:true},
+  partiture:{n:'06',t:'Spartiti',lead:'La musica è anche un gesto che passa di mano in mano.',p:['Qui trovi alcune mie partiture: si aprono qui, pagina per pagina, e se vuoi puoi scaricare il PDF.'],rows:[['da «i medici» · pianoforte','Love for Duty','love-for-duty',3],['da «a casa tutti bene» · pianoforte','Lu tempu è luntanu','lu-tempu-e-luntanu',5],['partitura','Le cose non dette'],['partitura','Come fratelli'],['partitura','Dio ride']]},
   dio:{n:'l’ultima colonna sonora',t:'Dio ride',lead:'Il nuovo film di Giovanni Veronesi, con Pierfrancesco Favino e Silvio Orlando, ha chiuso fuori concorso la Mostra del Cinema di Venezia 2026.',dio:true},
-  film:{n:'08',t:'Filmografia',lead:'Quasi trent’anni di musica per il cinema e la televisione.',cat:true},
+  film:{n:'07',t:'Filmografia',lead:'Quasi trent’anni di musica per il cinema e la televisione.',cat:true},
   anni:{n:'10',t:'Negli anni',lead:'Film, serie, dischi, palcoscenici: quasi trent’anni di musica.',anni:true},
   voci:{n:'09',t:'Lascia il tuo commento',lead:'Un concerto non finisce con l’ultima nota.',p:['Se qualcosa ti ha emozionato, sorpreso o fatto riflettere, raccontalo qui: un pensiero, un ricordo, una parola.'],voci:true}
 };
@@ -846,7 +885,7 @@ function plInit(root){ [].forEach.call(root.querySelectorAll('.plr'),function(el
 window.addEventListener('hashchange',function(){ plStop(); });
 /* il concerto: la scaletta è un lettore. I brani senza file dicono che la registrazione arriva */
 var BRANI=[['Intro',''],['Fatima','','track/6xQiz71w1q6nmUzZNC0KGJ'],['Where Are You?','','track/7MhRw2bXPoB2Mb39kuHU6p'],['A casa tutti bene: Una nuova alba, Risvegli, Sconvolti','','track/2uuPS5CkFDJx5heqpwX1hP'],['Caos calmo','','album/1g0crH2lskYzxnCsUimk5G'],['Le cose non dette','','album/0Q12acfJMx2nJa7AjlR7S2'],['Eppure sentire','','track/6RQGWe4BAOWhbag4UUb4FQ'],['L’ultimo bacio','','album/4PyjjOKvcBRdxHOM8ypdNk'],['Apertura','','track/64XSECpqEeQGXhH2ySVVdE'],['Il gioco del compositore','giochi/lecce.m4a'],['I Medici: Dulcis amor, Decadence','','track/3vmbR05fXlbd2ECavP2pkG'],['Renaissance','','track/0NPKGAxqJQ5OkkD4uSfyKl'],['L’amante perduto','','track/5mQiCjyRsxKWuvwCFs8I0z'],['Human Rights',''],['Pizzini','','track/0Sxg20vz1vUDCWzW5TQlIx'],['Dio ride','','track/0JQyRscWMjbDviwjw8QH1e'],['L’incanto sospeso','','track/6FNwpad4k1rPTJI7D1ZyHw']];
-var MUSICI=[['Paolo Buonvino','pianoforte','img/mus-paolo.jpg',['Nato a Scordia, in Sicilia, nel 1968, si diploma in pianoforte al Conservatorio di Reggio Calabria e comincia come assistente musicale di Franco Battiato.','Dal 1997 scrive per il cinema e la televisione: con Gabriele Muccino da «Ecco fatto» a «L’ultimo bacio», «Ricordati di me» e «Le cose non dette», con Giovanni Veronesi, Michele Placido, Paolo Virzì, Carlo Verdone, Roberto Faenza, fino a «I Medici», «Il Gattopardo» e «Dio ride».','Con «Caos calmo» ha vinto il David di Donatello e il Nastro d’argento; nel 1999 il premio Rota alla Mostra di Venezia per «Come te nessuno mai». Ha lavorato con Carmen Consoli, Elisa, Jovanotti, Fiorella Mannoia, Negramaro, ed è stato direttore artistico del Teatro Massimo Bellini di Catania.'],'#film'],['Pasquale Laino','sassofoni e clarinetti','img/mus-pasquale.jpg',['Si diploma al Conservatorio di Perugia nel 1991. Nel 1993 fonda con Mario Raja, Pietro Tonolo e Rossano Emili il quartetto di sassofoni Arundo Donax, con cui incide tre dischi; dal 1996 è tra i fondatori dei Klezroym, con cui incide cinque dischi e suona in tutta Europa. Dal 1999 fa parte degli Open Trios di Giovanni Bietti.','Dal 2004 al 2009 insegna al Conservatorio di Perugia nel laboratorio di improvvisazione e composizione per strumenti a fiato. Nel 2004 scrive con Paolo Buonvino la colonna sonora di «Apnea» di Roberto Dordit; dal 2005 al 2012 compone le musiche di documentari storici per Raitre, e nel 2010 incide con Alessandro Gwis e Andrea Avena «The river will carry me».','Dal 2013 partecipa alle colonne sonore di molte serie televisive, fra cui «La dama velata», «Sotto copertura», «Non dirlo al mio capo», «Tutto può succedere», «Cops – Una banda di poliziotti», «Doc», «Buongiorno, mamma!», «I fantastici 5», «Tutto quello che ho», «Qualcosa di Lilla» ed «Erica – Una detective per caso».','Ha suonato con l’Orchestra Sinfonica della Rai di Roma, il Teatro dell’Opera di Roma, Franco Piersanti, Paolo Buonvino, Carlo Cecchi, Paolo Rossi, Egisto Marcucci, Angela Pagano, Ulderico Pesce, Mango, i Matia Bazar, Carmen Consoli, Ascanio Celestini, Marco Presta e Antonello Dose, Massimo Venturiello, Tosca, Aurelio Gatti, Alessandro Mannarino e l’Orchestra di Piazza Vittorio.']],['Francesco Coia','elettronica','img/mus-francesco-2.jpg',['Compositore e sound designer, si muove fra orchestra, elettronica e sperimentazione: scrive musica per cinema, serie, teatro, danza e videogiochi.','Con Paolo Buonvino lavora come arrangiatore, programmatore e assistente musicale: «Sicilia Express» per Netflix, «Le cose non dette» di Gabriele Muccino (compreso il brano di Mahmood) e «Dio ride» di Giovanni Veronesi. Nei concerti «La musica oltre le storie» e «Racconti di ispirazione» suona l’elettronica.','Con la compositrice giapponese Aska Matsumiya lavora al film «Bare» di Lorna Tucker e ai documentari su Chloe Kim e «Robin», e collabora al suo progetto WAVY. Per il compositore Christian Henson («Dune», «Inside No. 9») e The Crow Hill Company scrive le musiche originali della serie settimanale «Can You Hear Me Now?» e del materiale promozionale. Lavora inoltre come programmatore per Xperimenta Audio, che crea librerie di campioni per Kontakt e plugin audio.','Firma le musiche di cortometraggi presentati e premiati nei festival internazionali, fra cui «Jusqu’au prochain souffle» di Andrea Di Salvatore, Globo d’Oro 2026 per il miglior cortometraggio, «Rat Poison» di Mina Kaya (The Hague Film Festival 2026) e «Alfredo» di Sveva Solimene, in concorso ai David di Donatello 2025. Per il teatro arrangia e orchestra i musical «Van Gogh Café Opera Musical», «Frida Opera Musical» e «Il Vajont di tutti. Riflessi di speranza» della MIC International Company; per la danza scrive «Luce e Ombra» con l’Accademia Nazionale di Danza; per Rai Storia firma musiche aggiuntive del documentario «Nino Benvenuti» e per la RUFA di Roma le musiche del documentario «Big Balkans».','Si diploma in jazz al Conservatorio «Luisa D’Annunzio» di Pescara e completa il master in Film Scoring al Saint Louis College of Music di Roma, entrambi con il massimo dei voti. Ha studiato anche al Royal Conservatoire di Anversa, all’Orpheus Institute di Gand e alla Berklee.'],'','']];
+var MUSICI=[['Paolo Buonvino','pianoforte','img/mus-paolo.jpg',['Nato a Scordia, in Sicilia, nel 1968, si diploma in pianoforte al Conservatorio di Reggio Calabria e comincia come assistente musicale di Franco Battiato.','Dal 1997 scrive per il cinema e la televisione: con Gabriele Muccino, da «Ecco fatto» e «L’ultimo bacio» fino a «A casa tutti bene» e «Le cose non dette»; con Giovanni Veronesi, Michele Placido, Paolo Virzì, Carlo Verdone, Roberto Faenza. Per la televisione firma «I Medici», «Il Gattopardo» e «Sicilia Express» per Netflix.','Nel 2026 «Dio ride» di Giovanni Veronesi, con le sue musiche, chiude l’83ª Mostra del Cinema di Venezia.','Con «Caos calmo» vince il David di Donatello e il Nastro d’argento; nel 1999 il premio Rota alla Mostra di Venezia per «Come te nessuno mai». Ha lavorato con Carmen Consoli, Elisa, Jovanotti, Fiorella Mannoia e i Negramaro, ed è stato direttore artistico del Teatro Massimo Bellini di Catania.','Dal vivo porta le sue musiche nei teatri e nelle piazze con «La musica oltre le storie» e con «Racconti di ispirazione», il concerto da cui nasce questo sito: pianoforte, fiati ed elettronica, le storie dietro le colonne sonore e ogni sera un’improvvisazione con una persona del pubblico.'],'#film'],['Pasquale Laino','sassofoni e clarinetti','img/mus-pasquale.jpg',['Si diploma al Conservatorio di Perugia nel 1991. Nel 1993 fonda con Mario Raja, Pietro Tonolo e Rossano Emili il quartetto di sassofoni Arundo Donax, con cui incide tre dischi; dal 1996 è tra i fondatori dei Klezroym, con cui incide cinque dischi e suona in tutta Europa. Dal 1999 fa parte degli Open Trios di Giovanni Bietti.','Dal 2004 al 2009 insegna al Conservatorio di Perugia nel laboratorio di improvvisazione e composizione per strumenti a fiato. Nel 2004 scrive con Paolo Buonvino la colonna sonora di «Apnea» di Roberto Dordit; dal 2005 al 2012 compone le musiche di documentari storici per Raitre, e nel 2010 incide con Alessandro Gwis e Andrea Avena «The river will carry me».','Dal 2013 partecipa alle colonne sonore di molte serie televisive, fra cui «La dama velata», «Sotto copertura», «Non dirlo al mio capo», «Tutto può succedere», «Cops – Una banda di poliziotti», «Doc», «Buongiorno, mamma!», «I fantastici 5», «Tutto quello che ho», «Qualcosa di Lilla» ed «Erica – Una detective per caso».','Ha suonato con l’Orchestra Sinfonica della Rai di Roma, il Teatro dell’Opera di Roma, Franco Piersanti, Paolo Buonvino, Carlo Cecchi, Paolo Rossi, Egisto Marcucci, Angela Pagano, Ulderico Pesce, Mango, i Matia Bazar, Carmen Consoli, Ascanio Celestini, Marco Presta e Antonello Dose, Massimo Venturiello, Tosca, Aurelio Gatti, Alessandro Mannarino e l’Orchestra di Piazza Vittorio.']],['Francesco Coia','elettronica','img/mus-francesco-2.jpg',['Compositore e sound designer, si muove fra orchestra, elettronica e sperimentazione: scrive musica per cinema, serie, teatro, danza e videogiochi. Ha firmato le musiche di cortometraggi premiati nei festival, fra cui «Jusqu’au prochain souffle» di Andrea Di Salvatore, Globo d’Oro 2026, «Rat Poison» di Mina Kaya e «Alfredo» di Sveva Solimene, in concorso ai David di Donatello 2025. Arrangia e orchestra i musical della MIC International Company («Van Gogh Café», «Frida», «Il Vajont di tutti»), ha scritto «Luce e Ombra» per l’Accademia Nazionale di Danza e musiche per documentari di Rai Storia e della RUFA di Roma.','Con Paolo Buonvino lavora come arrangiatore, programmatore e assistente musicale («Sicilia Express» per Netflix, «Le cose non dette», «Dio ride») e suona l’elettronica nei suoi concerti. Con la compositrice giapponese Aska Matsumiya lavora a «Bare» di Lorna Tucker, ai documentari su Chloe Kim e «Robin» e al progetto WAVY. Per Christian Henson («Dune», «Inside No. 9») e The Crow Hill Company scrive le musiche della serie settimanale «Can You Hear Me Now?». È programmatore per Xperimenta Audio.','Si diploma in jazz al Conservatorio «Luisa D’Annunzio» di Pescara e completa il master in Film Scoring al Saint Louis College of Music di Roma, entrambi con il massimo dei voti; ha studiato anche al Royal Conservatoire di Anversa, all’Orpheus Institute di Gand e alla Berklee College of Music.'],'','']];
 /* bio di Francesco tolta il 17.12 su sua richiesta ("per adesso"): per rimetterla aggiungere MUSICI_OFF[0] in fondo a MUSICI */
 var MUSICI_OFF=[['Francesco Coia','elettronica','img/mus-francesco.jpg',['Compositore e sound designer, lavora fra orchestra, elettronica e sperimentazione per cinema, serie, teatro, danza e videogiochi.','Si diploma in jazz al Conservatorio di Pescara e fa il master in Film Scoring al Saint Louis College of Music di Roma, entrambi con il massimo dei voti; studia anche al Royal Conservatoire di Anversa, all’Orpheus Institute di Gand e alla Berklee.','Nei concerti di Paolo, «La musica oltre le storie» e «Racconti di ispirazione», suona l’elettronica, e lo affianca in studio, anche per «Dio ride». Lavora inoltre con Aska Matsumiya.']]];
 var FOTO='foto marcello moscara';
@@ -920,12 +959,26 @@ function vociInit(){
   fetch(COMM_URL).then(function(r){ return r.json(); }).then(function(a){ list.innerHTML=(a||[]).map(function(c){ var d=c.d?new Date(c.d):null; return '<figure class="vc"><p>'+esc(c.t)+'</p><span class="tiny">'+esc(c.n||'senza nome')+(d&&!isNaN(d)?' · '+d.toLocaleDateString('it-IT',{day:'numeric',month:'long'}):'')+'</span></figure>'; }).join(''); }).catch(function(){});
 }
 function concInit(){ [].forEach.call(szEl.querySelectorAll('.mush'),function(b){ b.addEventListener('click',function(){ var m=b.parentNode, open=!m.classList.contains('open'); [].forEach.call(szEl.querySelectorAll('.mus.open'),function(x){ x.classList.remove('open'); x.firstChild.setAttribute('aria-expanded','false'); }); if(open){ m.classList.add('open'); b.setAttribute('aria-expanded','true'); setTimeout(function(){ m.scrollIntoView({block:'nearest',behavior:'smooth'}); },260); } }); }); }
+/* schede sopra la sezione: spartito pagina per pagina, scheda di un libro. "indietro" e il gesto indietro chiudono solo la scheda */
+function bkCover(b){ return b.c?'<img class="bkc" src="img/'+b.c+'" alt="" loading="lazy">':'<span class="bkc txt"><span>'+esc(b.a)+'</span><b>'+esc(b.t)+'</b></span>'; }
+var ovl=document.getElementById('ovl'), ovb=document.getElementById('ovb'), ovOpenNow=false;
+function ovShow(cls,title,act,body){ ovl.className=cls; document.getElementById('ovt').textContent=title; document.getElementById('ova').innerHTML=act; ovb.innerHTML=body; ovb.scrollTop=0; ovb.scrollLeft=0; requestAnimationFrame(function(){ ovl.classList.add('on'); }); if(!ovOpenNow){ ovOpenNow=true; try{ history.pushState({ov:1},'',location.href); }catch(e){} } }
+function ovHide(){ if(!ovOpenNow) return; ovOpenNow=false; ovl.classList.remove('on'); }
+document.getElementById('ovback').addEventListener('click',function(){ if(ovOpenNow){ if(history.state&&history.state.ov) history.back(); else ovHide(); } });
+window.addEventListener('popstate',ovHide); window.addEventListener('hashchange',ovHide);
+function openScore(sp,n,t){ var h='<div class="pages">'; for(var i=1;i<=n;i++) h+='<img src="spartiti/'+sp+'-'+i+'.png" alt="'+esc(t)+', pagina '+i+'"'+(i>1?' loading="lazy"':'')+'>'; h+='</div>';
+  ovShow('score',t,'<button type="button" class="ova" id="ovzm">ingrandisci</button> <a class="ova" href="spartiti/'+sp+'.pdf" download>pdf ↓</a>',h);
+  document.getElementById('ovzm').addEventListener('click',function(){ var z=ovl.classList.toggle('zm'); this.textContent=z?'rimpicciolisci':'ingrandisci'; }); }
+function openBook(b){ var h='<div class="bkd">'+bkCover(b)+'<span class="tiny">'+esc(b.a)+'</span><b>'+esc(b.t)+'</b>'+(b.s?'<i>'+esc(b.s)+'</i>':'')+(b.d?'<p class="par">'+esc(b.d)+'</p>':'')+(b.q?'<blockquote>'+esc(b.q)+(b.qs?'<span class="tiny">'+esc(b.qs)+'</span>':'')+'</blockquote>':'')+(b.e?'<span class="tiny ed">'+esc(b.e)+'</span>':'')+(b.u?'<a class="tiny lnk" target="_blank" rel="noopener" href="'+b.u+'">'+esc(b.ul||'apri')+' ↗</a>':'')+'</div>';
+  ovShow('book',b.t,'',h); }
+document.addEventListener('click',function(e){ var x=e.target.closest&&e.target.closest('[data-sp],[data-bk]'); if(!x) return; e.preventDefault();
+  if(x.dataset.sp) openScore(x.dataset.sp,+x.dataset.n,x.dataset.t); else openBook(LIBRI[+x.dataset.bk]); });
 function showSez(id){
   var s=SEZ[id], h=''; plStop(); vSez.classList.toggle('concerto',id==='musiche');
   h+='<span class="tiny">'+s.n+'</span><h2 class="word">'+esc(s.t)+'</h2><p class="lead">'+esc(s.lead)+'</p>';
   (s.p||[]).forEach(function(x){ h+='<p class="par">'+esc(x)+'</p>'; });
-  (s.rows||[]).forEach(function(r){ h+=r[2]?'<a class="rowi rowl" target="_blank" rel="noopener" href="'+r[2]+'"><span class="tiny">'+esc(r[0])+'</span><b>'+esc(r[1])+'</b><span class="tiny">apri lo spartito ↗</span></a>':'<div class="rowi"><span class="tiny">'+esc(r[0])+'</span><b>'+esc(r[1])+'</b><span class="tiny soon">presto</span></div>'; });
-  if(s.books) h+='<div class="books">'+s.books.map(function(b){ return '<div class="book"><span class="tiny">'+esc(b[0])+'</span><b>'+esc(b[1])+'</b><i>'+esc(b[2])+'</i><p class="par">'+esc(b[4])+'</p>'+(b[5]?'<blockquote>'+esc(b[5])+(b[6]?'<span class="tiny">'+esc(b[6])+'</span>':'')+'</blockquote>':'')+'<span class="tiny ed">'+esc(b[3])+'</span></div>'; }).join('')+'</div>';
+  (s.rows||[]).forEach(function(r){ h+=r[2]?'<button type="button" class="rowi rowl" data-sp="'+r[2]+'" data-n="'+r[3]+'" data-t="'+esc(r[1])+'"><span class="tiny">'+esc(r[0])+'</span><b>'+esc(r[1])+'</b><span class="tiny">apri lo spartito</span></button>':'<div class="rowi"><span class="tiny">'+esc(r[0])+'</span><b>'+esc(r[1])+'</b><span class="tiny soon">presto</span></div>'; });
+  if(s.books) h+='<div class="bkg">'+s.books.map(function(b,i){ return (b.g?'<span class="tiny bkgh">'+esc(b.g)+'</span>':'')+'<button type="button" class="bk" data-bk="'+i+'">'+bkCover(b)+'<span class="tiny">'+esc(b.a)+'</span><b>'+esc(b.t)+'</b></button>'; }).join('')+'</div>';
   if(s.garden) h+='<div class="gar"><button type="button" class="upd press" id="gnear">vicino a me</button><form id="gform"><input id="gq" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="oppure una città" aria-label="Cerca una città"></form></div><p class="tiny" id="gmsg"></p><div id="glist"></div><p class="tiny gcred">dati © openstreetmap</p>';
   if(s.music) h+=concertoHtml();
   if(s.breath) h=h+'<div class="bbox" id="bbox"><div class="bstage"><div class="bring" id="bring"></div><span class="tiny" id="blab"></span></div><div id="bquo"></div><button type="button" class="upd press" id="bgo">inizia</button><span class="tiny bnote">dura tre minuti</span><label class="hapl" aria-hidden="true"><input type="checkbox" switch id="hap" tabindex="-1"></label></div>';
