@@ -209,6 +209,22 @@ button.gio{display:block;width:100%;text-align:left;background:none;color:inheri
 .rowi{width:100%;display:flex;flex-direction:column;gap:8px;padding:20px 0;border-top:1px solid var(--separator);margin-top:8px}
 .rowi+.rowi{margin-top:0}
 button.rowi{background:none;border:0;border-top:1px solid var(--separator);color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-appearance:none}
+.shelf{position:relative;margin:26px -22px 0;min-width:0;max-width:100vw;overflow:hidden}
+.shtrack{position:relative;width:100%;box-sizing:border-box;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px calc(50% - 25vw) 26px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.shtrack::-webkit-scrollbar{display:none}
+.shb{flex:none;width:50vw;max-width:250px;margin:0;scroll-snap-align:center;background:none;border:0;padding:0;cursor:pointer;transition:opacity .2s;will-change:transform;-webkit-appearance:none}
+.shb .bkc{box-shadow:0 18px 34px rgba(0,0,0,.6),0 2px 0 rgba(255,255,255,.06) inset}
+.shfloor{position:absolute;left:12%;right:12%;bottom:14px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent)}
+.shnav{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:2px}
+.shar{background:none;border:1px solid rgba(255,255,255,.2);color:inherit;width:36px;height:36px;border-radius:50%;font-size:20px;line-height:1;cursor:pointer}
+.shinfo{min-height:230px;margin-top:22px;display:flex;flex-direction:column;gap:8px;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s}
+.shinfo.in{opacity:1;transform:none}
+.shinfo .tiny{color:rgba(255,255,255,.55)}
+.shinfo .shg{color:rgba(255,255,255,.4)}
+.shinfo b{font-family:"Unbounded",var(--font);font-weight:300;font-size:20px;line-height:1.25;text-transform:uppercase;letter-spacing:.02em}
+.shinfo i{font-style:normal;color:rgba(255,255,255,.72)}
+.shinfo blockquote{white-space:pre-line;margin:8px 0 0;padding-left:14px;border-left:1px solid rgba(255,255,255,.4);font-size:17px;line-height:1.5}
+.shmore{align-self:flex-start;background:none;border:0;padding:6px 0;margin-top:6px;cursor:pointer}
 .bkg{display:grid;grid-template-columns:1fr 1fr;gap:28px 18px;margin-top:22px}
 .bkgh{grid-column:1/-1;margin:10px 0 -10px;padding-top:18px;border-top:1px solid var(--separator);color:rgba(255,255,255,.6)}
 .bk{display:flex;flex-direction:column;gap:8px;background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-appearance:none}
@@ -615,7 +631,7 @@ document.addEventListener('dblclick',function(e){e.preventDefault();},{passive:f
 document.addEventListener('contextmenu',function(e){e.preventDefault();});
 
 /* ---- Versione e aggiornamento: l'app salvata sulla Home tiene in memoria la pagina vecchia ---- */
-var BUILD='97', updBtn=document.getElementById('upd');
+var BUILD='98', updBtn=document.getElementById('upd');
 document.getElementById('ver').textContent=BUILD;
 function fresh(){ location.replace(location.pathname+'?v='+Date.now()+location.hash); }
 function checkVersion(){
@@ -720,14 +736,14 @@ var ART=(function(){
 /* letture: [autore, titolo, sottotitolo, editore e anno, due righe, frase scelta (vuota = non c'e')] */
 /* letture: copertine; un tocco apre la scheda. c = copertina in img/ ('' = solo titolo), g = gruppo sopra il libro */
 var LIBRI=[
- {a:'Nazioni Unite, 1948',t:'Dichiarazione universale dei diritti umani',s:'Parigi, 10 dicembre 1948',c:'',d:'Il testo con cui l\u2019Assemblea generale delle Nazioni Unite riconosce a ogni essere umano gli stessi diritti, uguali e inalienabili.',q:'Tutti gli esseri umani nascono liberi ed eguali in dignit\u00e0 e diritti. Essi sono dotati di ragione e di coscienza e devono agire gli uni verso gli altri in spirito di fratellanza.',qs:'Articolo 1',u:'https://www.ohchr.org/en/human-rights/universal-declaration/translations/italian',ul:'leggi il testo ufficiale'},
+ {a:'Nazioni Unite, 1948',t:'Dichiarazione universale dei diritti umani',s:'Parigi, 10 dicembre 1948',c:'lib-diritti.jpg',d:'Il testo con cui l\u2019Assemblea generale delle Nazioni Unite riconosce a ogni essere umano gli stessi diritti, uguali e inalienabili.',q:'Tutti gli esseri umani nascono liberi ed eguali in dignit\u00e0 e diritti. Essi sono dotati di ragione e di coscienza e devono agire gli uni verso gli altri in spirito di fratellanza.',qs:'Articolo 1',u:'https://www.ohchr.org/en/human-rights/universal-declaration/translations/italian',ul:'leggi il testo ufficiale'},
  {a:'John Blacking',t:'Come \u00e8 musicale l\u2019uomo?',s:'',e:'Ricordi \u00b7 Unicopli',c:'lib-blacking.jpg',d:'Un etnomusicologo racconta la musica come qualcosa che appartiene a tutti gli esseri umani, non solo a chi la studia.',q:'La cosa pi\u00f9 difficile \u00e8 amare e la musica aiuta l\u2019uomo in questo arduo compito.',qs:'John Blacking'},
- {a:'Esiodo',t:'Teogonia',s:'La nascita delle Muse',e:'traduzione di Ettore Romagnoli, 1929',cc:'img/lib-teogonia.jpg',d:'Per saperne di pi\u00f9 sulla nascita della parola \u00abmusica\u00bb: il racconto delle Muse, figlie di Zeus e di Mnemosine.'},
+ {a:'Esiodo',t:'Teogonia',s:'La nascita delle Muse',e:'traduzione di Ettore Romagnoli, 1929',c:'lib-teogonia.jpg',d:'Per saperne di pi\u00f9 sulla nascita della parola \u00abmusica\u00bb: il racconto delle Muse, figlie di Zeus e di Mnemosine.'},
  {g:'Alcune letture condivise con il mio amico Battiato',a:'Isacco di Ninive',t:'Un\u2019umile speranza',s:'Antologia',e:'Qiqajon \u00b7 a cura di Sabino Chial\u00e0',c:'lib-isacco.jpg',d:''},
  {a:'Marco Ragghianti',t:'La contemplazione cristiana',s:'La preghiera del silenzio per la trasformazione dell\u2019anima',e:'Appunti di Viaggio',c:'lib-ragghianti.jpg',d:''},
  {a:'Jal\u0101l al-D\u012bn R\u016bm\u012b',t:'Il libro delle profondit\u00e0 interiori',s:'',e:'Luni Editrice',c:'lib-rumi.jpg',d:'',q:'La ferita \u00e8 il luogo dove entra la luce.',qs:'R\u016bm\u012b'},
  {a:'Rolando O. Benenzon',t:'Manuale di musicoterapia',s:'Contributo alla conoscenza del contesto non-verbale',e:'Borla, 1983',c:'lib-benenzon.jpg',d:'Il suono, il ritmo e il silenzio come primo luogo d\u2019incontro fra le persone, prima delle parole.'},
- {a:'Anonimo, IV secolo a.C.',t:'Neiye',s:'Il Tao dell\u2019armonia interiore',e:'Garzanti \u00b7 a cura di Amina Crisma \u00b7 collana diretta da Vito Mancuso',cc:'img/lib-neiye.jpg',d:'Uno dei testi pi\u00f9 antichi del taoismo: la \u00abcoltivazione interiore\u00bb, l\u2019armonia fra il respiro, il corpo e il mondo.',q:"Quando allarghi la tua mente e la lasci andare,\nQuando rilassi il tuo respiro vitale e lo espandi,\nQuando il tuo corpo \u00e8 calmo e immobile:\nE puoi mantenere l\u0027Uno e scartare la miriade di disturbi.\nVedrai il profitto e non ne sarai attratto,\nVedrai del male e non ne sarai spaventato.\nRilassato e rilassato, ma acutamente sensibile,\nNella solitudine ti diletti nella tua stessa persona.\nQuesto si chiama \"girare il respiro vitale\":\nI tuoi pensieri e le tue azioni sembrano celesti.",qs:'Neiye, versetto 24 \u00b7 IV secolo a.C.'}];
+ {a:'Anonimo, IV secolo a.C.',t:'Neiye',s:'Il Tao dell\u2019armonia interiore',e:'Garzanti \u00b7 a cura di Amina Crisma \u00b7 collana diretta da Vito Mancuso',c:'lib-neiye.jpg',d:'Uno dei testi pi\u00f9 antichi del taoismo: la \u00abcoltivazione interiore\u00bb, l\u2019armonia fra il respiro, il corpo e il mondo.',q:"Quando allarghi la tua mente e la lasci andare,\nQuando rilassi il tuo respiro vitale e lo espandi,\nQuando il tuo corpo \u00e8 calmo e immobile:\nE puoi mantenere l\u0027Uno e scartare la miriade di disturbi.\nVedrai il profitto e non ne sarai attratto,\nVedrai del male e non ne sarai spaventato.\nRilassato e rilassato, ma acutamente sensibile,\nNella solitudine ti diletti nella tua stessa persona.\nQuesto si chiama \"girare il respiro vitale\":\nI tuoi pensieri e le tue azioni sembrano celesti.",qs:'Neiye, versetto 24 \u00b7 IV secolo a.C.'}];
 var SEZ={
   invito:{n:'',t:'Un invito',lead:'L’ispirazione, ossigeno per l’anima.',p:['In queste pagine ho raccolto alcune delle cose che, nel tempo, hanno dato e continuano a dare ossigeno alla mia vita. Pensieri, incontri, parole, immagini, suoni ed emozioni che hanno acceso qualcosa dentro di me.','Ho scelto di condividerli perché credo che l’ispirazione, come il respiro, sia ancora più preziosa quando diventa un’esperienza condivisa.']},
   musiche:{n:'01',t:'Il concerto',lead:'Le musiche che avete ascoltato, e chi le ha suonate.',music:true},
@@ -973,12 +989,32 @@ function openBook(b){ var h='<div class="bkd">'+bkCover(b)+'<span class="tiny">'
   ovShow('book',b.t,'',h); }
 document.addEventListener('click',function(e){ var x=e.target.closest&&e.target.closest('[data-sp],[data-bk]'); if(!x) return; e.preventDefault();
   if(x.dataset.sp) openScore(x.dataset.sp,+x.dataset.n,x.dataset.t); else openBook(LIBRI[+x.dataset.bk]); });
+function shelfInit(){
+  var tr=document.getElementById('shtrack'), info=document.getElementById('shinfo'), cnt=document.getElementById('shcount'); if(!tr) return;
+  var items=[].slice.call(tr.children), cur=-1, raf=0;
+  function draw(){ raf=0; var mid=tr.scrollLeft+tr.clientWidth/2, best=0, bd=1e9;
+    items.forEach(function(el,i){ var w=el.offsetWidth, d=(el.offsetLeft+w/2-mid)/w, ad=Math.min(Math.abs(d),2.2), cd=Math.max(-1,Math.min(1,d));
+      if(Math.abs(d)<bd){bd=Math.abs(d);best=i;}
+      el.style.transform='perspective(900px) translateX('+(-cd*30-(d-cd)*55).toFixed(1)+'%) translateZ('+(-ad*110).toFixed(1)+'px) rotateY('+(cd*-40).toFixed(1)+'deg)';
+      el.style.opacity=(1-Math.min(ad,1.6)*.38).toFixed(2); el.style.zIndex=String(10-Math.round(ad*3)); });
+    if(best!==cur) show(best); }
+  function show(i){ cur=i; var b=LIBRI[i]; cnt.textContent=(i+1)+' / '+LIBRI.length;
+    info.classList.remove('in');
+    setTimeout(function(){ info.innerHTML=(b.g?'<span class="tiny shg">'+esc(b.g)+'</span>':'')+'<span class="tiny">'+esc(b.a)+'</span><b>'+esc(b.t)+'</b>'+(b.q?'<blockquote>'+esc(b.q.split('\n').slice(0,4).join('\n'))+(b.q.split('\n').length>4?' …':'')+'</blockquote>':(b.s?'<i>'+esc(b.s)+'</i>':''))+'<button type="button" class="tiny lnk shmore" data-bk="'+i+'">leggi di più →</button>'; info.classList.add('in'); },140); }
+  function go(i){ i=Math.max(0,Math.min(items.length-1,i)); var el=items[i]; tr.scrollTo({left:el.offsetLeft-(tr.clientWidth-el.offsetWidth)/2,behavior:'smooth'}); }
+  tr.addEventListener('scroll',function(){ if(!raf) raf=requestAnimationFrame(draw); },{passive:true});
+  tr.addEventListener('click',function(e){ var x=e.target.closest('.shb'); if(!x) return; var i=items.indexOf(x); if(i!==cur){ e.preventDefault(); e.stopPropagation(); go(i); } },true);
+  document.getElementById('shprev').onclick=function(){ go(cur-1); };
+  document.getElementById('shnext').onclick=function(){ go(cur+1); };
+  window.addEventListener('resize',function(){ if(!raf) raf=requestAnimationFrame(draw); });
+  draw();
+}
 function showSez(id){
   var s=SEZ[id], h=''; plStop(); vSez.classList.toggle('concerto',id==='musiche');
   h+='<span class="tiny">'+s.n+'</span><h2 class="word">'+esc(s.t)+'</h2><p class="lead">'+esc(s.lead)+'</p>';
   (s.p||[]).forEach(function(x){ h+='<p class="par">'+esc(x)+'</p>'; });
   (s.rows||[]).forEach(function(r){ h+=r[2]?'<button type="button" class="rowi rowl" data-sp="'+r[2]+'" data-n="'+r[3]+'" data-t="'+esc(r[1])+'"><span class="tiny">'+esc(r[0])+'</span><b>'+esc(r[1])+'</b><span class="tiny">apri lo spartito</span></button>':'<div class="rowi"><span class="tiny">'+esc(r[0])+'</span><b>'+esc(r[1])+'</b><span class="tiny soon">presto</span></div>'; });
-  if(s.books) h+='<div class="bkg">'+s.books.map(function(b,i){ return (b.g?'<span class="tiny bkgh">'+esc(b.g)+'</span>':'')+'<button type="button" class="bk" data-bk="'+i+'">'+bkCover(b)+'<span class="tiny">'+esc(b.a)+'</span><b>'+esc(b.t)+'</b></button>'; }).join('')+'</div>';
+  if(s.books) h+='<div class="shelf"><div class="shtrack" id="shtrack">'+s.books.map(function(b,i){ return '<button type="button" class="shb" data-bk="'+i+'" aria-label="'+esc(b.t)+'">'+bkCover(b).replace(' loading="lazy"','')+'</button>'; }).join('')+'</div><div class="shfloor"></div></div><div class="shnav"><button type="button" class="shar" id="shprev" aria-label="Libro precedente">‹</button><span class="tiny" id="shcount"></span><button type="button" class="shar" id="shnext" aria-label="Libro successivo">›</button></div><div class="shinfo" id="shinfo"></div>';
   if(s.garden) h+='<div class="gar"><button type="button" class="upd press" id="gnear">vicino a me</button><form id="gform"><input id="gq" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="oppure una città" aria-label="Cerca una città"></form></div><p class="tiny" id="gmsg"></p><div id="glist"></div><p class="tiny gcred">dati © openstreetmap</p>';
   if(s.music) h+=concertoHtml();
   if(s.breath) h=h+'<div class="bbox" id="bbox"><div class="bstage"><div class="bring" id="bring"></div><span class="tiny" id="blab"></span></div><div id="bquo"></div><button type="button" class="upd press" id="bgo">inizia</button><span class="tiny bnote">dura tre minuti</span><label class="hapl" aria-hidden="true"><input type="checkbox" switch id="hap" tabindex="-1"></label></div>';
@@ -991,7 +1027,7 @@ function showSez(id){
   vSez.onscroll=null; vSez.classList.remove('breathing'); vSez.classList.remove('quote');
   vSez.classList.toggle('full',!!s.tac);
   breathStop(); szEl.innerHTML=h; vSez.scrollTop=0; plInit(szEl); if(s.music) concInit(); if(s.tac) tacInit(); sezHint(id);
-  if(s.garden) gardenInit(); if(s.breath) breathInit(); if(s.anni) anniInit(); if(s.map) mapInit(); if(s.voci) vociInit(); if(s.dio) dioInit(); if(s.cat) catInit();
+  if(s.garden) gardenInit(); if(s.breath) breathInit(); if(s.anni) anniInit(); if(s.map) mapInit(); if(s.voci) vociInit(); if(s.dio) dioInit(); if(s.cat) catInit(); if(s.books) shelfInit();
 }
 /* giardini: parchi e giardini veri intorno a un punto, presi da OpenStreetMap. La posizione si chiede solo quando tocchi il tasto */
 function gardenInit(){
