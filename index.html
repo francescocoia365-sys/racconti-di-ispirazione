@@ -615,7 +615,7 @@ document.addEventListener('dblclick',function(e){e.preventDefault();},{passive:f
 document.addEventListener('contextmenu',function(e){e.preventDefault();});
 
 /* ---- Versione e aggiornamento: l'app salvata sulla Home tiene in memoria la pagina vecchia ---- */
-var BUILD='96', updBtn=document.getElementById('upd');
+var BUILD='97', updBtn=document.getElementById('upd');
 document.getElementById('ver').textContent=BUILD;
 function fresh(){ location.replace(location.pathname+'?v='+Date.now()+location.hash); }
 function checkVersion(){
@@ -736,7 +736,7 @@ var SEZ={
   letture:{n:'02',t:'Letture che mi hanno ispirato',lead:'Parole che lasciano un segno, aprono strade, ci cambiano un poco.',books:LIBRI},
   giardini:{n:'06',t:'Giardini che ispirano',lead:'Un invito a cercare bellezza anche fuori dalle pagine.',garden:true},
   insieme:{n:'03',t:'I giochi del compositore',lead:'Durante i miei concerti invito a improvvisare con me una persona del pubblico che non è musicista e non ha mai suonato prima.',p:['Ogni incontro dà vita a una musica che prima non esisteva. Tocca una città sulla mappa, oppure sceglila dall’elenco sotto, e premi play.'],map:true},
-  partiture:{n:'06',t:'Spartiti',lead:'La musica è anche un gesto che passa di mano in mano.',p:['Qui trovi alcune mie partiture: si aprono qui, pagina per pagina, e se vuoi puoi scaricare il PDF.'],rows:[['da «i medici» · pianoforte','Love for Duty','love-for-duty',3],['da «a casa tutti bene» · pianoforte','Lu tempu è luntanu','lu-tempu-e-luntanu',5],['da «dio ride» · pianoforte','Oltre le nostre vie','oltre-le-nostre-vie',3],['«quella linea sottile», da «le cose non dette» · pianoforte','Le cose non dette','quella-linea-sottile',2]]},
+  partiture:{n:'06',t:'Spartiti',lead:'La musica è anche un gesto che passa di mano in mano.',p:['Qui trovi alcune mie partiture: si aprono qui, pagina per pagina, e se vuoi puoi scaricare il PDF.'],rows:[['da «i medici» · pianoforte','Love for Duty','love-for-duty',3],['da «a casa tutti bene» · pianoforte','Lu tempu è luntanu','lu-tempu-e-luntanu',5],['da «dio ride» · pianoforte','Oltre le nostre vie','oltre-le-nostre-vie',3],['«quella linea sottile», da «le cose non dette» · pianoforte','Le cose non dette','quella-linea-sottile',2],['da «la matassa» · pianoforte','Come fratelli','come-fratelli',5]]},
   dio:{n:'l’ultima colonna sonora',t:'Dio ride',lead:'Il nuovo film di Giovanni Veronesi, con Pierfrancesco Favino e Silvio Orlando, ha chiuso fuori concorso la Mostra del Cinema di Venezia 2026.',dio:true},
   film:{n:'07',t:'Filmografia',lead:'Quasi trent’anni di musica per il cinema e la televisione.',cat:true},
   anni:{n:'10',t:'Negli anni',lead:'Film, serie, dischi, palcoscenici: quasi trent’anni di musica.',anni:true},
