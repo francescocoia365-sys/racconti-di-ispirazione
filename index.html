@@ -70,7 +70,7 @@ body{height:100%;width:100%}
 .door .bg{position:absolute;top:0;bottom:0;left:-10%;width:120%;height:100%;object-fit:cover;will-change:transform}
 .door.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 58%,rgba(0,0,0,.82) 100%)}
 .door .in{position:absolute;z-index:1;left:26px;right:26px;bottom:calc(40px + var(--sb));display:flex;flex-direction:column;align-items:flex-start;gap:14px;will-change:transform,opacity}
-.sezhint{position:fixed;left:0;right:0;bottom:calc(28px + var(--sb));z-index:30;text-align:center;pointer-events:none;font-family:"Unbounded",var(--font);font-weight:300;font-size:11px;letter-spacing:.12em;text-transform:lowercase;color:rgba(255,255,255,.86);text-shadow:0 0 14px rgba(0,0,0,.9),0 0 4px rgba(0,0,0,.8);opacity:0;transition:opacity .6s}
+.sezhint{position:fixed;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 40px);white-space:nowrap;padding:9px 16px;border-radius:999px;background:rgba(6,8,14,.7);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 0 0 1px rgba(255,255,255,.1);bottom:calc(28px + var(--sb));z-index:30;text-align:center;pointer-events:none;font-family:"Unbounded",var(--font);font-weight:300;font-size:11px;letter-spacing:.12em;text-transform:lowercase;color:rgba(255,255,255,.86);opacity:0;transition:opacity .6s}
 .sezhint.on{opacity:1}
 #home:not(.on) .swipehint{opacity:0!important}
 .swipehint{position:absolute;left:0;right:0;top:calc(30px + var(--st));z-index:6;display:flex;align-items:center;justify-content:center;gap:10px;pointer-events:none;font-family:"Unbounded",var(--font);font-weight:300;font-size:10.5px;letter-spacing:.16em;text-transform:lowercase;color:rgba(255,255,255,.72);transition:opacity .5s}
@@ -200,7 +200,7 @@ button.gio{display:block;width:100%;text-align:left;background:none;color:inheri
 .ipar{margin:0;font-size:16px;line-height:1.55;color:rgba(255,255,255,.74);max-width:34ch;text-wrap:pretty}
 #sez{background:#000;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-y;z-index:5}
 #sez::-webkit-scrollbar{display:none;width:0}
-#sez .sback{position:fixed;z-index:2;top:calc(12px + var(--st));left:14px;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:rgba(255,255,255,.62)}
+#sez .sback{position:fixed;z-index:2;top:calc(12px + var(--st));left:calc(max(0px,50vw - 250px) + 12px);background:rgba(6,8,14,.66);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 0 0 1px rgba(255,255,255,.1);color:rgba(255,255,255,.86);transition:opacity .3s}
 .sz{padding:calc(70px + var(--st)) 26px calc(70px + var(--sb));display:flex;flex-direction:column;align-items:flex-start;-webkit-user-select:text;user-select:text}
 .sart{width:46vw;max-width:230px;color:rgba(255,255,255,.55);margin:0 0 34px}
 .sz .word{white-space:normal;font-size:30px;line-height:1.1;margin:12px 0 26px;text-wrap:balance}
@@ -209,10 +209,10 @@ button.gio{display:block;width:100%;text-align:left;background:none;color:inheri
 .rowi{width:100%;display:flex;flex-direction:column;gap:8px;padding:20px 0;border-top:1px solid var(--separator);margin-top:8px}
 .rowi+.rowi{margin-top:0}
 button.rowi{background:none;border:0;border-top:1px solid var(--separator);color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-appearance:none}
-.shelf{position:relative;margin:26px -22px 0;min-width:0;max-width:100vw;overflow:hidden}
-.shtrack{position:relative;width:100%;box-sizing:border-box;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px calc(50% - 25vw) 26px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.shelf{position:relative;margin:26px -22px 0;min-width:0;max-width:min(100vw,500px);overflow:hidden}
+.shtrack{position:relative;width:100%;box-sizing:border-box;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px calc(50% - min(25vw,125px)) 26px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .shtrack::-webkit-scrollbar{display:none}
-.shb{flex:none;width:50vw;max-width:250px;margin:0;scroll-snap-align:center;background:none;border:0;padding:0;cursor:pointer;transition:opacity .2s;will-change:transform;-webkit-appearance:none}
+.shb{flex:none;width:min(50vw,250px);margin:0;scroll-snap-align:center;background:none;border:0;padding:0;cursor:pointer;transition:opacity .2s;will-change:transform;-webkit-appearance:none}
 .shb .bkc{box-shadow:0 18px 34px rgba(0,0,0,.6),0 2px 0 rgba(255,255,255,.06) inset}
 .shfloor{position:absolute;left:12%;right:12%;bottom:14px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent)}
 .shnav{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:2px}
@@ -327,6 +327,8 @@ button.rowi{background:none;border:0;border-top:1px solid var(--separator);color
 .pin{cursor:pointer}
 .pin.on circle:nth-child(2){stroke:#fff;fill:rgba(255,255,255,.25)}
 .full{overflow:hidden!important}
+#sez .sfade{position:fixed;z-index:2;top:0;left:max(0px,50vw - 250px);width:min(100vw,500px);height:calc(62px + var(--st));background:linear-gradient(#000 0,rgba(0,0,0,.85) 45%,rgba(0,0,0,0));pointer-events:none}
+#sez.full .sfade,#sez.breathing .sfade{display:none}
 #sez .sback{z-index:30}
 #sez.full .sback{background:rgba(0,0,0,.72);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
 .full .sz{padding:0;display:block;position:absolute;inset:0;-webkit-user-select:none;user-select:none}
@@ -489,6 +491,8 @@ button.rowi{background:none;border:0;border-top:1px solid var(--separator);color
 .walkrow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .introp{margin:0;font-size:19px;line-height:1.3;color:var(--secondary);font-weight:500;letter-spacing:-.01em;max-width:30ch}
 @media (prefers-reduced-motion:reduce){.view,.press,#intro,#status,#reset{transition:none}}
+/* sul computer l'app e' una colonna di 500 px: anche i fogli fissi restano dentro la colonna */
+#ovl,#zoom,#fcard,#sez.quote .bbox,#sez.breathing .bbox{left:max(0px,50vw - 250px);right:auto;width:min(100vw,500px)}
 </style>
 </head>
 <body>
@@ -582,6 +586,7 @@ button.rowi{background:none;border:0;border-top:1px solid var(--separator);color
 </section>
 
 <section class="view" id="sez">
+  <div class="sfade" aria-hidden="true"></div>
   <a class="round press sback" href="#home" aria-label="Indietro"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4L6 9l5 5"/></svg><span>indietro</span></a>
   <div class="sz" id="sz"></div>
   <div id="ovl" role="dialog" aria-modal="true"><div class="ovh"><button type="button" class="back" id="ovback"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3L5 8l5 5"/></svg>indietro</button><span class="ovt" id="ovt"></span><span id="ova"></span></div><div class="ovb" id="ovb"></div></div>
@@ -631,7 +636,7 @@ document.addEventListener('dblclick',function(e){e.preventDefault();},{passive:f
 document.addEventListener('contextmenu',function(e){e.preventDefault();});
 
 /* ---- Versione e aggiornamento: l'app salvata sulla Home tiene in memoria la pagina vecchia ---- */
-var BUILD='103', updBtn=document.getElementById('upd');
+var BUILD='104', updBtn=document.getElementById('upd');
 document.getElementById('ver').textContent=BUILD;
 function fresh(){ location.replace(location.pathname+'?v='+Date.now()+location.hash); }
 function checkVersion(){
@@ -877,7 +882,7 @@ function mapInit(){
 var vSez=document.getElementById('sez'), szEl=document.getElementById('sz');
 function esc(x){ return String(x).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 /* ogni sezione si apre con una riga che dice cosa si può fare; sparisce al primo gesto */
-var SEZHINT={musiche:'scorri per leggere',taccuino:'trascina per muoverti \u00b7 due dita per ingrandire',letture:'scorri per leggere',giardini:'cerca un giardino vicino a te',partiture:'scorri per leggere',voci:'scorri per leggere',anni:'scorri: gli anni passano',invito:''}, sezHintEl=null, sezHintT=0;
+var SEZHINT={musiche:'scorri per leggere',taccuino:'trascina \u00b7 due dita per ingrandire',letture:'scorri per leggere',giardini:'cerca un giardino vicino a te',partiture:'scorri per leggere',voci:'scorri per leggere',anni:'scorri: gli anni passano',invito:''}, sezHintEl=null, sezHintT=0;
 function sezHint(id){
   if(!sezHintEl){ sezHintEl=document.createElement('div'); sezHintEl.className='sezhint'; sezHintEl.setAttribute('aria-hidden','true'); document.body.appendChild(sezHintEl);
     var off=function(){ if(Date.now()-sezHintT>900) sezHintEl.classList.remove('on'); }; vSez.addEventListener('pointerdown',off,{passive:true}); vSez.addEventListener('scroll',off,{passive:true}); window.addEventListener('hashchange',function(){ if(!SEZ[location.hash.slice(1)]) sezHintEl.classList.remove('on'); }); }
