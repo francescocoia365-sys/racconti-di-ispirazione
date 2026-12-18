@@ -584,7 +584,7 @@ document.addEventListener('dblclick',function(e){e.preventDefault();},{passive:f
 document.addEventListener('contextmenu',function(e){e.preventDefault();});
 
 /* ---- Versione e aggiornamento: l'app salvata sulla Home tiene in memoria la pagina vecchia ---- */
-var BUILD='92', updBtn=document.getElementById('upd');
+var BUILD='93', updBtn=document.getElementById('upd');
 document.getElementById('ver').textContent=BUILD;
 function fresh(){ location.replace(location.pathname+'?v='+Date.now()+location.hash); }
 function checkVersion(){
@@ -697,7 +697,7 @@ var SEZ={
   letture:{n:'05',t:'Letture che mi hanno ispirato',lead:'Parole che lasciano un segno, aprono strade, ci cambiano un poco.',books:LIBRI},
   giardini:{n:'06',t:'Giardini che ispirano',lead:'Un invito a cercare bellezza anche fuori dalle pagine.',garden:true},
   insieme:{n:'06',t:'I giochi del compositore',lead:'Durante i miei concerti invito a improvvisare con me una persona del pubblico che non è musicista e non ha mai suonato prima.',p:['Ogni incontro dà vita a una musica che prima non esisteva. Tocca una città sulla mappa, oppure sceglila dall’elenco sotto, e premi play.'],map:true},
-  partiture:{n:'07',t:'Suona la mia musica',lead:'La musica è anche un gesto che passa di mano in mano.',p:['Qui troverai alcune mie partiture in PDF: si aprono e le puoi salvare dove vuoi.'],rows:[['da «i medici» · pianoforte','Love for Duty','https://www.paolobuonvino.com/download/love-for-duty-i-medici/'],['da «doc – nelle tue mani» · pianoforte','Doc, la sigla','https://www.paolobuonvino.com/download/doc-sigla/'],['da «a casa tutti bene» · trascrizione','Lu tempu è luntanu','https://www.paolobuonvino.com/wp-content/uploads/2023/06/Lu-tempu-%C3%A8-luntanu-trascrizione-definitiva.pdf'],['partitura','Le cose non dette'],['partitura','Come fratelli'],['partitura','Dio ride']]},
+  partiture:{n:'07',t:'Suona la mia musica',lead:'La musica è anche un gesto che passa di mano in mano.',p:['Qui troverai alcune mie partiture in PDF: si aprono e le puoi salvare dove vuoi.'],rows:[['da «i medici» · pianoforte','Love for Duty','https://www.paolobuonvino.com/download/love-for-duty-i-medici/?wpdmdl=3344'],['da «a casa tutti bene» · trascrizione','Lu tempu è luntanu','https://www.paolobuonvino.com/wp-content/uploads/2025/07/Lu-Tempu-e-Luntanu-Piano.pdf'],['partitura','Le cose non dette'],['partitura','Come fratelli'],['partitura','Dio ride']]},
   dio:{n:'l’ultima colonna sonora',t:'Dio ride',lead:'Il nuovo film di Giovanni Veronesi, con Pierfrancesco Favino e Silvio Orlando, ha chiuso fuori concorso la Mostra del Cinema di Venezia 2026.',dio:true},
   film:{n:'08',t:'Filmografia',lead:'Quasi trent’anni di musica per il cinema e la televisione.',cat:true},
   anni:{n:'10',t:'Negli anni',lead:'Film, serie, dischi, palcoscenici: quasi trent’anni di musica.',anni:true},
