@@ -568,6 +568,7 @@ button.rowi{background:none;border:0;border-top:1px solid var(--separator);color
       <div class="in"><span class="tiny">09</span><h2 class="word">Commenti</h2></div>
     </a>
     -->
+    <!-- porta "salva l'app" tolta il 20.12 su richiesta di Francesco (nessuno la legge); per rimetterla togliere il commento
     <section class="door type d-salva">
       <div class="amb"></div>
       <div class="in"><span class="tiny">portala con te</span><h2 class="word">Salva l’app</h2>
@@ -579,6 +580,7 @@ button.rowi{background:none;border:0;border-top:1px solid var(--separator);color
         <p class="sdone">L’hai già salvata: la stai usando dalla schermata Home.</p>
       </div>
     </section>
+    -->
     <section class="door type end">
       <div class="in"><span class="tiny">crediti</span><p class="word">Paolo Buonvino</p><span class="tiny">racconti di ispirazione</span><button id="upd" class="upd press" type="button">versione <span id="ver"></span> · aggiorna</button></div>
     </section>
@@ -636,7 +638,7 @@ document.addEventListener('dblclick',function(e){e.preventDefault();},{passive:f
 document.addEventListener('contextmenu',function(e){e.preventDefault();});
 
 /* ---- Versione e aggiornamento: l'app salvata sulla Home tiene in memoria la pagina vecchia ---- */
-var BUILD='104', updBtn=document.getElementById('upd');
+var BUILD='105', updBtn=document.getElementById('upd');
 document.getElementById('ver').textContent=BUILD;
 function fresh(){ location.replace(location.pathname+'?v='+Date.now()+location.hash); }
 function checkVersion(){
@@ -954,7 +956,7 @@ function dioInit(){ var v=document.getElementById('dvid'); v.querySelector('butt
 (function(){
   var w=document.querySelector('.d-film .pwall'); if(w) w.innerHTML=CAT.filter(function(c){ return c[4]; }).slice(0,30).map(function(c){ return '<img src="img/cat/'+c[4]+'" alt="" loading="lazy">'; }).join('');
   var st=window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true; if(st) document.documentElement.classList.add('standalone');
-  var box=document.querySelector('.d-salva'), and=/android/i.test(navigator.userAgent);
+  var box=document.querySelector('.d-salva'), and=/android/i.test(navigator.userAgent); if(!box) return;
   function pick(os){ [].forEach.call(box.querySelectorAll('.stabs button'),function(b){ b.classList.toggle('on',b.getAttribute('data-os')===os); }); [].forEach.call(box.querySelectorAll('.ssteps'),function(o){ o.classList.toggle('hid',o.getAttribute('data-os')!==os); }); }
   box.querySelector('.stabs').addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) pick(b.getAttribute('data-os')); });
   if(and) pick('and');
