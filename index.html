@@ -24,11 +24,11 @@
    niente bordi. Lo schermo non si muove mai: scorre solo il contenuto della home. */
 :root{
   color-scheme:dark;
-  --bg:#000;
-  --surface:#1c1c1e;
-  --label:#f5f5f7;
-  --secondary:#98989f;
-  --separator:rgba(255,255,255,.1);
+  --bg:#0c0a08;
+  --surface:#1f1b16;
+  --label:#f3ede4;
+  --secondary:#a59c90;
+  --separator:rgba(255,236,210,.1);
   --glass:rgba(255,255,255,.12);
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;
   --ease:cubic-bezier(.2,.8,.2,1);
@@ -198,7 +198,7 @@ button.gio{display:block;width:100%;text-align:left;background:none;color:inheri
 .d-invito .in{top:calc(96px + var(--st));bottom:calc(40px + var(--sb));justify-content:center;gap:18px}
 .ilead{margin:0;font-family:"Unbounded",var(--font);font-weight:300;font-size:25px;line-height:1.22;letter-spacing:.01em;max-width:14ch;text-wrap:balance}
 .ipar{margin:0;font-size:16px;line-height:1.55;color:rgba(255,255,255,.74);max-width:34ch;text-wrap:pretty}
-#sez{background:#000;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-y;z-index:5}
+#sez{background:var(--bg);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-y;z-index:5}
 #sez::-webkit-scrollbar{display:none;width:0}
 #sez .sback{position:fixed;z-index:2;top:calc(12px + var(--st));left:calc(max(0px,50vw - 250px) + 12px);background:rgba(6,8,14,.66);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 0 0 1px rgba(255,255,255,.1);color:rgba(255,255,255,.86);transition:opacity .3s}
 .sz{padding:calc(70px + var(--st)) 26px calc(70px + var(--sb));display:flex;flex-direction:column;align-items:flex-start;-webkit-user-select:text;user-select:text}
@@ -240,7 +240,7 @@ button.rowi{background:none;border:0;border-top:1px solid var(--separator);color
 #ovl .ovb{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}
 #ovl .back{display:flex;align-items:center;gap:6px;background:none;border:0;color:inherit;font:inherit;font-size:15px;padding:8px 4px;cursor:pointer}
 #ovl .ovt{flex:1;min-width:0;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:rgba(255,255,255,.7)}
-#ovl .ova{font-size:13px;color:#9cc0ff;text-decoration:none;background:none;border:0;padding:8px 2px;cursor:pointer}
+#ovl .ova{font-size:13px;color:#e0b17a;text-decoration:none;background:none;border:0;padding:8px 2px;cursor:pointer}
 #ovl.score .ovb{background:#f4f2ee}
 #ovl.score .pages{padding:10px}
 #ovl.score .pages img{display:block;width:100%;height:auto;margin:0 auto 10px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.15)}
@@ -262,7 +262,7 @@ button.rowi{background:none;border:0;border-top:1px solid var(--separator);color
 .book blockquote{white-space:pre-line;margin:10px 0 2px;padding-left:14px;border-left:1px solid rgba(255,255,255,.4);font-size:17px;line-height:1.5}
 .book blockquote .tiny{display:block;white-space:normal;margin-top:10px;color:rgba(255,255,255,.5)}
 .book .ed{color:rgba(255,255,255,.5)}
-.rowl{color:inherit;text-decoration:none}.rowl .tiny:last-child{color:#9cc0ff}
+.rowl{color:inherit;text-decoration:none}.rowl .tiny:last-child{color:#e0b17a}
 .rowi .soon{color:rgba(255,255,255,.38)}
 .gar{display:flex;gap:10px;align-items:center;width:100%;margin:16px 0 4px}
 .gar .upd{margin:0;flex:none;background:#fff;color:#000}
@@ -327,7 +327,7 @@ button.rowi{background:none;border:0;border-top:1px solid var(--separator);color
 .pin{cursor:pointer}
 .pin.on circle:nth-child(2){stroke:#fff;fill:rgba(255,255,255,.25)}
 .full{overflow:hidden!important}
-#sez .sfade{position:fixed;z-index:2;top:0;left:max(0px,50vw - 250px);width:min(100vw,500px);height:calc(62px + var(--st));background:linear-gradient(#000 0,rgba(0,0,0,.85) 45%,rgba(0,0,0,0));pointer-events:none}
+#sez .sfade{position:fixed;z-index:2;top:0;left:max(0px,50vw - 250px);width:min(100vw,500px);height:calc(62px + var(--st));background:linear-gradient(#0c0a08 0,rgba(12,10,8,.85) 45%,rgba(12,10,8,0));pointer-events:none}
 #sez.full .sfade,#sez.breathing .sfade{display:none}
 #sez .sback{z-index:30}
 #sez.full .sback{background:rgba(0,0,0,.72);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
@@ -650,7 +650,7 @@ document.addEventListener('dblclick',function(e){e.preventDefault();},{passive:f
 document.addEventListener('contextmenu',function(e){e.preventDefault();});
 
 /* ---- Versione e aggiornamento: l'app salvata sulla Home tiene in memoria la pagina vecchia ---- */
-var BUILD='108', updBtn=document.getElementById('upd');
+var BUILD='109', updBtn=document.getElementById('upd');
 document.getElementById('ver').textContent=BUILD;
 function fresh(){ location.replace(location.pathname+'?v='+Date.now()+location.hash); }
 function checkVersion(){
