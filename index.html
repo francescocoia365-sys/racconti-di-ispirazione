@@ -650,7 +650,7 @@ document.addEventListener('dblclick',function(e){e.preventDefault();},{passive:f
 document.addEventListener('contextmenu',function(e){e.preventDefault();});
 
 /* ---- Versione e aggiornamento: l'app salvata sulla Home tiene in memoria la pagina vecchia ---- */
-var BUILD='107', updBtn=document.getElementById('upd');
+var BUILD='108', updBtn=document.getElementById('upd');
 document.getElementById('ver').textContent=BUILD;
 function fresh(){ location.replace(location.pathname+'?v='+Date.now()+location.hash); }
 function checkVersion(){
@@ -2099,7 +2099,7 @@ function startAudio(){
   prepare().catch(function(){});
   firstReady.then(function(){ buildGraph(); started=true; readyRes(); });
 }
-setTimeout(prepare,400);     // i suoni si caricano appena apri l'app, non quando entri
+(function(){ var d=document.getElementById('tolab'); if(!d||!('IntersectionObserver' in window)){ setTimeout(prepare,400); return; } var io=new IntersectionObserver(function(es){ if(es.some(function(e){ return e.isIntersecting; })){ io.disconnect(); prepare(); } },{root:document.getElementById('doors'),rootMargin:'0px 100% 0px 0px'}); io.observe(d); })();     // i suoni del laboratorio si caricano quando la sua porta è a uno schermo di distanza (o quando entri)
 document.addEventListener('visibilitychange',function(){ if(!ctx||!started) return; if(document.hidden) ctx.suspend(); else if(wantPlay&&current&&vLab.classList.contains('on')) ctx.resume(); });
 
 var last=performance.now();
