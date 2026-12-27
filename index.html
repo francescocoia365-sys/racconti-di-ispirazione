@@ -496,6 +496,15 @@ button.rowi{background:none;border:0;border-top:1px solid var(--separator);color
 .inst2{height:40px;padding:0 18px;border-radius:999px;background:#fff;color:#000;font-family:"Unbounded",var(--font);font-weight:400;font-size:11px;letter-spacing:.08em;text-transform:lowercase;border:0;cursor:pointer}
 .insth{margin:0;max-width:300px;font-size:14px;line-height:1.5;color:rgba(255,255,255,.78)}
 .standalone .inst2,.standalone .insth{display:none!important}
+/* 27.12 proposta (legge di Fitts): ogni cosa da toccare almeno 44 px, senza cambiare il disegno */
+#sez .sback::after{content:'';position:absolute;left:-8px;right:-8px;top:-6px;bottom:-6px}
+.trk li{position:relative}.trk li:has(.tsp){cursor:pointer}.trk li:has(.tsp):active{background:rgba(255,255,255,.05)}
+.trk .tsp::after{content:'';position:absolute;inset:0}
+.shar{width:44px;height:44px}
+.cflt button{height:40px}
+.shmore,.mapout{display:inline-block;padding:10px 0;margin:-10px 0}
+.musl{padding:10px 0;margin:4px 0 -10px}
+#chaprow button{position:relative}#chaprow button::after{content:'';position:absolute;left:0;right:0;top:-7px;bottom:-7px}
 </style>
 </head>
 <body>
@@ -641,7 +650,7 @@ document.addEventListener('dblclick',function(e){e.preventDefault();},{passive:f
 document.addEventListener('contextmenu',function(e){e.preventDefault();});
 
 /* ---- Versione e aggiornamento: l'app salvata sulla Home tiene in memoria la pagina vecchia ---- */
-var BUILD='106', updBtn=document.getElementById('upd');
+var BUILD='107', updBtn=document.getElementById('upd');
 document.getElementById('ver').textContent=BUILD;
 function fresh(){ location.replace(location.pathname+'?v='+Date.now()+location.hash); }
 function checkVersion(){
